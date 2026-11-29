@@ -286,8 +286,10 @@ if echo "$HEAD_RUNS" | grep -qvx 'completed success'; then
 fi
 echo "  CI on HEAD is green"
 
-grep -q "^## \[$VERSION\]" CHANGELOG.md \
-    || die "CHANGELOG.md has no '## [$VERSION]' section; write it before releasing"
+# The heading of the version being released must be dated (Rule 33):
+# '## [X.Y.Z] — YYYY-MM-DD' with a real date, not a placeholder.
+python3 tools/check_version_consistency.py --released-heading "$VERSION" \
+    || die "CHANGELOG.md needs '## [$VERSION] — YYYY-MM-DD' with a real date before releasing (see above)"
 
 # Current version must differ from target, unless --force.
 CURRENT_VERSION=$(cat VERSION)

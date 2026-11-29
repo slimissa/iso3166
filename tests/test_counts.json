@@ -1,8 +1,9 @@
 {
-  "total": 403,
+  "total": 418,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
+    "tests/test_changelog_dates.py": 15,
     "tests/test_changelog_unreleased.py": 4,
     "tests/test_check_consumers_current.py": 6,
     "tests/test_check_doc_status.py": 12,

@@ -32,12 +32,25 @@ fail the check. Rule:
 A README without a badge and a Parquet file that is absent (or unreadable
 without pyarrow) are skipped with a note, not failed.
 
+Dated CHANGELOG headings (v1.14.2, docs/RELEASE_PATTERN.md Rule 33)
+----------------------------------------------------------------
+Every released heading, [x.y.z], must read exactly `## [x.y.z] — YYYY-MM-DD`
+with a real calendar date: not a placeholder ("YYYY-MM-DD", "TBD"), not
+missing, not an impossible date (2026-02-30). `## [Unreleased]` is exempt.
+A heading committed ahead of the release (the CHANGELOG-first pattern) is a
+released heading too: write the release date when committing it. Headings
+released before this rule that fail it are listed by name in
+UNDATED_RELEASED and are not edited; an entry that no longer matches its
+heading fails. --released-heading X.Y.Z checks one heading, without that
+exemption; release.sh preflight runs it for the version being released.
+
 Usage:
     python3 tools/check_version_consistency.py
     python3 tools/check_version_consistency.py --json
     python3 tools/check_version_consistency.py --bump 1.12.6   # release.sh
     python3 tools/check_version_consistency.py --expect 1.12.6 # release.sh
     python3 tools/check_version_consistency.py --root DIR --axes FILE
+    python3 tools/check_version_consistency.py --released-heading 1.14.2  # release.sh preflight
 
 Exit codes:
     0  All sites agree (--bump: every bumped site now reads the version).
@@ -66,6 +79,14 @@ if not (PROJECT_ROOT / "iso3166.json").is_file():
 
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 CHANGELOG_HEADING_RE = re.compile(r"^## \[([0-9]+\.[0-9]+\.[0-9]+|Unreleased)\]", re.MULTILINE)
+RELEASED_HEADING_RE = re.compile(r"^## \[([0-9]+\.[0-9]+\.[0-9]+)\](.*)$", re.MULTILINE)
+DATED_SUFFIX_RE = re.compile(r"^ \u2014 (\d{4}-\d{2}-\d{2})$")
+# Released headings that predate Rule 33 and fail it. Released headings are
+# history and are not edited; each entry must still match its heading
+# exactly (an undated `## [x.y.z]`), or the check fails.
+UNDATED_RELEASED = {
+    "1.12.5": "released undated: tag v1.12.5 (2026-11-08) carries `## [1.12.5]` with no date",
+}
 # Any badge colour: shields.io accepts names (orange, blue) and hex (007ec6).
 BADGE_RE = r"{label}-(\d+\.\d+\.\d+)-\w+"
 
@@ -148,6 +169,63 @@ def ex_badge(root, site, ctx):
     if not m:
         raise Skip(f"{site['path']}: no version string")
     return m.group(1)
+
+
+def heading_problem(version: str, rest: str) -> str | None:
+    """Why `## [version]<rest>` is not a dated released heading, or None."""
+    shown = f"## [{version}]{rest}"
+    m = DATED_SUFFIX_RE.match(rest)
+    if m is None:
+        if not rest.strip():
+            why = "has no date"
+        elif re.search(r"YYYY|MM-DD|TBD|TBA|XX|\?", rest, re.IGNORECASE):
+            why = "has a placeholder instead of a date"
+        else:
+            why = "is not followed by ' \u2014 YYYY-MM-DD'"
+        return f"'{shown.rstrip()}' {why}; write '## [{version}] \u2014 YYYY-MM-DD' with the release date"
+    try:
+        date.fromisoformat(m.group(1))
+    except ValueError:
+        return f"'{shown}' has an impossible date ({m.group(1)})"
+    return None
+
+
+def changelog_date_problems(text: str, exempt: dict[str, str] | None = None) -> list[str]:
+    """Every released heading of TEXT that is not `## [x.y.z] — YYYY-MM-DD`."""
+    exempt = UNDATED_RELEASED if exempt is None else exempt
+    problems: list[str] = []
+    seen: set[str] = set()
+    for m in RELEASED_HEADING_RE.finditer(text):
+        version, rest = m.group(1), m.group(2)
+        seen.add(version)
+        problem = heading_problem(version, rest)
+        if version in exempt:
+            if problem is None:
+                problems.append(f"[{version}] is dated now; remove it from UNDATED_RELEASED")
+            elif rest.strip():
+                problems.append(f"{problem} (UNDATED_RELEASED covers only an undated heading)")
+            continue
+        if problem:
+            problems.append(problem)
+    for version in exempt:
+        if version not in seen:
+            problems.append(f"UNDATED_RELEASED names [{version}], which the CHANGELOG does not have")
+    return problems
+
+
+def released_heading_problem(text: str, version: str) -> str | None:
+    """The problem with the heading for VERSION (no exemption), or None."""
+    for m in RELEASED_HEADING_RE.finditer(text):
+        if m.group(1) == version:
+            return heading_problem(version, m.group(2))
+    return f"no '## [{version}]' section; write '## [{version}] \u2014 YYYY-MM-DD' before releasing"
+
+
+def changelog_path(axes: dict[str, Any]) -> str:
+    for s in axes["sites"]:
+        if s["extractor"] == "first_released_heading":
+            return s["path"]
+    raise FatalError("tools/version_axes.json has no first_released_heading site (the CHANGELOG)")
 
 
 def next_versions(cur):
@@ -375,6 +453,10 @@ def run(root: Path, axes: dict[str, Any], *, expect: str | None = None,
             results["mismatches"].append(f"[{name}] {path} ({v}) != VERSION ({version})")
             entry["status"] = "mismatch"
         results["sites"].append(entry)
+    changelog = root / changelog_path(axes)
+    if changelog.is_file():
+        for problem in changelog_date_problems(changelog.read_text(encoding="utf-8")):
+            results["mismatches"].append(f"[changelog-dates] {changelog_path(axes)}: {problem}")
     results["registry_meta_version"] = next(
         (e["value"] for e in results["sites"] if e["path"] == "iso3166.json"), None)
     return (1 if results["mismatches"] else 0), results
@@ -430,6 +512,9 @@ def main() -> int:
                     help="Write every site with bumped: true (used by release.sh).")
     ap.add_argument("--expect", metavar="X.Y.Z",
                     help="Assert every site, except generated ones, reads X.Y.Z.")
+    ap.add_argument("--released-heading", metavar="X.Y.Z",
+                    help="Check only that the CHANGELOG heading for X.Y.Z reads "
+                         "'## [X.Y.Z] \u2014 YYYY-MM-DD' with a real date (release.sh preflight).")
     ap.add_argument("--root", type=Path, default=PROJECT_ROOT,
                     help="Repository root (default: this checkout).")
     ap.add_argument("--axes", type=Path, default=None,
@@ -441,6 +526,19 @@ def main() -> int:
 
     if args.bump:
         return bump(root, axes, args.bump)
+
+    if args.released_heading:
+        path = changelog_path(axes)
+        try:
+            text = (root / path).read_text(encoding="utf-8")
+        except OSError as exc:
+            raise FatalError(f"{path}: {exc}") from exc
+        problem = released_heading_problem(text, args.released_heading)
+        if problem:
+            print(f"  FAIL  {path}: {problem}", file=sys.stderr)
+            return 1
+        print(f"  {path}: '## [{args.released_heading}]' is dated")
+        return 0
 
     exit_code, results = run(root, axes, expect=args.expect)
 
