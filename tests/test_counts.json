@@ -1,5 +1,5 @@
 {
-  "total": 400,
+  "total": 403,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -30,6 +30,7 @@
     "tests/test_pip_pins.py": 7,
     "tests/test_python_datetime_conversion.py": 7,
     "tests/test_registry_release_released_at.py": 6,
+    "tests/test_release_ci_poll.py": 3,
     "tests/test_release_evidence_unique.py": 6,
     "tests/test_release_paths.py": 17,
     "tests/test_release_pattern.py": 5,

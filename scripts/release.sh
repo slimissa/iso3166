@@ -259,8 +259,11 @@ REMOTE_SHA=$(git rev-parse origin/main)
 # Refuse if CI on HEAD has not completed green.
 # The pre-release commit must be CI-verified before the release commit is created;
 # otherwise the release commit inherits any red state and CI fails at step 4.
-HEAD_RUNS=$(gh run list --limit 20 --json headSha,status,conclusion \
-    --jq ".[] | select(.headSha == \"$LOCAL_SHA\") | \"\(.status) \(.conclusion)\"" \
+# Only push runs of the validate workflow count (Rule 32): a run of any other
+# trigger (pull_request, schedule, workflow_dispatch) or of another workflow on
+# the same commit is not the CI this release waits for.
+HEAD_RUNS=$(gh run list --limit 20 --json headSha,status,conclusion,event,workflowName \
+    --jq ".[] | select(.headSha == \"$LOCAL_SHA\" and .event == \"push\" and .workflowName == \"validate\") | \"\(.status) \(.conclusion)\"" \
     2>/dev/null || echo "")
 if [ -z "$HEAD_RUNS" ]; then
     die "no CI runs found for HEAD ($LOCAL_SHA); push first and wait for CI"
@@ -574,9 +577,10 @@ elif [ "$DRY_RUN" = "0" ]; then
         sleep "$CI_POLL_INTERVAL"
         elapsed=$((elapsed + CI_POLL_INTERVAL))
 
+        # Only push runs of validate count (Rule 32), as in preflight.
         RUNS=$(gh run list --limit 30 \
-            --json databaseId,headSha,status,conclusion,workflowName \
-            --jq ".[] | select(.headSha == \"$RELEASE_SHA\") | \"\(.databaseId)|\(.status)|\(.conclusion // \"pending\")|\(.workflowName)\"" \
+            --json databaseId,headSha,status,conclusion,event,workflowName \
+            --jq ".[] | select(.headSha == \"$RELEASE_SHA\" and .event == \"push\" and .workflowName == \"validate\") | \"\(.databaseId)|\(.status)|\(.conclusion // \"pending\")|\(.workflowName)\"" \
             2>/dev/null || echo "")
 
         if [ -z "$RUNS" ]; then

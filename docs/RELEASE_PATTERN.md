@@ -38,8 +38,8 @@ Before `release.sh` creates the release commit, verify CI on `HEAD` has
 completed green. The reference implementation in `scripts/release.sh`:
 
 ```bash
-HEAD_RUNS=$(gh run list --limit 20 --json headSha,status,conclusion \
-    --jq ".[] | select(.headSha == \"$LOCAL_SHA\") | \"\(.status) \(.conclusion)\"" \
+HEAD_RUNS=$(gh run list --limit 20 --json headSha,status,conclusion,event,workflowName \
+    --jq ".[] | select(.headSha == \"$LOCAL_SHA\" and .event == \"push\" and .workflowName == \"validate\") | \"\(.status) \(.conclusion)\"" \
     2>/dev/null || echo "")
 [ -n "$HEAD_RUNS" ] || die "no CI runs found for HEAD; push first and wait for CI"
 echo "$HEAD_RUNS" | grep -qE '^(queued|in_progress|pending|waiting) ' \
