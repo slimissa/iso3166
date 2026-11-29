@@ -499,7 +499,33 @@ if [ "$RESUME_MODE" = "1" ]; then
     fi
     echo "  (skipped: release commit already in history, HEAD at $(git rev-parse --short HEAD), resume mode)"
 elif [ "$DRY_RUN" = "0" ]; then
-    git add -A
+    # Stage exactly what steps 1 and 2 wrote (docs/RELEASE_PATTERN.md,
+    # Rule 31). tools/release_paths.py derives the list from the tree:
+    # the bumped sites of tools/version_axes.json and every output of the
+    # step-2 generators. Never stage the whole tree (git add with -A, -u,
+    # --all or "."): anything else in it (a stray file, an edit made while
+    # the gate ran) would ride along into the release commit.
+    RELEASE_PATHS_TXT=$(python3 tools/release_paths.py) \
+        || die "tools/release_paths.py could not derive the release paths"
+    RELEASE_PATHS=()
+    while IFS= read -r p; do
+        [ -n "$p" ] && RELEASE_PATHS+=("$p")
+    done <<< "$RELEASE_PATHS_TXT"
+    [ "${#RELEASE_PATHS[@]}" -gt 0 ] || die "tools/release_paths.py printed no paths"
+    git add -- "${RELEASE_PATHS[@]}"
+    echo "  staged (git diff --cached --stat):"
+    git diff --cached --stat
+    # Anything still modified in the work tree, or untracked and not
+    # ignored, is not part of the release: stop. In `git status
+    # --porcelain` the second column is the work tree; a staged-only entry
+    # has a space there, an untracked one has "??".
+    STATUS_TXT=$(git status --porcelain --untracked-files=all) \
+        || die "git status failed after staging"
+    LEFT_OVER=$(printf '%s\n' "$STATUS_TXT" | awk 'NF && substr($0, 2, 1) != " "')
+    if [ -n "$LEFT_OVER" ]; then
+        printf '%s\n' "$LEFT_OVER" >&2
+        die "files outside the release paths are modified or untracked (above); the release commit stages only the output of tools/release_paths.py. Commit, remove or ignore them, then re-run"
+    fi
     if [ -z "$(git diff --cached --name-only)" ]; then
         die "nothing staged; version sites may already be correct"
     fi

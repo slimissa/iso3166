@@ -57,6 +57,14 @@ Tools that modify the registry.
 | `enrich_withdrawn.py` | yes | yes | yes |
 | `enrich_independent.py` | yes | yes | no |
 
+## Category D — Release helpers
+
+Tools that `scripts/release.sh` calls to build the release itself.
+
+| Tool | --check | CI | Gate |
+|------|---------|----|------|
+| `release_paths.py` | no (prints a list) | via `tests/test_release_paths.py` | yes (step 3 stages its output; the gate's pytest runs its test) |
+
 ## Notes
 
 Rows with a `no` are the gaps. After v1.12.9 four rows remain:
