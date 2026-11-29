@@ -475,7 +475,7 @@ if [ "$DRY_RUN" = "0" ]; then
         gate python3 tools/build_introduced_snapshot.py --check
         gate python3 tools/build_club_snapshots.py --check
         gate bash tests/test_release_force.sh
-        gate bash tools/check_cross_language.sh US GB JP
+        gate bash tools/check_cross_language.sh --probe-list
         gate bash -c 'cd wrappers/rust && cargo clippy --all-targets -- -D warnings'
         gate python3 tools/gen_registry_release.py --check --version "$VERSION"
     ) > "$GATE_LOG" 2>&1

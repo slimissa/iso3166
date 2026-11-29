@@ -59,7 +59,7 @@ test:
 	cd wrappers/javascript && npm test
 	cd wrappers/rust && cargo test
 	cd wrappers/go && go test ./...
-	bash tools/check_cross_language.sh US GB JP
+	bash tools/check_cross_language.sh --probe-list
 
 registry-release:
 	$(PYTHON) tools/gen_registry_release.py

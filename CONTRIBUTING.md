@@ -188,7 +188,7 @@ editing the fixture, not the wrapper's tests. See the fixture's
 After changing any wrapper:
 
 ```bash
-bash tools/check_cross_language.sh US GB JP TW XK UK
+bash tools/check_cross_language.sh --probe-list   # the codes CI and the release gate probe
 ```
 
 must exit 0.

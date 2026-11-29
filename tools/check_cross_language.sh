@@ -9,8 +9,11 @@
 #
 # Usage:
 #   bash tools/check_cross_language.sh [CODE ...]
+#   bash tools/check_cross_language.sh --probe-list
 #
-# Default code: US
+# Default code: US. --probe-list reads the codes from
+# tools/cross_language_codes.txt (one per line, "#" starts a comment), the
+# one list CI and the release gate both probe.
 #
 # A code that no wrapper finds (for example a withdrawn code such as AN,
 # which active() does not return) counts as agreement: every wrapper
@@ -40,7 +43,26 @@ cd "$HERE"
 PY="${PY:-python3}"
 SKIP_BUILD="${SKIP_BUILD:-}"
 
-CODES=("$@")
+PROBE_LIST="$HERE/tools/cross_language_codes.txt"
+if [ "${1:-}" = "--probe-list" ]; then
+    if [ $# -ne 1 ]; then
+        echo "error: --probe-list takes no codes (they come from $PROBE_LIST)" >&2
+        exit 2
+    fi
+    [ -f "$PROBE_LIST" ] || { echo "error: $PROBE_LIST not found" >&2; exit 2; }
+    CODES=()
+    while IFS= read -r line; do
+        line="${line%%#*}"
+        line="$(printf '%s' "$line" | tr -d '[:space:]')"
+        [ -n "$line" ] && CODES+=("$line")
+    done < "$PROBE_LIST"
+    if [ ${#CODES[@]} -eq 0 ]; then
+        echo "error: $PROBE_LIST holds no codes" >&2
+        exit 2
+    fi
+else
+    CODES=("$@")
+fi
 if [ ${#CODES[@]} -eq 0 ]; then
     CODES=("US")
 fi

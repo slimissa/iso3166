@@ -1,0 +1,11 @@
+# Probe codes for `bash tools/check_cross_language.sh --probe-list`.
+# CI (.github/workflows/validate.yml) and the release gate
+# (scripts/release.sh) both read this one file;
+# tests/test_cross_language_codes.py fails if either stops doing so.
+# TW and XK have a null region; UK is an exceptionally reserved code.
+US
+GB
+JP
+TW
+XK
+UK

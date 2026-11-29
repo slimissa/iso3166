@@ -542,7 +542,7 @@ jobs:
           workspaces: wrappers/rust
 
       - name: Run cross-language verification
-        run: bash tools/check_cross_language.sh US GB JP TW XK UK
+        run: bash tools/check_cross_language.sh --probe-list
 
   # =================================================================
   # 12. Python wrapper tests.
