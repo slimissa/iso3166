@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 696 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 714 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.0 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -959,7 +959,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (360 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (378 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -974,12 +974,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 360 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 378 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **696** |
+| **Total** | | **714** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1239,6 +1239,7 @@ iso3166/
     test_verification_report_evidence.py    # The report records every gate command, exit code and the log hash
     test_release_pattern.py                 # Release-pattern properties
     test_currency_codes_in_list_one.py      # Every currency_codes entry is in ISO 4217 List One, or a dated, reasoned exception
+    test_xcg_mutants.py                     # 17 mutants of the XCG data and its List One guard, each run in a copy; all must be killed
     test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys and no drift from the embedded meta; every *.meta.json: the cadence rule
   tools/
     archive/                                # tools/archive/: one-shot tools kept for the record; neither CI nor the gate runs them
