@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.14.1] — YYYY-MM-DD
+## [1.14.1] — 2026-11-29
 
 Two registries, one answer: Curaçao and Sint Maarten use the Caribbean guilder. `CW` and `SX` list `XCG`, as ISO 4217 List One (SIX, published 2026-09-17) does; v1.14.0 still listed `ANG`, which List Three (published 2026-01-01) withdraws for both (WthdrwlDt 2025-03). A new test pins every `currency_codes` entry to List One.
 
