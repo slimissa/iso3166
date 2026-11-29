@@ -8,6 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.1] — YYYY-MM-DD
+
+Two registries, one answer: Curaçao and Sint Maarten use the Caribbean guilder. `CW` and `SX` list `XCG`, as ISO 4217 List One (SIX, published 2026-09-17) does; v1.14.0 still listed `ANG`, which List Three (published 2026-01-01) withdraws for both (WthdrwlDt 2025-03). A new test pins every `currency_codes` entry to List One.
+
+Consumer impact: one value in each of two records, read by one consumer. ISO 4217 compares its currencies with `currency_codes` (`tools/check_country_codes.py --membership`, at `2223dea`). Run against this release's `iso3166.json`, that check reports no unlisted disagreement and four stale allow-list entries, `CW` and `SX` for `ANG` and for `XCG`, which ISO 4217 removes when it re-vendors (its ADR 0018). Its vendored copy (v1.8.0) keeps working until then. ISO 10383, Exchange Calendar, Asset Identifiers and Corporate Actions read no `currency_codes` (`db454bc`, `ebf6070`, `0a9e5b1`, `e66509b`).
+
+### Changed
+
+- `CW` and `SX`: `currency_codes` `["ANG"]` → `["XCG"]`. Each record's `currency_codes source:` line cites ISO 4217 List One and its publication date, 2026-09-17, instead of the ISO 3166 OBP page. Nothing else in the two records changes.
+- `tools/iso4217_snapshot.json` is re-vendored from ISO 4217 v1.9.7 (was v1.9.5) with `tools/gen_iso4217_snapshot.py`: `XCG` is active; `ANG`, `CUC` and `USS` are withdrawn (164 active, 138 withdrawn). Its `.meta.json`: `source_version` 1.9.7, `vendored_at` 2026-11-29, `review_by` 2027-02-28, quarterly.
+- `currency_at("AN", "2010-11-30")` and `("AN", "2010-12-01")` return `["USD", "XCG"]` (was `["ANG", "USD"]`). The tree stores no currency history, so `currency_at` answers with the successors' current currencies, as it answers `EUR` for `DE` in 1990; `docs/QUERIES.md` (E100, E101) says so.
+
+### Added
+
+- `tests/iso4217_list_one.json`: ISO 4217 List One's publication date and its 178 alpha codes, written by `tools/gen_iso4217_list_one.py --source PATH` (`--check` compares; List Three is refused). The XML is not committed.
+- `tests/test_currency_codes_in_list_one.py`: every `currency_codes` entry is in List One, or in `EXCEPTIONS` with a reason and an expiry date; an expired, unreasoned or unused exception fails. There are no exceptions. On the v1.14.0 data the test reports `CW` and `SX` with `ANG`.
+- `tests/test_xcg_mutants.py`: 17 mutants of the data and of the guard, each run in a copy of the files the guard reads; all are killed.
+
+### Notes
+
+- The root suite holds 378 tests (was 349).
+- No `currency_codes` entry of any other record is outside List One. ISO 4217 v1.9.7 also withdraws `CUC` and `USS`; no record uses them.
+
 ## [1.14.0] — 2026-11-27
 
 The withdrawn list now follows ISO 3166-3 page by page. Every withdrawn entry carries its ISO 3166-3 four-letter code, `alpha_4`, and `reservation`, whether ISO still reserves its alpha-2 (exceptionally: FX, SU; transitionally: seven codes), while `status` stays `withdrawn`; five ISO 3166-3 entries the registry lacked join it, so it holds every one of the 31 but Czechoslovakia, which needs the v2.0.0 key; and the numerics, names and the date ISO's pages state exactly replace the registry's. The schema is 1.1.0.
