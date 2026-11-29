@@ -214,3 +214,40 @@ pointing at `ef094d9`. The same brief cited `check_doc_facts.py`,
 Both claims came from copies older than, or other than, the tree being
 changed. Acting on them would have changed the wrong thing. Rule 30 makes
 the comparison with `origin/main` the first step.
+
+### Rule 31 — The release commit stages a derived list, never the whole tree
+
+Until v1.14.2, `release.sh` step 3 ran `git add -A`, so whatever was in the
+work tree when the gate finished went into the release commit. Of the 64
+release commits up to v1.14.1, 57 hold only files on today's derived list.
+Seven carried files that steps 1 and 2 do not write: v1.0.0
+(`tools/check_version_consistency.py`, `CHANGELOG.md`), v1.2.0
+(`.github/workflows/validate.yml`, `CHANGELOG.md`) and v1.0.1, v1.3.0,
+v1.4.0, v1.5.0 and v1.5.1 (`CHANGELOG.md`). Whether each file was meant to
+be there, the commit cannot say: `git add -A` took what it found. The gap
+was named in the ISO 10383 planner's gap report; ISO 10383's own
+`release.sh` (at `db454bc`) stages a fixed list. This registry derives its
+list with `tools/release_paths.py` instead, and
+`tests/test_release_paths.py` proves it complete.
+
+### Rule 32 — A CI poll counts only the runs it waits for
+
+Both CI polls selected runs by `headSha` alone: preflight with
+`--json headSha,status,conclusion`, step 4 with the same plus
+`workflowName`, which it printed but did not filter on. Today
+`validate.yml` is the only workflow, and a release commit pushed to `main`
+gets only push runs, so no release has yet counted a foreign run. The first
+scheduled workflow, or a `pull_request` or `workflow_dispatch` run on the
+same commit, would have been counted. The ISO 10383 planner's gap report
+named the gap; v1.14.2 closes it before any scheduled workflow exists.
+
+### Rule 33 — A released CHANGELOG heading carries a real date
+
+The v1.14.1 section was committed as `## [1.14.1] — YYYY-MM-DD` (`b0089fb`,
+2026-11-29). CI passed, `check_version_consistency.py` passed (it reads
+only the version in the brackets), and `release.sh --dry-run` passed (it
+grepped for `## [1.14.1]`). The date was written by hand in `bdb4de7`
+before the tag. One older released heading fails the new rule:
+`## [1.12.5]`, tagged on 2026-11-08 with no date. Released headings are not
+edited, so v1.14.2 lists it by name in `UNDATED_RELEASED` in
+`tools/check_version_consistency.py`, and the entry must keep matching it.

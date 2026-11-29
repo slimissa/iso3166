@@ -711,6 +711,69 @@ was untagged; the tag had existed since 2026-11-24, pointing at `ef094d9`.
 The same brief named tools that this repository does not have. Both were
 caught by reading the current tree before acting.
 
+### 31. The Release Commit Stages a Derived List, Never the Whole Tree
+
+Rule 31: `release.sh` step 3 stages exactly the files steps 1 and 2 write,
+and nothing else. `git add -A` stages whatever else is in the work tree: a
+stray file, a scratch output, an edit made while the gate ran. The list
+comes from `tools/release_paths.py`, which derives it from the tree (the
+`bumped: true` sites of `tools/version_axes.json`, the `Cargo.lock` that
+`cargo build` rewrites, and every output of the generators step 2 runs), so
+it cannot drift the way a hand-kept list does. After staging, the script
+prints `git diff --cached --stat` and stops if any tracked file is still
+modified or any file is untracked and not ignored.
+
+    RELEASE_PATHS_TXT=$(python3 tools/release_paths.py) || die "..."
+    git add -- "${RELEASE_PATHS[@]}"
+    git diff --cached --stat
+    # stop on any `git status --porcelain` entry whose second column is not a space
+
+`tests/test_release_paths.py` proves the list complete, not just plausible:
+in a copy of the tree it runs the bump, the README rewrite and every step-2
+generator, and fails if a file changed outside the list or if a listed file
+cannot change without a documented reason. It also fails if `release.sh`
+contains `git add -A`, `git add .`, `git add --all` or `git add -u`.
+
+Reference: ISO 3166 v1.14.2, from the ISO 10383 planner's gap report. ISO
+10383's `release.sh` (at `db454bc`) already stages a fixed list.
+
+### 32. A CI Poll Counts Only the Runs It Waits For
+
+Rule 32: both CI polls of `release.sh` (preflight, CI on HEAD; step 4, CI on
+the release commit) keep only runs with `event == "push"` and
+`workflowName == "validate"`. A poll that selects by `headSha` alone counts
+every run on that commit: a `pull_request` run, a `workflow_dispatch` run,
+or a run of another workflow such as a scheduled one. Any of them can fail
+a release that the push CI passed, or keep it waiting on a run that is not
+the release's.
+
+    gh run list --json headSha,status,conclusion,event,workflowName \
+        --jq '.[] | select(.headSha == $SHA and .event == "push" and .workflowName == "validate")'
+
+`tests/test_release_ci_poll.py` pins the filter in both polls. The filter
+must exist before the first scheduled workflow does.
+
+Reference: ISO 3166 v1.14.2, from the ISO 10383 planner's gap report.
+
+### 33. A Released CHANGELOG Heading Carries a Real Date
+
+Rule 33: every released heading reads `## [X.Y.Z] — YYYY-MM-DD` with a real
+calendar date. A placeholder date passes every check that only reads the
+version. `tools/check_version_consistency.py` fails on a placeholder
+("YYYY-MM-DD", "TBD"), a missing date and an impossible one (2026-02-30);
+CI runs it on every push and it is the gate's first line. `release.sh`
+preflight runs its `--released-heading X.Y.Z` mode for the version it
+releases. `## [Unreleased]` is exempt. A heading committed ahead of the
+release (the CHANGELOG-first pattern) is a released heading too: it carries
+the release date from the start. Released headings are not edited after the
+fact; one that predates the rule and fails it is listed by name in
+`UNDATED_RELEASED`, and the entry must keep matching its heading.
+
+Reference: ISO 3166 v1.14.1. Its section was committed as
+`## [1.14.1] — YYYY-MM-DD` (`b0089fb`); CI, `check_version_consistency.py`
+and `release.sh --dry-run` all accepted it, and it was dated by hand
+(`bdb4de7`) before the tag.
+
 ### A10. Three files, three lifetimes
 
 The pattern is documented in three files, not one:

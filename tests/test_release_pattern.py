@@ -58,3 +58,20 @@ def test_rule_30_external_findings_are_rechecked():
     assert "### Rule 30" in notes, "Missing Rule 30 receipt in README-AUDIT-NOTES.md"
     assert "A finding against a stale copy is re-checked, not applied" in contributing
     assert "Rule 30" in contributing
+
+
+def test_rules_31_to_33_release_safety():
+    """Pin Rules 31, 32 and 33: heading, one sentence each, and the receipts."""
+    pattern = " ".join(Path("docs/RELEASE_PATTERN.md").read_text(encoding="utf-8").split())
+    notes = Path("docs/README-AUDIT-NOTES.md").read_text(encoding="utf-8")
+    assert "### 31. The Release Commit Stages a Derived List, Never the Whole Tree" in pattern
+    assert "`git add -A` stages whatever else is in the work tree" in pattern, \
+        "Rule 31 lost its sentence: git add -A stages whatever else is in the tree"
+    assert "### 32. A CI Poll Counts Only the Runs It Waits For" in pattern
+    assert "A poll that selects by `headSha` alone counts every run on that commit" in pattern, \
+        "Rule 32 lost its sentence: a headSha-only poll counts every run"
+    assert "### 33. A Released CHANGELOG Heading Carries a Real Date" in pattern
+    assert "A placeholder date passes every check that only reads the version." in pattern, \
+        "Rule 33 lost its sentence: a placeholder date passes version-only checks"
+    for rule in ("### Rule 31", "### Rule 32", "### Rule 33"):
+        assert rule in notes, f"Missing {rule} receipt in README-AUDIT-NOTES.md"

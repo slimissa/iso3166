@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Release safety: four hazards in `scripts/release.sh` and the CHANGELOG checks, three of them from the ISO 10383 planner's gap report and one from the v1.14.1 release. Tooling, tests and docs only.
+
+Consumer impact: none (tooling only). No data file and no generated output changes.
+
+### Fixed
+
+- The release commit no longer stages the whole tree. Step 3 ran `git add -A`, so anything in the work tree went into the release commit. It now stages exactly the output of the new `tools/release_paths.py`, prints `git diff --cached --stat`, and stops if a tracked file is still modified or an untracked file is not ignored. The "nothing staged" and paths-ignore guards stay; `--force` is unchanged (`docs/RELEASE_PATTERN.md`, Rule 31).
+- The release gate probed `US GB JP` while CI probed `US GB JP TW XK UK`, so the gate never checked TW and XK, the two codes with a null region. Both, and `make test`, now run `tools/check_cross_language.sh --probe-list`, which reads `tools/cross_language_codes.txt`.
+- Both CI polls of `release.sh` selected runs by `headSha` alone, so a run of any trigger or workflow on the same commit counted. Preflight and step 4 now keep only `event == "push"` runs of the `validate` workflow (Rule 32).
+- A placeholder date in a released CHANGELOG heading passed every check: v1.14.1 was committed as `## [1.14.1] — YYYY-MM-DD`. `tools/check_version_consistency.py` now fails on any released heading that is not `## [X.Y.Z] — YYYY-MM-DD` with a real date (placeholder, "TBD", missing, impossible), and `release.sh` preflight checks the target version's heading with its new `--released-heading` mode. `## [Unreleased]` is exempt; `## [1.12.5]`, released undated, is exempt by name and not edited (Rule 33).
+
+### Changed
+
+- `tools/release_paths.py` (new) derives the release commit's files from the tree: the `bumped: true` sites of `tools/version_axes.json`, the `Cargo.lock` that `cargo build` rewrites, and every output of the generators `release.sh` step 2 runs (26 files today). `tests/test_release_paths.py` runs the bump, the README rewrite and every step-2 generator in a copy of the tree and requires the changed files to equal that list; it also forbids `git add -A`, `git add .`, `git add --all` and `git add -u` in `release.sh`.
+- `tools/check_cross_language.sh` gains `--probe-list`. `tests/test_cross_language_codes.py` fails if CI, the gate and `make test` ever probe different codes, or drop TW or XK.
+- `tests/test_release_ci_poll.py` pins the push/validate filter in both polls; `tests/test_changelog_dates.py` pins the dated-heading rule and its preflight call.
+- `docs/RELEASE_PATTERN.md` gains Rules 31 to 33, each pinned in `tests/test_release_pattern.py`, with receipts in `docs/README-AUDIT-NOTES.md`. `docs/AUDIT.md` lists `release_paths.py`.
+
 ## [1.14.1] — 2026-11-29
 
 Two registries, one answer: Curaçao and Sint Maarten use the Caribbean guilder. `CW` and `SX` list `XCG`, as ISO 4217 List One (SIX, published 2026-09-17) does; v1.14.0 still listed `ANG`, which List Three (published 2026-01-01) withdraws for both (WthdrwlDt 2025-03). A new test pins every `currency_codes` entry to List One.
