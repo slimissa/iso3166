@@ -128,8 +128,8 @@ field and array the answer is read from.
 | E97 | `currency_at` | `["DD", "1991-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E98 | `currency_at` | `["YU", "2003-07-23"]` | `["EUR", "RSD"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E99 | `currency_at` | `["YU", "2004-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E100 | `currency_at` | `["AN", "2010-11-30"]` | `["ANG", "USD"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E101 | `currency_at` | `["AN", "2010-12-01"]` | `["ANG", "USD"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E100 | `currency_at` | `["AN", "2010-11-30"]` | `["USD", "XCG"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E101 | `currency_at` | `["AN", "2010-12-01"]` | `["USD", "XCG"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E102 | `currency_at` | `["SU", "2000-01-01"]` | `null` | unknown (no successor) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E103 | `currency_at` | `["DE", "2000-13-01"]` | `null` | exact (malformed date) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E104 | `currency_at` | `["ZZ", "2000-01-01"]` | `null` | exact (unknown code) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
@@ -727,10 +727,13 @@ a separate release.
   `YU` → `CS` → `RS` (`RSD`) and `ME` (`EUR`); `currency_at("YU", "2004-01-01")`
   → `null` (after withdrawal).
 - `currency_at("AN", "2010-11-30")` and `("AN", "2010-12-01")` →
-  `["ANG", "USD"]` (successor's currency): `BQ` has `USD`, `CW` and `SX` have
-  `ANG`; both dates are inside the lifetime, which ends on the withdrawal
-  date, 2010-12-15 (ISO's change history; the registry held 2010-12-01
-  before v1.14.0).
+  `["USD", "XCG"]` (successor's currency): `BQ` has `USD`, `CW` and `SX` have
+  `XCG` (since v1.14.1; `ANG` before); both dates are inside the lifetime,
+  which ends on the withdrawal date, 2010-12-15 (ISO's change history; the
+  registry held 2010-12-01 before v1.14.0). The tree stores no currency
+  history, so the answer is today's currency, like DE's `EUR` in 1990: in
+  2010 the successors used `ANG` (ISO 4217 List Three: withdrawn 2025-03 for
+  CURAÇAO and SINT MAARTEN (DUTCH PART)), and `XCG` did not exist yet.
 - `currency_at("BJ", "2000-01-01")` → `null` (unknown): `BJ`'s `introduced` is
   null (quarantined).
 - `currency_at("PA", "2000-01-01")` → `["PAB", "USD"]`: a multi-currency active

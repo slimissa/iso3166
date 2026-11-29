@@ -1293,7 +1293,7 @@ iso3166/
     introduced_snapshot.meta.json           # Vendoring metadata and review_by
     introduced_evidence.json                # Evidence ledger for `introduced`: class, document, verdict per code (ADR introduced-evidence.md)
     iso3166_cli.py                          # The repo CLI (26 subcommands)
-    iso4217_snapshot.json                   # Snapshot: ISO 4217 codes, v1.9.5
+    iso4217_snapshot.json                   # Snapshot: ISO 4217 codes, v1.9.7
     iso4217_snapshot.meta.json              # Vendoring metadata (Sentinel CC-2): source, vendored_at, quarterly review_by
     iso639_3_snapshot.json                  # Snapshot: ISO 639-3 languages (7,927 codes)
     itu_calling_code_snapshot.json          # Snapshot: ITU calling codes (204)
@@ -1510,7 +1510,7 @@ ISO 3166 is a root of the join graph: other registries reference `alpha_2`. This
 | [Asset Identifiers](https://github.com/slimissa/asset-identifiers) | Already has `instruments[].country` in its schema (a pattern check, `^[A-Z]{2}$`); not yet vendored | None in this tree |
 | [LAS_Shell](https://github.com/slimissa/Las_shell) | Reads country codes for market status and prompt display | None in this tree |
 | Tempus (repo not publicly reachable at 2026-11-04) | Planned compile-time `Country<ISO3166>` validation | None in this tree |
-| ISO 4217 (reverse edge) | This registry's `currency_codes` must resolve in an ISO 4217 snapshot | `tools/iso4217_snapshot.json` (v1.9.5, `review_by` 2027-02-21, quarterly; vendoring metadata in `tools/iso4217_snapshot.meta.json`), checked by validator layer 4 and `check_iso4217_snapshot.py` |
+| ISO 4217 (reverse edge) | This registry's `currency_codes` must resolve in an ISO 4217 snapshot | `tools/iso4217_snapshot.json` (v1.9.7, `review_by` 2027-02-28, quarterly; vendoring metadata in `tools/iso4217_snapshot.meta.json`), checked by validator layer 4 and `check_iso4217_snapshot.py` |
 
 No external adopter is recorded. *Using this registry in your project? Open a pull request to add a row.*
 

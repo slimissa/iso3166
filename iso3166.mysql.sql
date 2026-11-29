@@ -517,7 +517,7 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('CW', 'CUW', '531', 'Curaçao', 'officially-assigned', 0, 'Curaçao', 'Americas', 'Latin America and the Caribbean', 'Caribbean', '599', '.cw', 'nld|pap', NULL, 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:CW
-currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:CW
+currency_codes source: ISO 4217 List One (SIX, ISO 4217 Maintenance Agency), published 2026-09-17
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
 borders source: https://www.cia.gov/the-world-factbook/countries/CW/
 languages source: https://www.cia.gov/the-world-factbook/countries/CW/
@@ -1873,7 +1873,7 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('SX', 'SXM', '534', 'Sint Maarten (Dutch part)', 'officially-assigned', 0, 'Sint Maarten (Dutch part)', 'Americas', 'Latin America and the Caribbean', 'Caribbean', '1', '.sx', 'eng|nld', NULL, 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:SX
-currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:SX
+currency_codes source: ISO 4217 List One (SIX, ISO 4217 Maintenance Agency), published 2026-09-17
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
 borders source: https://www.cia.gov/the-world-factbook/countries/SX/
 languages source: https://www.cia.gov/the-world-factbook/countries/SX/
@@ -2272,7 +2272,7 @@ INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CO', 'C
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CR', 'CRC');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CU', 'CUP');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CV', 'CVE');
-INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CW', 'ANG');
+INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CW', 'XCG');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CX', 'AUD');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CY', 'EUR');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('CZ', 'CZK');
@@ -2431,7 +2431,7 @@ INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SR', 'S
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SS', 'SSP');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('ST', 'STN');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SV', 'USD');
-INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SX', 'ANG');
+INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SX', 'XCG');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SY', 'SYP');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('SZ', 'SZL');
 INSERT INTO country_currencies (country_alpha_2, currency_code) VALUES ('TC', 'USD');

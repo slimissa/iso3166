@@ -76,8 +76,8 @@ def test_registry_release_format_version():
 
 def test_registry_release_vendors():
     v = {x["name"]: x for x in load()["vendors"]}
-    assert v["iso4217"]["version"] == "1.9.5"
-    assert v["iso4217"]["review_by"] == "2027-02-21"
+    assert v["iso4217"]["version"] == "1.9.7"
+    assert v["iso4217"]["review_by"] == "2027-02-28"
 
 
 def _copy_tree(tmp_path: Path) -> Path:

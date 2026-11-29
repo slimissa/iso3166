@@ -18,8 +18,8 @@
     {
       "path": "iso3166.json",
       "layer": "curated",
-      "bytes": 417501,
-      "sha256": "b3af323c4956965706f2d86361693c3a835e360cfa87b94d35e83b174d3a0dc6"
+      "bytes": 417561,
+      "sha256": "a9004b9f30c924ceb8859bdb47cb46b52f6a658cbc7811e0beeb915ac2ca896d"
     },
     {
       "path": "schema.json",
@@ -30,56 +30,56 @@
     {
       "path": "iso3166.sql",
       "layer": "raw",
-      "bytes": 341939,
-      "sha256": "38709c92b2cff70c082738895d8e0400024b259614c2bc2b4dba598851194155"
+      "bytes": 341999,
+      "sha256": "44af394340a5c25fe99e47d9a1fc5082ce6842acda182873c6532d41f37fae8d"
     },
     {
       "path": "iso3166.postgresql.sql",
       "layer": "raw",
-      "bytes": 341942,
-      "sha256": "a382b3761430a1d4abe65960bc8601db270c446368b5efd8cd8efda5161b21ff"
+      "bytes": 342002,
+      "sha256": "406f7ecc087f644a248dd936e36803aace44a662cd1663651b2a15964d6721dc"
     },
     {
       "path": "iso3166.mysql.sql",
       "layer": "raw",
-      "bytes": 341158,
-      "sha256": "41fcd465e2ab09f4eecadef529ba8e4b5f0cf31ce9809361028534726353a407"
+      "bytes": 341218,
+      "sha256": "fc095a5475dbab78c7f56cfee859cb1a0a94a4257f4a36a8f1dc51527f82bff8"
     },
     {
       "path": "iso3166.sqlite.sql",
       "layer": "raw",
-      "bytes": 340806,
-      "sha256": "71c590dce71fcf48e364fc51fd812c759d120bf47514595feac1c458c6c041eb"
+      "bytes": 340866,
+      "sha256": "ff4faae34164b4b4515e36955ecb4f43ad71a180f562a21d53e2034935723775"
     },
     {
       "path": "iso3166.csv",
       "layer": "raw",
-      "bytes": 199072,
-      "sha256": "ea6113bbab062ba873d8c928f5e1e6fdc07397ceb4753fa757692e7a0c118944"
+      "bytes": 199132,
+      "sha256": "02c33c8f0ee2f853cd07ffb21c0e01e9edf115823726336ea61e298ef66c1e8a"
     },
     {
       "path": "iso3166.excel.csv",
       "layer": "raw",
-      "bytes": 199075,
-      "sha256": "5b78a7314dffe997a712f4a7e5817c05c66f035529f01423cb98059ff5b72fd1"
+      "bytes": 199135,
+      "sha256": "2b1c705856bc13d77030f249cbebd4cfbbc1d87039041f6b62dc2c367cee3974"
     },
     {
       "path": "iso3166.european.csv",
       "layer": "raw",
-      "bytes": 199052,
-      "sha256": "ae589cd5cd9e82f31b2a6de182f461ae1086abba592a9dfb19d28c006cf53ff3"
+      "bytes": 199112,
+      "sha256": "4edc8227c43e44d54252e828ca989db2811e5989b023a9eed168b61b38054781"
     },
     {
       "path": "iso3166.tsv",
       "layer": "raw",
-      "bytes": 199052,
-      "sha256": "33aa294865704d04e116cb310472f2609d6327fd8104c7d47895825c397a9a7f"
+      "bytes": 199112,
+      "sha256": "065b2650fae3db0497a6b0849aae448c0d5a892917655f2fd9c73d496b0f1984"
     },
     {
       "path": "iso3166.parquet",
       "layer": "raw",
-      "bytes": 44233,
-      "sha256": "09d7d1474f42d639a2130afbe03be4f9e3c074069af3e1686a36a7b96a18e96d"
+      "bytes": 44350,
+      "sha256": "4b721f6014366096b26c1fcf37e74411c537d835edac7cbc0ab16427f9a6b2fa"
     },
     {
       "path": "countries_by_region.parquet",
@@ -90,26 +90,26 @@
     {
       "path": "wrappers/python/iso3166/iso3166.json",
       "layer": "bundled",
-      "bytes": 417501,
-      "sha256": "b3af323c4956965706f2d86361693c3a835e360cfa87b94d35e83b174d3a0dc6"
+      "bytes": 417561,
+      "sha256": "a9004b9f30c924ceb8859bdb47cb46b52f6a658cbc7811e0beeb915ac2ca896d"
     },
     {
       "path": "wrappers/javascript/iso3166.json",
       "layer": "bundled",
-      "bytes": 417501,
-      "sha256": "b3af323c4956965706f2d86361693c3a835e360cfa87b94d35e83b174d3a0dc6"
+      "bytes": 417561,
+      "sha256": "a9004b9f30c924ceb8859bdb47cb46b52f6a658cbc7811e0beeb915ac2ca896d"
     },
     {
       "path": "wrappers/go/iso3166.json",
       "layer": "bundled",
-      "bytes": 417501,
-      "sha256": "b3af323c4956965706f2d86361693c3a835e360cfa87b94d35e83b174d3a0dc6"
+      "bytes": 417561,
+      "sha256": "a9004b9f30c924ceb8859bdb47cb46b52f6a658cbc7811e0beeb915ac2ca896d"
     },
     {
       "path": "wrappers/rust/iso3166.json",
       "layer": "bundled",
-      "bytes": 417501,
-      "sha256": "b3af323c4956965706f2d86361693c3a835e360cfa87b94d35e83b174d3a0dc6"
+      "bytes": 417561,
+      "sha256": "a9004b9f30c924ceb8859bdb47cb46b52f6a658cbc7811e0beeb915ac2ca896d"
     }
   ],
   "counts": {
@@ -132,11 +132,11 @@
   "vendors": [
     {
       "name": "iso4217",
-      "version": "1.9.5",
-      "review_by": "2027-02-21",
+      "version": "1.9.7",
+      "review_by": "2027-02-28",
       "source": "slimissa/iso4217",
       "path": "tools/iso4217_snapshot.json",
-      "sha256": "cdf76d62bf628c086b64391d1b4c785426af3419ed4c50d69ebecc28dfd24994"
+      "sha256": "55a2d49fef975ea07f5ef2d678c7d6c0ed69068d6651222db7ac3ce95d000fa5"
     }
   ]
 }

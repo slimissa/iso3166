@@ -104,7 +104,7 @@ def test_iso4217_sibling_meta_satisfies_cc2_and_the_cadence_rule():
 def test_iso4217_sibling_meta_values():
     meta = json.loads((TOOLS / META).read_text(encoding="utf-8"))["meta"]
     assert (meta["refresh_cadence"], meta["vendored_at"], meta["review_by"]) == \
-        ("quarterly", "2026-11-21", "2027-02-21")
+        ("quarterly", "2026-11-29", "2027-02-28")
 
 
 ALL_META = sorted(p.name for p in TOOLS.glob("*.meta.json"))
@@ -171,10 +171,10 @@ def test_unbroken_copy_passes(tmp_path):
     ("meta", lambda d: d["meta"].update(source_version="1.9"), "meta.source_version is not SemVer"),
     ("meta", lambda d: d["meta"].update(review_by="2027-02-30"), "meta.review_by is not a YYYY-MM-DD date"),
     ("meta", lambda d: d["meta"].update(refresh_cadence="annual"), "not in ['monthly', 'quarterly', 'yearly']"),
-    ("meta", lambda d: d["meta"].update(review_by="2027-10-25"), "!= vendored_at + 1 quarterly period (2027-02-21)"),
-    ("meta", lambda d: d.update(vendored_at="2026-11-20"), "vendored_at: top level '2026-11-20' != meta '2026-11-21'"),
+    ("meta", lambda d: d["meta"].update(review_by="2027-10-25"), "!= vendored_at + 1 quarterly period (2027-02-28)"),
+    ("meta", lambda d: d.update(vendored_at="2026-11-20"), "vendored_at: top level '2026-11-20' != meta '2026-11-29'"),
     ("snapshot", lambda d: d["meta"].update(review_by="2027-10-25"),
-     "review_by: sibling meta '2027-02-21' != embedded meta '2027-10-25'"),
+     "review_by: sibling meta '2027-02-28' != embedded meta '2027-10-25'"),
     ("snapshot", lambda d: d["meta"].update(iso4217_version="1.9.4"),
      "!= embedded iso4217_version '1.9.4'"),
 ], ids=["a-no-meta", "a-missing-key", "a-source-type", "a-semver", "a-date",
