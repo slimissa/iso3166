@@ -2215,5 +2215,88 @@
       "file": "CONTRIBUTING.md",
       "contains": "As of v1.14"
     }
+  ],
+  "1.14.1": [
+    {
+      "file": "iso3166.json",
+      "contains": "currency_codes source: ISO 4217 List One (SIX, ISO 4217 Maintenance Agency), published 2026-09-17"
+    },
+    {
+      "file": "iso3166.json",
+      "contains": "\"XCG\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "iso3166.csv",
+      "contains": "XCG",
+      "absent": "ANG"
+    },
+    {
+      "file": "iso3166.sql",
+      "contains": "XCG",
+      "absent": "ANG"
+    },
+    {
+      "file": "wrappers/python/iso3166/iso3166.json",
+      "contains": "\"XCG\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "wrappers/javascript/iso3166.json",
+      "contains": "\"XCG\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "wrappers/go/iso3166.json",
+      "contains": "\"XCG\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "wrappers/rust/iso3166.json",
+      "contains": "\"XCG\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "tests/cross_language_consistency.json",
+      "contains": "\"XCG\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "docs/QUERIES.md",
+      "contains": "| E100 | `currency_at` | `[\"AN\", \"2010-11-30\"]` | `[\"USD\", \"XCG\"]` |"
+    },
+    {
+      "file": "tools/iso4217_snapshot.json",
+      "contains": "\"iso4217_version\": \"1.9.7\""
+    },
+    {
+      "file": "tools/iso4217_snapshot.meta.json",
+      "contains": "\"vendored_from\": \"https://github.com/slimissa/iso4217/blob/v1.9.7/iso4217.json\""
+    },
+    {
+      "file": "tools/gen_iso4217_list_one.py",
+      "contains": "raise UsageError(f\"{path}: no <CcyTbl>; this is not ISO 4217 List One\")"
+    },
+    {
+      "file": "tests/iso4217_list_one.json",
+      "contains": "\"published\": \"2026-09-17\"",
+      "absent": "\"ANG\""
+    },
+    {
+      "file": "tests/test_currency_codes_in_list_one.py",
+      "contains": "EXCEPTIONS: dict[tuple[str, str], dict] = {}"
+    },
+    {
+      "file": "tests/test_xcg_mutants.py",
+      "contains": "\"G10-check-mode-always-ok\""
+    },
+    {
+      "file": "README.md",
+      "contains": "iso4217_snapshot.json                   # Snapshot: ISO 4217 codes, v1.9.7"
+    },
+    {
+      "file": "README.md",
+      "contains": "gen_iso4217_list_one.py                 # Generate tests/iso4217_list_one.json"
+    }
   ]
 }
