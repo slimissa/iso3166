@@ -1360,7 +1360,7 @@
           "GE",
           "1977-01-01"
         ],
-        "expected": null
+        "expected": false
       },
       {
         "query": "is_active_on",
@@ -2181,18 +2181,18 @@
       }
     ],
     "active_on": {
-      "_comment": "active_on (v1.12.5, Query 11): is_active_on for every code. 277 keys = 252 active + the 25 withdrawn codes that are not also active (AI, BQ, BY, GE and SK: the active entry wins). null is unknown, not false: 77 active entries have no introduced date, and PU and FX no withdrawal date, on 1990-01-01. Every surface must return the same object.",
+      "_comment": "active_on (v1.12.5, Query 11): is_active_on for every code. 277 keys = 252 active + the 25 withdrawn codes that are not also active (AI, BQ, BY, GE and SK: the active entry wins). null is unknown, not false: 47 active entries have no introduced date, and PU and FX no withdrawal date, on 1990-01-01. Every surface must return the same object.",
       "date": "1990-01-01",
       "keys": 277,
       "counts": {
-        "true": 169,
-        "false": 29,
-        "null": 79
+        "true": 177,
+        "false": 51,
+        "null": 49
       },
       "active_counts": {
-        "true": 161,
-        "false": 14,
-        "null": 77
+        "true": 169,
+        "false": 36,
+        "null": 47
       },
       "spot": {
         "DE": true,
@@ -2204,15 +2204,15 @@
         "AN": true,
         "BU": false,
         "BJ": null,
-        "CZ": null,
-        "RU": null,
+        "CZ": false,
+        "RU": false,
         "NU": null,
         "XK": null,
         "AI": null,
-        "SK": null,
+        "SK": false,
         "PU": null,
         "FX": null,
-        "GE": null,
+        "GE": false,
         "BQ": false,
         "BY": null
       }

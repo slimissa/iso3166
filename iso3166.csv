@@ -58,7 +58,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/AM/
 languages source: https://www.cia.gov/the-world-factbook/countries/AM/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 AN,ANT,530,Netherlands Antilles,withdrawn,false,,,Caribbean,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
 ISO 3166-1 status: Transitionally reserved. Reserved from 2010-12 to 2060-12. (https://www.iso.org/obp/ui/#iso:code:3166:AN)
 withdrawal_date before v1.14.0: 2010-12-01",2026-09-23,2010-12-15,BQ|CW|SX,,,,,,ANHH,transitionally-reserved
@@ -120,7 +120,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/AW/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 AX,ALA,248,Åland Islands,officially-assigned,false,Åland Islands,Europe,Northern Europe,,EUR,358,.ax,swe,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:AX
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:AX
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -136,7 +136,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/AZ/
 languages source: https://www.cia.gov/the-world-factbook/countries/AZ/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 BA,BIH,070,Bosnia and Herzegovina,officially-assigned,true,Bosnia and Herzegovina,Europe,Southern Europe,,BAM,387,.ba,bos|hrv|srp,HR|ME|RS,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:BA
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:BA
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -144,7 +144,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/BA/
 languages source: https://www.cia.gov/the-world-factbook/countries/BA/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-09-30,,,,,,
 BB,BRB,052,Barbados,officially-assigned,true,Barbados,Americas,Latin America and the Caribbean,Caribbean,BBD,1,.bb,eng,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:BB
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:BB
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -178,7 +178,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/BF/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1984-11-30,,,,,,
 BG,BGR,100,Bulgaria,officially-assigned,true,Republic of Bulgaria,Europe,Eastern Europe,,EUR,359,.bg,bul,GR|MK|RO|RS|TR,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:BG
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:BG
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -349,7 +349,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/CD/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1997-07-14,,,,,,
 CF,CAF,140,Central African Republic,officially-assigned,true,Central African Republic,Africa,Sub-Saharan Africa,Middle Africa,XAF,236,.cf,fra|sag,CD|CG|CM|SD|SS|TD,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:CF
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:CF
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -492,7 +492,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/CZ/
 languages source: https://www.cia.gov/the-world-factbook/countries/CZ/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2004-05-01:,2004-05-01:,,2004-05-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-06-15,2004-05-01:,2004-05-01:,,2004-05-01:,,
 DD,DDR,278,German Democratic Republic,withdrawn,true,,,Western Europe,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
 name before v1.14.0: East Germany",2026-09-23,1990-10-03,DE,,,,,,DDDE,
 DE,DEU,276,Germany,officially-assigned,true,Federal Republic of Germany,Europe,Western Europe,,EUR,49,.de,deu,AT|BE|CH|CZ|DK|FR|LU|NL|PL,"currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:DE
@@ -563,7 +563,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/EE/
 languages source: https://www.cia.gov/the-world-factbook/countries/EE/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2004-05-01:,2004-05-01:,2011-01-01:,2004-05-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,2004-05-01:,2004-05-01:,2011-01-01:,2004-05-01:,,
 EG,EGY,818,Egypt,officially-assigned,true,Arab Republic of Egypt,Africa,Northern Africa,,EGP,20,.eg,ara,IL|LY|PS|SD,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:EG
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:EG
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -588,7 +588,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/ER/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-07-16,,,,,,
 ES,ESP,724,Spain,officially-assigned,true,Kingdom of Spain,Europe,Southern Europe,,EUR,34,.es,spa,AD|FR|GI|MA|PT,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ES
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ES
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -639,7 +639,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/FM/
 languages source: https://www.cia.gov/the-world-factbook/countries/FM/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 FO,FRO,234,Faroe Islands,officially-assigned,false,Faroe Islands,Europe,Northern Europe,,DKK,298,.fo,dan|fao,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:FO
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:FO
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -694,7 +694,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/GE/
 languages source: https://www.cia.gov/the-world-factbook/countries/GE/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-08-28,,,,,,
 GE,GEL,000,Gilbert and Ellice Islands,withdrawn,false,,,,,,,,,,"source: ISO Online Browsing Platform, ISO 3166-3 entry GEHH (formerly used)
 ISO 3166-3: The Gilbert and Ellice Islands were divided into: Gilbert Islands: Kiribati (KI, KIR, 296), and Ellice Islands: Tuvalu (TV, TUV, 798).
 independent: not stated by ISO; false because the Gilbert and Ellice Islands were a British colony",2026-11-25,,KI|TV,,,,,,GEHH,
@@ -792,7 +792,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/GS/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-07-23,,,,,,
 GT,GTM,320,Guatemala,officially-assigned,true,Republic of Guatemala,Americas,Latin America and the Caribbean,Central America,GTQ,502,.gt,spa,BZ|HN|MX|SV,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:GT
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:GT
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -860,7 +860,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/HR/
 languages source: https://www.cia.gov/the-world-factbook/countries/HR/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2013-07-01:,2025-02-19:,2023-01-01:,2013-07-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,2013-07-01:,2025-02-19:,2023-01-01:,2013-07-01:,,
 HT,HTI,332,Haiti,officially-assigned,true,Republic of Haiti,Americas,Latin America and the Caribbean,Caribbean,HTG,509,.ht,fra|hat,DO,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:HT
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:HT
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1086,7 +1086,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/KZ/
 languages source: https://www.cia.gov/the-world-factbook/countries/KZ/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 LA,LAO,418,Lao People's Democratic Republic,officially-assigned,true,Lao People's Democratic Republic,Asia,South-eastern Asia,,LAK,856,.la,lao,CN|KH|MM|TH|VN,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:LA
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:LA
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1153,7 +1153,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/LT/
 languages source: https://www.cia.gov/the-world-factbook/countries/LT/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2004-05-01:,2004-05-01:,2015-01-01:,2004-05-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,2004-05-01:,2004-05-01:,2015-01-01:,2004-05-01:,,
 LU,LUX,442,Luxembourg,officially-assigned,true,Grand Duchy of Luxembourg,Europe,Western Europe,,EUR,352,.lu,deu|fra|ltz,BE|DE|FR,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:LU
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:LU
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1169,7 +1169,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/LV/
 languages source: https://www.cia.gov/the-world-factbook/countries/LV/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2004-05-01:,2004-05-01:,2014-01-01:,2004-05-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,2004-05-01:,2004-05-01:,2014-01-01:,2004-05-01:,,
 LY,LBY,434,Libya,officially-assigned,true,State of Libya,Africa,Northern Africa,,LYD,218,.ly,ara,DZ|EG|NE|SD|TD|TN,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:LY
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:LY
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1201,7 +1201,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/MD/
 languages source: https://www.cia.gov/the-world-factbook/countries/MD/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 ME,MNE,499,Montenegro,officially-assigned,true,Montenegro,Europe,Southern Europe,,EUR,382,.me,cnr,AL|BA|HR|RS|XK,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ME
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ME
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1235,7 +1235,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/MH/
 languages source: https://www.cia.gov/the-world-factbook/countries/MH/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 MI,MID,488,Midway Islands,withdrawn,false,,,,,,,,,,"source: https://www.iso.org/obp/ui/#iso:code:3166:MI
 numeric before v1.14.0: 000",2026-09-23,1986-01-01,,,,,,,MIUM,
 MK,MKD,807,North Macedonia,officially-assigned,true,Republic of North Macedonia,Europe,Southern Europe,,MKD,389,.mk,mkd,AL|BG|GR|RS|XK,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:MK
@@ -1245,7 +1245,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/MK/
 languages source: https://www.cia.gov/the-world-factbook/countries/MK/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-07-16,,,,,,
 ML,MLI,466,Mali,officially-assigned,true,Republic of Mali,Africa,Sub-Saharan Africa,Western Africa,XOF,223,.ml,fra,BF|CI|DZ|GN|MR|NE|SN,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ML
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ML
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1262,7 +1262,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/MM/
 languages source: https://www.cia.gov/the-world-factbook/countries/MM/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1989-12-15,,,,,,
 MN,MNG,496,Mongolia,officially-assigned,true,Mongolia,Asia,Eastern Asia,,MNT,976,.mn,mon,CN|RU,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:MN
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:MN
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1286,7 +1286,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/MP/
 languages source: https://www.cia.gov/the-world-factbook/countries/MP/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 MQ,MTQ,474,Martinique,officially-assigned,false,Martinique,Americas,Latin America and the Caribbean,Caribbean,EUR,596,.mq,fra,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:MQ
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:MQ
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1599,7 +1599,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/PW/
 languages source: https://www.cia.gov/the-world-factbook/countries/PW/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 PY,PRY,600,Paraguay,officially-assigned,true,Republic of Paraguay,Americas,Latin America and the Caribbean,South America,PYG,595,.py,grn|spa,AR|BO|BR,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:PY
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:PY
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1651,7 +1651,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/RU/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source
-official_name source: https://www.iso.org/obp/ui/#iso:code:3166:RU",2026-10-21,,,,,,,,,
+official_name source: https://www.iso.org/obp/ui/#iso:code:3166:RU",2026-10-21,,,1992-06-15,,,,,,
 RW,RWA,646,Rwanda,officially-assigned,true,Republic of Rwanda,Africa,Sub-Saharan Africa,Eastern Africa,RWF,250,.rw,eng|fra|kin,BI|CD|TZ|UG,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:RW
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:RW
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1726,7 +1726,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/SI/
 languages source: https://www.cia.gov/the-world-factbook/countries/SI/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2004-05-01:,2004-05-01:,2007-01-01:,2004-05-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-06-15,2004-05-01:,2004-05-01:,2007-01-01:,2004-05-01:,,
 SJ,SJM,744,Svalbard and Jan Mayen Islands,officially-assigned,false,Svalbard and Jan Mayen,Europe,Northern Europe,,NOK,47,.sj,nor,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:SJ
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:SJ
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1742,7 +1742,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/SK/
 languages source: https://www.cia.gov/the-world-factbook/countries/SK/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,2004-05-01:,2004-05-01:,2009-01-01:,2004-05-01:,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-06-15,2004-05-01:,2004-05-01:,2009-01-01:,2004-05-01:,,
 SK,SKM,000,Sikkim,withdrawn,false,,,Southern Asia,,,,,,,,2026-09-22,1975-05-16,IN,,,,,,SKIN,
 SL,SLE,694,Sierra Leone,officially-assigned,true,Republic of Sierra Leone,Africa,Sub-Saharan Africa,Western Africa,SLE,232,.sl,eng,GN|LR,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:SL
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:SL
@@ -1893,7 +1893,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/TJ/
 languages source: https://www.cia.gov/the-world-factbook/countries/TJ/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 TK,TKL,772,Tokelau,officially-assigned,false,Tokelau,Oceania,Polynesia,,NZD,690,.tk,eng|tkl,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:TK
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:TK
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1917,7 +1917,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/TM/
 languages source: https://www.cia.gov/the-world-factbook/countries/TM/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 TN,TUN,788,Tunisia,officially-assigned,true,Republic of Tunisia,Africa,Northern Africa,,TND,216,.tn,ara,DZ|LY,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:TN
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:TN
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -2004,7 +2004,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/UM/
 languages source: https://www.cia.gov/the-world-factbook/countries/UM/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 US,USA,840,United States of America,officially-assigned,true,United States of America,Americas,Northern America,,USD,1,.us,eng,CA|MX,"currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:US
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
 borders source: https://www.cia.gov/the-world-factbook/countries/US/
@@ -2029,7 +2029,7 @@ borders source: https://www.cia.gov/the-world-factbook/countries/UZ/
 languages source: https://www.cia.gov/the-world-factbook/countries/UZ/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1992-06-15,,,,,,
 VA,VAT,336,Holy See,officially-assigned,true,Holy See,Europe,Southern Europe,,EUR,39,.va,ita,IT,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:VA
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:VA
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -2130,7 +2130,7 @@ languages source: https://www.cia.gov/the-world-factbook/countries/YT/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
-# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
+# per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-07-12,,,,,,
 YU,YUG,891,Yugoslavia,withdrawn,true,,,Southern Europe,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
 ISO 3166-1 status: Transitionally reserved. Reserved from 2003-07 to 2053-07. (https://www.iso.org/obp/ui/#iso:code:3166:YU)
 numeric before v1.14.0: 890",2026-09-23,2003-07-23,CS,,,,,,YUCS,transitionally-reserved

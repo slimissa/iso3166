@@ -250,7 +250,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "hye"
         ],
@@ -525,7 +525,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Caribbean",
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "nld",
           "pap"
@@ -600,7 +600,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "aze"
         ],
@@ -638,7 +638,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-09-30",
         "languages": [
           "bos",
           "hrv",
@@ -813,7 +813,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Western Africa",
-        "introduced": null,
+        "introduced": "1984-11-30",
         "languages": [
           "fra"
         ],
@@ -1544,7 +1544,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Middle Africa",
-        "introduced": null,
+        "introduced": "1997-07-14",
         "languages": [
           "fra",
           "lin",
@@ -2200,7 +2200,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-06-15",
         "languages": [
           "ces"
         ],
@@ -2560,7 +2560,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "est"
         ],
@@ -2672,7 +2672,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": "Eastern Africa",
-        "introduced": null,
+        "introduced": "1993-07-16",
         "languages": [
           "ara",
           "eng",
@@ -2964,7 +2964,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng"
         ],
@@ -3224,7 +3224,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-08-28",
         "languages": [
           "kat"
         ],
@@ -3647,7 +3647,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "South America",
-        "introduced": null,
+        "introduced": "1993-07-23",
         "languages": [
           "eng"
         ],
@@ -3965,7 +3965,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "hrv"
         ],
@@ -5040,7 +5040,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "kaz",
           "rus"
@@ -5364,7 +5364,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "lit"
         ],
@@ -5483,7 +5483,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "lav"
         ],
@@ -5640,7 +5640,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "ron"
         ],
@@ -5781,7 +5781,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng",
           "mah"
@@ -5822,7 +5822,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-07-16",
         "languages": [
           "mkd"
         ],
@@ -5904,7 +5904,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1989-12-15",
         "languages": [
           "mya"
         ],
@@ -6012,7 +6012,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "cha",
           "eng"
@@ -7419,7 +7419,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng",
           "pau"
@@ -7676,7 +7676,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus"
         ],
@@ -8053,7 +8053,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-06-15",
         "languages": [
           "slv"
         ],
@@ -8147,7 +8147,7 @@
         ],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1993-06-15",
         "languages": [
           "slk"
         ],
@@ -8792,7 +8792,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus",
           "tgk"
@@ -8904,7 +8904,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus",
           "tuk"
@@ -9315,7 +9315,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1986-07-14",
         "languages": [
           "eng"
         ],
@@ -9427,7 +9427,7 @@
         "eurozone_membership": [],
         "independent": true,
         "intermediate_region": null,
-        "introduced": null,
+        "introduced": "1992-06-15",
         "languages": [
           "rus",
           "uzb"
@@ -9849,7 +9849,7 @@
         "eurozone_membership": [],
         "independent": false,
         "intermediate_region": "Eastern Africa",
-        "introduced": null,
+        "introduced": "1993-07-12",
         "languages": [
           "fra"
         ],

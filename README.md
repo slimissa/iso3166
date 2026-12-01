@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 755 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 760 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.1 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -392,7 +392,7 @@ Every active entry carries twenty-four fields; every withdrawn entry carries twe
 | `tlds` | list or null | 3 | 5 | IANA ccTLDs, with the leading dot |
 | `languages` | list or null | 3 | 1 | ISO 639-3 codes |
 | `borders` | list or null | 2 | 88 | Land neighbours as alpha-2 codes; `[]` for islands and enclaves |
-| `introduced` | date or null | 77 | | The date the ISO 3166-1 standard added the code ([Section 7](#7-the-temporal-identity-layer)) |
+| `introduced` | date or null | 47 | | The date the ISO 3166-1 standard added the code ([Section 7](#7-the-temporal-identity-layer)) |
 | `eu_membership` | list of ranges | 0 | 224 | 28 entries have at least one range |
 | `eea_membership` | list of ranges | 0 | 221 | 31 entries |
 | `eurozone_membership` | list of ranges | 0 | 231 | 21 entries |
@@ -402,7 +402,7 @@ Every active entry carries twenty-four fields; every withdrawn entry carries twe
 | `last_verified` | date | 0 | | Last date a human or tool verified the entry |
 | `note` | string | 0 | | One `<field> source:` line per populated field |
 
-The 77 nulls of `introduced` (28 quarantined, 46 source-silent, 3 not officially assigned) are the counts in `tools/introduced_snapshot.json` (`meta.counts`); [Section 7](#7-the-temporal-identity-layer) says what each class means. All 25 withdrawn entries are null too, which this table does not count.
+The 47 nulls of `introduced` (10 quarantined, 34 source-silent, 3 not officially assigned) are the counts in `tools/introduced_snapshot.json` (`meta.counts`); [Section 7](#7-the-temporal-identity-layer) says what each class means. All 25 withdrawn entries are null too, which this table does not count.
 
 ### Coverage
 
@@ -454,36 +454,34 @@ Three facts change over time for a country code: whether the code existed, which
 
 ### `introduced`: when the code existed
 
-`introduced` is the date the ISO 3166-1 standard added the code. It is not the date a country became independent or adopted a currency. Of 252 active entries, **175 are dated and 77 are null**.
+`introduced` is the date the ISO 3166-1 standard added the code. It is not the date a country became independent or adopted a currency. Of 252 active entries, **205 are dated and 47 are null**.
 
 | `introduced` | Count | Meaning |
 |--------------|------:|---------|
-| Dated from an ISO document | 14 | `PS`, `TL`, `AX`, `GG`, `IM`, `JE`, `ME`, `RS`: the ISO 3166-1 newsletter (V-2 to V-12) that assigns the code, dated by its issue date. `BL`, `BQ`, `CW`, `MF`, `SS`, `SX`: the assignment entry ("Assign code elements", "Add new entry") in the change history of the code's ISO Online Browsing Platform page; for `SS` also Newsletter VI-10 |
+| Dated from an ISO document | 44 | 30 codes by the pre-1997 ISO 3166 newsletter that adds them, read on the page image: `BF` (No. 26, 1984), `AW`, `FM`, `MH`, `MP`, `PW`, `UM` (Nos. 28 to 37, issued 1986-07-14), `MM` (III-1, 1989), the post-Soviet and post-Yugoslav codes, `ER`, `GS`, `MK`, `YT` (III-16 to III-57, 1992 to 1993) and `CD` (IV-2, 1997). `PS`, `TL`, `AX`, `GG`, `IM`, `JE`, `ME`, `RS`: the ISO 3166-1 newsletter (V-2 to V-12) that assigns the code. Each is dated by its newsletter's issue date. `BL`, `BQ`, `CW`, `MF`, `SS`, `SX`: the assignment entry ("Assign code elements", "Add new entry") in the change history of the code's ISO Online Browsing Platform page; for `SS` also Newsletter VI-10 |
 | Dated from the 1974 list | 161 | `1974-09-15`, from a maintainer-supplied list of 1974 codes. An inference: the ISO 3166:1974 text has not been read |
-| Dated from the Wikipedia table | 1 | `NU` (2002-05-20). ISO 3166-1 Newsletter V-4 of that date lists Niue only among name changes, so the code existed before it; no ISO document read gives its assignment date ([`docs/introduced-reconnaissance.md`](./docs/introduced-reconnaissance.md)) |
-| Null, **quarantined** | 27 | The candidate date is not credible; see below |
-| Null, **source silent** | 46 | The source table gives no date |
+| Null, **quarantined** | 10 | The candidate date is not credible and no ISO document read dates the code: `BJ`, `DJ`, `KI`, `VU`, `ZW` and `NU` [confirmed]; `BY`, `UA`, `KG`, `SH` [likely] ([`docs/introduced-reconnaissance.md`](./docs/introduced-reconnaissance.md)) |
+| Null, **source silent** | 34 | No source gives a date |
 | Null, **not officially assigned** | 3 | `EU`, `UK`, `XK` are not in ISO 3166-1 |
 
 Of the 30 withdrawn entries, one has an `introduced` date: `CS` (Serbia and Montenegro), 2003-07-23, the day ISO 3166-1 Newsletter V-8 assigned it in place of `YU`. 24 are recorded in `meta.null_reasons` as "start date not sourced"; `AI`, `BQ`, `BY`, `GE` and `SK` share their key with an active entry, whose value it holds.
 
-Each of the 277 snapshot keys has a row in [`tools/introduced_evidence.json`](./tools/introduced_evidence.json) that names its class (`iso_primary`, `ma_member`, `lead_only` or `inference`), its document and its verdict. Only an `iso_primary` row that is `adopted` can set a value; [`docs/decisions/introduced-evidence.md`](./docs/decisions/introduced-evidence.md) explains why, and `tools/check_introduced_evidence.py` enforces it. Today: 15 `iso_primary` adopted (14 active codes and withdrawn `CS`), 184 `inference` (the 161 dates of the 1974 list and the 23 quarantined codes it names), 78 `lead_only` (5 quarantined Wikipedia rows, NU among them, and 73 codes with no candidate at all). 15 rows carry a predecessor bound (`not_before`, from an ISO 3166-3 page), which narrows a date without setting one.
+Each of the 277 snapshot keys has a row in [`tools/introduced_evidence.json`](./tools/introduced_evidence.json) that names its class (`iso_primary`, `ma_member`, `lead_only` or `inference`), its document and its verdict. Only an `iso_primary` row that is `adopted` can set a value; [`docs/decisions/introduced-evidence.md`](./docs/decisions/introduced-evidence.md) explains why, and `tools/check_introduced_evidence.py` enforces it. Today: 45 `iso_primary` adopted (44 active codes and withdrawn `CS`), 1 `iso_primary` unconfirmed (`KG`: its newsletter III-32 was cancelled and replaced by one that does not assign it), 168 `inference` (the 161 dates of the 1974 list and the 7 quarantined codes it names), 63 `lead_only` (`NU` and `SH`, whose Wikipedia rows are refused, and 61 codes with no candidate at all). 15 rows carry a predecessor bound (`not_before`, from an ISO 3166-3 page), which narrows a date without setting one; 14 of them are now adopted and respect it. `introduced` is the publication date: where an ISO document gives an earlier decision date (the Maintenance Agency's meeting of 1992-03-24 for ten post-Soviet codes, the "Date" 1986-05-05 of the 1986 sheets), the ledger records it as `decided` and `is_active_on` answers `false` between the two dates.
 
-**The 28 quarantined codes.** The builder refuses a date it cannot defend rather than writing it. A code is quarantined when the Wikipedia table's date is a *change newsletter*, not an assignment date, or when the code cannot have been in the 1974 edition. Each is null in the registry and carries its reason in `tools/introduced_snapshot.json`, `meta.null_reasons`.
+**The quarantined codes.** The builder refuses a date it cannot defend rather than writing it. A code is quarantined when the Wikipedia table's date is a *change newsletter*, not an assignment date, or when the code cannot have been in the 1974 edition. 28 codes are quarantined; an ISO newsletter that adds the code overrides the quarantine, and since v1.14.2 one does so for 18 of them (`MM` by III-1, `AM`, `AZ`, `BA`, `CZ`, `EE`, `ER`, `GE`, `KZ`, `LT`, `LV`, `MD`, `RU`, `SI`, `SK`, `TJ`, `TM`, `UZ` by series III). The other 10 are null and carry their reason in `tools/introduced_snapshot.json`, `meta.null_reasons`.
 
-| Reason | Count | Codes |
+| Reason | Count | Codes still null |
 |--------|------:|-------|
-| Successor of a withdrawn code in the tree [confirmed] | 6 | `BJ` (of `DY`), `DJ` (of `AI`), `KI` (of `CT`), `MM` (of `BU`), `VU` (of `NH`), `ZW` (of `RH`) |
-| Post-Soviet state; cannot be in the 1974 edition [likely] | 14 | `AM`, `AZ`, `BY`, `EE`, `GE`, `KG`, `KZ`, `LT`, `LV`, `RU`, `TJ`, `TM`, `UA`, `UZ` |
-| Successor state of Czechoslovakia or Yugoslavia [likely] | 3 | `CZ`, `SI`, `SK` |
-| The source date is a change newsletter [likely] | 4 | `BA`, `ER`, `MD`, `SH` |
+| Successor of a withdrawn code in the tree [confirmed] | 5 | `BJ` (of `DY`), `DJ` (of `AI`), `KI` (of `CT`; the April 1980 ISO Bulletin shows it replacing `GE` in 1979), `VU` (of `NH`), `ZW` (of `RH`) |
+| Post-Soviet state; cannot be in the 1974 edition [likely] | 3 | `BY`, `UA` (both "already in ISO 3166-1988" per the 1993-03-19 User Memo, which contradicts the reason), `KG` (its newsletter III-32 was cancelled and replaced) |
+| The source date is a change newsletter | 2 | `SH` [likely], `NU` [confirmed] |
 
 ### `is_active_on(code, date)`: tri-state
 
 Was `code` an assigned ISO 3166-1 code on `date`? The answer is `true`, `false` or `null`, and `null` means "the source is silent", never "no".
 
 - Active entry, `introduced` set: `date >= introduced`.
-- Active entry, `introduced` null: `null`. (`XK`, `BJ`, and the other 74.)
+- Active entry, `introduced` null: `null`. (`XK`, `BJ`, and the other 45.)
 - Withdrawn entry: `false` after `withdrawal_date`; `true` from 1974-01-01 up to and including it; `null` before 1974, because ISO 3166 did not exist.
 - Unknown code: `false`. Malformed date: an error (Python `ValueError`, JavaScript `TypeError`, Go `error`, Rust `Err(InvalidDate)`, CLI exit 2). It was `false` before v1.12.5.
 
@@ -551,7 +549,7 @@ Twelve countries applied the EEA Agreement provisionally before it formally ente
 ### Known gaps
 
 - No historical currencies; `currency_at` returns the current currency for the lifetime-bounded answer.
-- `introduced` is null for 77 active entries and 29 of the 30 withdrawn ones; `is_active_on` answers `null` for the active ones, and for the five withdrawn entries without a `withdrawal_date`.
+- `introduced` is null for 47 active entries and 29 of the 30 withdrawn ones; `is_active_on` answers `null` for the active ones, and for the five withdrawn entries without a `withdrawal_date`.
 - Nothing before 1974 can be dated for the identity layer. The club arrays reach back to 1958.
 - The club ranges come from Wikipedia and are reviewed once a year.
 
@@ -742,7 +740,7 @@ What the numbers say:
 
 ### Which countries were active in 1990?
 
-`active_on(date)` answers `is_active_on` for every code at once: 277 keys (the 252 active entries and the 25 withdrawn codes that are not also active), each `true`, `false` or `null`. The trap is `null`. It means the source is silent, not "no", and on 1990-01-01 it covers 77 active entries, including `CZ`, `SK` and `RU`, and two withdrawn ones, `PU` and `FX`, whose ISO pages give no withdrawal date.
+`active_on(date)` answers `is_active_on` for every code at once: 277 keys (the 252 active entries and the 25 withdrawn codes that are not also active), each `true`, `false` or `null`. The trap is `null`. It means the source is silent, not "no", and on 1990-01-01 it covers 47 active entries, including `UA`, `KG` and `BJ`, and two withdrawn ones, `PU` and `FX`, whose ISO pages give no withdrawal date.
 
 ```python
 from iso3166 import CountryRegistry
@@ -759,18 +757,20 @@ naive = [c for c, v in r.items() if v]   # the trap: None is falsy
 print(f"filtering on truthiness keeps {len(naive)}; it drops {len(unknown)}, e.g. {unknown[:4]}")
 print("DD, SU, YU were active:", all(r[c] for c in ("DD", "SU", "YU")))
 print("CS is the 2003 entry, not Czechoslovakia:", r["CS"])
-print("CZ, SK, RU are unknown, not false:", [r[c] for c in ("CZ", "SK", "RU")])
+print("CZ, SK, RU were not yet assigned:", [r[c] for c in ("CZ", "SK", "RU")])
+print("UA, KG, BJ are unknown, not false:", [r[c] for c in ("UA", "KG", "BJ")])
 ```
 
 ```text
-True 169, False 29, None 79  (of 277)
-filtering on truthiness keeps 169; it drops 79, e.g. ['AI', 'AM', 'AQ', 'AS']
+True 177, False 51, None 49  (of 277)
+filtering on truthiness keeps 177; it drops 49, e.g. ['AI', 'AQ', 'AS', 'BJ']
 DD, SU, YU were active: True
 CS is the 2003 entry, not Czechoslovakia: False
-CZ, SK, RU are unknown, not false: [None, None, None]
+CZ, SK, RU were not yet assigned: [False, False, False]
+UA, KG, BJ are unknown, not false: [None, None, None]
 ```
 
-A universe built from `if v` is 169 codes, not the 248 the registry can place (169 true plus 79 unknown). Decide per use whether unknown means in or out, and count the unknowns so the choice is visible. The withdrawn codes matter here: in 1990 `DD`, `SU` and `YU` were assigned and the current entries for Germany, Russia and the others cannot stand in for them. `CS` answers `false`: the registry's `CS` is Serbia and Montenegro, assigned 2003-07-23; in 1990 `CS` meant Czechoslovakia (ISO 3166-3 `CSHH`), which the registry does not hold.
+A universe built from `if v` is 177 codes, not the 226 the registry can place (177 true plus 49 unknown). Decide per use whether unknown means in or out, and count the unknowns so the choice is visible. The withdrawn codes matter here: in 1990 `DD`, `SU` and `YU` were assigned and the current entries for Germany, Russia and the others cannot stand in for them. `CS` answers `false`: the registry's `CS` is Serbia and Montenegro, assigned 2003-07-23; in 1990 `CS` meant Czechoslovakia (ISO 3166-3 `CSHH`), which the registry does not hold.
 
 **What happens when the code is wrong?** An unknown code is an ordinary answer, not an error: `active("XX")` is `None`, `currencies("XX")` is `[]` (the same as real `AQ`, which has no currency), `is_eu_member_at("XX", d)` is `false`. A malformed *date* is an error. Lowercase codes work; padded ones (`" us "`) do not in a lookup, though they do in the dated queries. The table, per surface, is in [section 4b](#4b-api-contract).
 
@@ -959,7 +959,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (419 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (424 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -974,12 +974,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 419 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 424 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **755** |
+| **Total** | | **760** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1445,8 +1445,8 @@ Open an issue before starting a large change. Data corrections go through an enr
 
 Stated plainly, because a canonical registry is a claim and a claim needs its edges drawn.
 
-- **`introduced` is null for 77 of 252 active entries and 29 of the 30 withdrawn ones:** 28 quarantined (7 confirmed, 21 likely), 46 source-silent, 3 not officially assigned. `is_active_on` answers `null` for them.
-- **The quarantine reasons for 21 of the 27 are `[likely]`,** inferred from the post-Soviet and post-Yugoslav succession and from newsletter dates, not from a primary record. Six are `[confirmed]` against the tree's own withdrawn entries.
+- **`introduced` is null for 47 of 252 active entries and 29 of the 30 withdrawn ones:** 10 quarantined (6 confirmed, 4 likely), 34 source-silent, 3 not officially assigned. `is_active_on` answers `null` for them.
+- **The quarantine reasons for 4 of the 10 are `[likely]`** (`BY`, `UA`, `KG`, `SH`), inferred, not read in a primary record. Six are `[confirmed]`: `BJ`, `DJ`, `KI`, `VU` and `ZW` against the tree's own withdrawn entries, `NU` against Newsletter V-4.
 - **No historical currencies.** `currency_at` returns the entry's current currency inside its lifetime and `None` outside it. `currency_at("DE", "1990-01-01")` is `["EUR"]`, not the Deutsche Mark. For a withdrawn entry it returns the successor's current currency up to and including `withdrawal_date`.
 - **`introduced` and `is_active_on` have no data before 1974.** ISO 3166-1 starts in 1974; for a withdrawn entry before 1974-01-01 `is_active_on` is `null`.
 - **Club arrays reach back to the EU's 1958 founding.** `eu_membership` starts on 1958-01-01 (for `DE`); the EEA, eurozone and customs-union arrays start when those clubs did (1994, 1999, 1968-07-01). `is_eu_member_at`, `is_eea_member_at`, `is_eurozone_member_at` and `is_in_customs_union_at` answer for any date from 1958-01-01; they are not bounded by the 1974 limit, and before a club existed the answer is `false`. So `is_active_on("DE", "1960-01-01")` is `false` while `is_eu_member_at("DE", "1960-01-01")` is `true`.

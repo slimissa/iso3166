@@ -83,6 +83,24 @@ adopted only if the document is unambiguous about that code. Two primary
 documents that disagree are a `conflict` with both cited, and nothing is
 adopted.
 
+### Publication date, not decision date (2026-11-30)
+
+`introduced` is the publication date: the issue date a newsletter prints, or
+the date it labels "issued" when it prints two (the 1986 sheets carry "Date
+1986-05-05" and "issued 1986-07-14"; a sheet with one date is dated by it).
+When an ISO document gives an earlier decision or release date, the ledger
+keeps it as `decided` on that document and never adopts it, and
+`is_active_on` answers `false` between the two dates. The example is the 1992
+group: the ISO 3166/MA User Memo of 1993-03-19 says the Maintenance Agency
+"confirmed and released for public use" AM, AZ, GE, KG, KZ, MD, RU, TJ, TM and
+UZ at its meeting of 1992-03-24, and the newsletters that add them are dated
+1992-06-15 (GE 1992-08-28), so these codes are `introduced` on the newsletter
+date and the memo's date is recorded beside it. The same holds for any other
+memo or notice that gives a decision date: it is recorded, never adopted. A
+corrected re-issue of a sheet (No. 33 Rev., No. 34 Rev. 2) is a
+re-publication and dates nothing. Two documents that give different
+publication dates for one code remain a `conflict`, as above.
+
 ### OBP change history
 
 Only an entry that assigns the code dates it ("Assign code elements", "Add

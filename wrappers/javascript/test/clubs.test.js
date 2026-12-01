@@ -69,7 +69,7 @@ test("EEA provisional application counts (v1.12.1)", () => {
 });
 
 // v1.12.5, Query 11: activeOn is isActiveOn for every code.
-test("activeOn('1990-01-01'): 277 keys, 169 true, 29 false, 79 null", () => {
+test("activeOn('1990-01-01'): 277 keys, 177 true, 51 false, 49 null", () => {
   const r = reg.activeOn("1990-01-01");
   const vals = Object.values(r);
   assert.equal(vals.length, 277);
@@ -78,7 +78,8 @@ test("activeOn('1990-01-01'): 277 keys, 169 true, 29 false, 79 null", () => {
   // CS (withdrawn) is dated 2003-07-23 by Newsletter V-8: false on 1990-01-01.
   // NU is quarantined (Newsletter V-4 renames Niue in 2002): null, not false.
   // PU and FX (v1.14.0) have no withdrawal date: null.
-  assert.deepEqual([n(true), n(false), n(null)], [169, 29, 79]);
+  // RU, CZ and SK are dated by series III newsletters (1992, 1993): false.
+  assert.deepEqual([n(true), n(false), n(null)], [177, 51, 49]);
   for (const [code, v] of Object.entries(r)) {
     assert.equal(v, reg.isActiveOn(code, "1990-01-01"), code);
   }
@@ -86,7 +87,9 @@ test("activeOn('1990-01-01'): 277 keys, 169 true, 29 false, 79 null", () => {
   assert.equal(r.DD, true);
   assert.equal(r.BU, false);
   assert.equal(r.BJ, null);
-  assert.equal(vals.filter(Boolean).length, 169); // truthiness drops the 79
+  assert.equal(r.RU, false);
+  assert.equal(r.MM, true); // III-1, 1989-12-15
+  assert.equal(vals.filter(Boolean).length, 177); // truthiness drops the 49
   assert.throws(() => reg.activeOn("1990-13-01"), TypeError);
 });
 

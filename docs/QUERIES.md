@@ -90,7 +90,7 @@ field and array the answer is read from.
 | E59 | `region_tree` | `["GE"]` | `["Asia", "Western Asia"]` | exact | `region`, `subregion`, `intermediate_region` (the active entry) |
 | E60 | `region_tree` | `["BQ"]` | `["Americas", "Latin America and the Caribbean", "Caribbean"]` | exact | `region`, `subregion`, `intermediate_region` (the active entry) |
 | E61 | `region_tree` | `["BY"]` | `["Europe", "Eastern Europe"]` | exact | `region`, `subregion`, `intermediate_region` (the active entry) |
-| E62 | `is_active_on` | `["GE", "1977-01-01"]` | `null` | unknown (source silent; the active Georgia, not the withdrawn GEHH) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E62 | `is_active_on` | `["GE", "1977-01-01"]` | `false` | before 1992-08-28, when Newsletter III-28 added the active Georgia (not the withdrawn GEHH) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E63 | `is_active_on` | `["BQ", "1977-01-01"]` | `false` | exact (the active BQ, introduced 2010; not the withdrawn BQAQ) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E64 | `is_active_on` | `["BY", "1980-01-01"]` | `null` | unknown (quarantined; the active Belarus, not the withdrawn BYAA) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E65 | `successors` | `["GE"]` | `["KI", "TV"]` | exact | `replaced_by` (withdrawn) |
@@ -692,7 +692,7 @@ a separate release.
 1. A malformed date → `None`. Unknown code → `None`.
 2. **Active** entry (an active entry wins when a code is in both arrays, AI and
    SK):
-   a. `introduced` null → `None` (source silent; 77 of 252 entries).
+   a. `introduced` null → `None` (source silent; 47 of 252 entries).
    b. `date < introduced` → `None`.
    c. Otherwise a copy of its current `currency_codes` (`None` if null).
 3. **Withdrawn** entry:
@@ -1034,10 +1034,10 @@ the 252 active entries and the 25 withdrawn codes that are not also active:
 277 keys, sorted. `AI`, `BQ`, `BY`, `GE` and `SK` are in both lists; the active entry wins, as in
 `is_active_on`, so `active_on(d)[c] == is_active_on(c, d)` for every key.
 
-**`null` is not `false`.** On 1990-01-01 the answer is 169 `true`, 29 `false`
-and 79 `null` (161, 14 and 77 over the 252 active entries alone). 77 of the 79
+**`null` is not `false`.** On 1990-01-01 the answer is 177 `true`, 51 `false`
+and 49 `null` (169, 36 and 47 over the 252 active entries alone). 47 of the 49
 are active entries whose `introduced` is null (see "Known Nulls"), among them
-`CZ`, `SK`, `RU`; the other two are `PU` and `FX`, withdrawn without a date. Filtering on truthiness drops them without saying so.
+`UA`, `KG`, `BJ`; the other two are `PU` and `FX`, withdrawn without a date. Filtering on truthiness drops them without saying so.
 
 **Errors.** A malformed date raises, as in Query 9 (the CLI exits 2). A `date` is
 accepted in Python as in Query 9.
@@ -1047,7 +1047,7 @@ check pins it under `derived_queries.active_on` in the fixture).
 
 - `active_on("1990-01-01")["DE"]` → `true`; `["DD"]` → `true`; `["BU"]` → `false`
   (Burma, withdrawn 1989-12-05); `["BJ"]` → `null`.
-- `active_on("1990-01-01")` has 277 keys: 169 `true`, 29 `false`, 79 `null`. `["CS"]` is `false`: the
+- `active_on("1990-01-01")` has 277 keys: 177 `true`, 51 `false`, 49 `null`. `["CS"]` is `false`: the
   registry's `CS` is Serbia and Montenegro, dated 2003-07-23 by Newsletter V-8.
 
 **CLI.** `active-on DATE` prints one `CODE<TAB>true|false|unknown` line per code;
@@ -1056,10 +1056,10 @@ of answers, because no single code is "the" answer; 2 for a malformed `DATE`.
 
 ## Known Nulls
 
-The `introduced` field is null for 77 active entries (28 quarantined, 46 source
+The `introduced` field is null for 47 active entries (10 quarantined, 34 source
 silent, 3 not officially assigned) and 24 withdrawn entries (`CS` is dated).
-Reasons are in `tools/introduced_snapshot.json`'s `meta.null_reasons`. 175 active
-entries have a date. `is_active_on` returns `null` for the 77 active nulls.
+Reasons are in `tools/introduced_snapshot.json`'s `meta.null_reasons`. 205 active
+entries have a date. `is_active_on` returns `null` for the 47 active nulls.
 
 ## What no query answers
 

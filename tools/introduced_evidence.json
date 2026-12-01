@@ -63,13 +63,23 @@
     },
     {
       "code": "AM",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-27, New entry in ISO 3166 (Armenia)",
+        "number": "III-27",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-27\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"AM\" (verified on the page image)",
+        "sha256": "d50e9e3163dcbe626ab321dca56dde0602ff3349634130995865a4c501b5a5e9",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-27_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-27 (1992-06-15) assigns AM; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-27 adds the alpha-2 code AM (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -83,7 +93,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for AM (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "AN",
@@ -157,13 +181,37 @@
     },
     {
       "code": "AW",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1986-07-14",
+      "candidate": "1986-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 28, New entry in ISO 3166 (Aruba)",
+        "number": "No. 28",
+        "date": "1986-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"No. 28 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"---\", new entry \"AW\". The sheet's \"Date\" (1986-05-05) is recorded as decided; the date it labels \"issued\" is the issue date (verified on the page image)",
+        "sha256": "8cea4d9ad99aeaaba36dfe28d9fe82a9730ea492c4cbea8584d50c1380743dd9",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°28_1986-05-05.pdf\" (SHA256SUMS verified)",
+        "decided": "1986-05-05"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 28 (1986-07-14) assigns AW; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 28 adds the alpha-2 code AW (D4, D5); code, action and date verified on the page image; the sheet's Date 1986-05-05 is recorded as decided, not adopted",
+      "more_docs": [
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for AW, newsletter reference 28/86 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "AX",
@@ -188,13 +236,23 @@
     },
     {
       "code": "AZ",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2002-05-20",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date; ISO 3166-1 Newsletter V-4 (2002-05-20), English version nlv4e-div.html (sha256 in the SHA256SUMS of iso3166-sources-2026-11-25.tar.gz) shows the Wikipedia row's date is a name change for AZ (\"None of the code elements ... is changed\"), which supports the quarantine",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-35 REV, New entry in ISO 3166 (Azerbaijan), revised copy \"Engl. vers. corrected 1992-11\"",
+        "number": "III-35 REV",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-35REV\", marked \"Engl. vers. corrected 1992-11\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"AZ\". The original III-35 is not in the archive; the revised copy keeps the issue date (verified on the page image)",
+        "sha256": "40611f17ba64db63ee7c60bc430765e8faa69e5fd343f289452f86b4ae032db8",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-35_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-35 REV (1992-06-15) assigns AZ; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2002-05-20) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-35 REV adds the alpha-2 code AZ (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -208,27 +266,54 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for AZ (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "BA",
-      "current": null,
-      "candidate": "2002-05-20",
-      "class": "lead_only",
+      "current": "1992-09-30",
+      "candidate": "1992-09-30",
+      "class": "iso_primary",
       "doc": {
-        "title": "Wikipedia, ISO 3166-1, Changes (Edition/Newsletter table)",
-        "number": null,
-        "date": null,
+        "title": "ISO 3166 Newsletter III-38 or III-39, New entry in ISO 3166 (Bosnia and Herzegovina)",
+        "number": "III-38 or III-39",
+        "date": "1992-09-30",
         "urls": [
-          "https://en.wikipedia.org/w/index.php?title=ISO_3166-1&oldid=1258392980"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "row for BA, as recorded in tools/wikipedia_dates.json",
-        "sha256": null,
-        "retrieved": "2026-10-28 (tools/wikipedia_dates.json)"
+        "locator": "page 1, header \"Date 1992-09-30 No. III-3?\" (the last digit is corrected by hand on the English and French sides and reads 8 or 9; the file name says III-38); column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"BA\" (verified on the page image)",
+        "sha256": "7e5628eac0b0023769dcd003b7cb12a4a92775fa91d00eba0673e5828458ba1e",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-38_1992-09-30.pdf\" (SHA256SUMS verified)"
       },
-      "quote_ref": "tools/wikipedia_dates.json data.BA",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: 2002-05-20 is a change newsletter; Bosnia added ~1992; ISO 3166-1 Newsletter V-4 (2002-05-20), English version nlv4e-div.html (sha256 in the SHA256SUMS of iso3166-sources-2026-11-25.tar.gz) shows the Wikipedia row's date is a name change for BA (\"None of the code elements ... is changed\"), which supports the quarantine"
+      "quote_ref": "ISO 3166 Newsletter III-38 or III-39 (1992-09-30) assigns BA; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 2002-05-20 (tools/wikipedia_dates.json data.BA) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-38 or III-39 adds the alpha-2 code BA (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, the block after the first rule (BA, HR, SI), under the same heading; page 2 (an undated update of this memo) lists it among \"the earlier decided and released\" code elements: the row for BA (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "BB",
@@ -262,13 +347,36 @@
     },
     {
       "code": "BF",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1984-11-30",
+      "candidate": "1984-11-30",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 26, Upper Volta -> Burkina Faso (French \"INFORMATION SUR LES CODES DES PAYS\" on page 1, English on page 2)",
+        "number": "No. 26",
+        "date": "1984-11-30",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 2 (English), header \"No. 26 Date 1984-11-30\"; column 2 \"ALPHA-2 Code\": present entry \"HV\", new entry \"BF\" (a changed alpha-2 assigns the new code, D5); page 1 (French) the same (verified on the page image)",
+        "sha256": "dd51c078e42b49cdb628de7772d503d8751178853ccdffa2aada1a3213ace957",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°26_1984-11-30.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 26 (1984-11-30) assigns BF; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 26 adds the alpha-2 code BF (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for BF, newsletter reference 26/84 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "BG",
@@ -448,7 +556,31 @@
       "doc": null,
       "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
       "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; ISO page SUHH (Remark part 3): Belarus and Ukraine \"were separately coded in ISO 3166 already before the USSR was split\", and BY was Byelorussian SSR (ISO 3166-3 BYAA). That contradicts the quarantine reason; it gives no date, so nothing is adopted"
+      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; ISO page SUHH (Remark part 3): Belarus and Ukraine \"were separately coded in ISO 3166 already before the USSR was split\", and BY was Byelorussian SSR (ISO 3166-3 BYAA). That contradicts the quarantine reason; it gives no date, so nothing is adopted; ISO 3166 Newsletter III-19 (1992-06-15) only renames the entry (alpha-2 unchanged), and the 1993-03-19 User Memo marks BY \"already in ISO 3166-1988\": BY predates the 1988 edition, which contradicts the quarantine reason again; no document read dates it",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Newsletter III-19, change of short and official name",
+          "number": "III-19",
+          "date": "1992-06-15",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"Date 1992-06-15 No. III-19\"; column 2 \"Alpha-2 code\": present entry \"BY\", new entry \"BY ((unchanged))\"; short name BYELORUSSIAN SSR -> BELARUS, alpha-3 BYS -> BLR (verified on the page image)",
+          "sha256": "d0f37ce48e3d1b2f4c9c00c327cf05798db38a98f5f41583f1693b08baa3c03e",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-19_1992-06-15.pdf\" (SHA256SUMS verified)"
+        },
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, the row for BY marked \"** (already in ISO 3166-1988)\" (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "BZ",
@@ -482,13 +614,23 @@
     },
     {
       "code": "CD",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent; bound: not before 1997-07 (ISO page ZRCD: ZR reserved from 1997-07, when its name changed to this code). An inference, never a date",
+      "current": "1997-07-14",
+      "candidate": "1997-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter IV-2, Change of short name, official name, alpha-2 code, alpha-3 code (Zaire -> Congo, the Democratic Republic of the)",
+        "number": "IV-2",
+        "date": "1997-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1997-07-14 No. IV-2\"; column 2 \"Alpha-2 code\": present entry \"ZR\", new entry \"CD\" (a changed alpha-2 assigns the new code, D5) (verified on the page image)",
+        "sha256": "dba453b0a20a4417c82157890d6ca45dd2b40ffce53358e50e2bf867b4064696",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_IV-2_1997-07-14 (2).pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter IV-2 (1997-07-14) assigns CD; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter IV-2 adds the alpha-2 code CD (D4, D5); code, action and date verified on the page image",
       "bound": {
         "not_before": "1997-07",
         "doc": {
@@ -723,13 +865,36 @@
     },
     {
       "code": "CZ",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: successor state of Czechoslovakia/Yugoslavia; not a 1974 code"
+      "current": "1993-06-15",
+      "candidate": "1993-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-50, New entry in ISO 3166 (Czech Republic), partial replacement for Newsletter III-12",
+        "number": "III-50",
+        "date": "1993-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1993-06-15 No. III-50\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"CZ\" (verified on the page image)",
+        "sha256": "3ad6c8b833f33cc026de0f9c685cb0367ab749fba8959d421af089f330c56109",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-50_1993-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-50 (1993-06-15) assigns CZ; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-50 adds the alpha-2 code CZ (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, last block (SK, CZ), no decision date stated; page 2 repeats it: the row for CZ (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "DD",
@@ -823,13 +988,23 @@
     },
     {
       "code": "EE",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-16, New entry in ISO 3166 (Estonia); French INFO-SERVICES on page 1",
+        "number": "III-16",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 2 (English), header \"Date 1992-06-15 No. III-16\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"EE\"; page 1 (French) the same, \"Code alpha-2\" \"---\" -> \"EE\". The file name says 1991-02-10; the page says 1992-06-15 (verified on the page image)",
+        "sha256": "da89366248012b6da891b9d9383ecbe59b1cf90a6d3a0bf1a58020c03f01a5ad",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-16_1991-02-10.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-16 (1992-06-15) assigns EE; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-16 adds the alpha-2 code EE (D4, D5); code, action and date verified on the page image",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -843,7 +1018,20 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, \"The previously decided and released country code elements are reproduced here for information\": the row for EE (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "EG",
@@ -867,23 +1055,36 @@
     },
     {
       "code": "ER",
-      "current": null,
-      "candidate": "2012-02-15",
-      "class": "lead_only",
+      "current": "1993-07-16",
+      "candidate": "1993-07-16",
+      "class": "iso_primary",
       "doc": {
-        "title": "Wikipedia, ISO 3166-1, Changes (Edition/Newsletter table)",
-        "number": null,
-        "date": null,
+        "title": "ISO 3166 Newsletter III-56, New entry in ISO 3166 (Eritrea)",
+        "number": "III-56",
+        "date": "1993-07-16",
         "urls": [
-          "https://en.wikipedia.org/w/index.php?title=ISO_3166-1&oldid=1258392980"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "row for ER, as recorded in tools/wikipedia_dates.json",
-        "sha256": null,
-        "retrieved": "2026-10-28 (tools/wikipedia_dates.json)"
+        "locator": "page 1, header \"Date 1993-07-16 No. III-56\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"ER\" (verified on the page image)",
+        "sha256": "0c175b0c3738c531701a1e9f66323e8f20502bcdf791e72c5ec81f93b932c483",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-56_1993-07-16.pdf\" (SHA256SUMS verified)"
       },
-      "quote_ref": "tools/wikipedia_dates.json data.ER",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: 2012-02-15 is a change newsletter; Eritrea was added later (~1993)"
+      "quote_ref": "ISO 3166 Newsletter III-56 (1993-07-16) assigns ER; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 2012-02-15 (tools/wikipedia_dates.json data.ER) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-56 adds the alpha-2 code ER (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 2, an undated \"USER MEMO (update of the user memo of 1993-03-19)\": \"the ISO 3166 Maintenance Agency has recently fixed the following country code elements\": the row for ER (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "ES",
@@ -947,13 +1148,61 @@
     },
     {
       "code": "FM",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1986-07-14",
+      "candidate": "1986-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 33, New entry in ISO 3166 (Micronesia)",
+        "number": "No. 33",
+        "date": "1986-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"No. 33 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"---\", new entry \"FM\". The sheet's \"Date\" (1986-05-05) is recorded as decided; the date it labels \"issued\" is the issue date (verified on the page image)",
+        "sha256": "41149307e53a98428767930cf17c20ce6a490dc3ed241063b628a6c4a792a13c",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°33_1986-05-05.pdf\" (SHA256SUMS verified)",
+        "decided": "1986-05-05"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 33 (1986-07-14) assigns FM; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 33 adds the alpha-2 code FM (D4, D5); code, action and date verified on the page image; the sheet's Date 1986-05-05 is recorded as decided, not adopted",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Country Code Newsletter No. 33 Rev., replacement copy (col. 5 corrected), a re-publication",
+          "number": "No. 33 Rev.",
+          "date": "1986-08-04",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"No. 33 Rev. Date 1986-05-05 issued 1986-07-14 Corrected 1986-08-04\"; alpha-2 present entry \"---\", new entry \"FM\"; re-publication, does not date the code (D5) (verified on the page image)",
+          "sha256": "10a32ee13f533f7a60c91467dd1a12339e7c982914b1a62280881e9386781ad9",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°33Rev._1986-05-05.pdf\" (SHA256SUMS verified)",
+          "decided": "1986-05-05"
+        },
+        {
+          "title": "ISO 3166 Country Code Newsletter No. 33 Rev. 2, replacement copy (col. 5 corrected), a re-publication",
+          "number": "No. 33 Rev. 2",
+          "date": "1986-09-16",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"No. 33 Rev. 2 Date 1986-05-05 issued 1986-07-14 Corrected 1986-09-16\"; alpha-2 present entry \"---\", new entry \"FM\"; re-publication, does not date the code (D5) (verified on the page image)",
+          "sha256": "6718a9655d2f3bd345d565c87279d7e3a4b7b47657988fd51defa447ad9764c1",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°33Rev.2_1986-05-05.pdf\" (SHA256SUMS verified)",
+          "decided": "1986-05-05"
+        },
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for FM, newsletter reference 33/86 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "FO",
@@ -1027,13 +1276,23 @@
     },
     {
       "code": "GE",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-08-28",
+      "candidate": "1992-08-28",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-28, New entry in ISO 3166 (Georgia)",
+        "number": "III-28",
+        "date": "1992-08-28",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-08-28 No. III-28\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"GE\" (verified on the page image)",
+        "sha256": "512afdcc35d4de01df91abde64fdb1b8ec0795a7608ffb189da9550103486870",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-28_1992-08-28.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-28 (1992-08-28) assigns GE; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later. The memo notes changes for Georgia against its January 1992 memo.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-28 adds the alpha-2 code GE (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -1047,7 +1306,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for GE (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "GF",
@@ -1162,13 +1435,36 @@
     },
     {
       "code": "GS",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1993-07-23",
+      "candidate": "1993-07-23",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-54, New entry in ISO 3166 (South Georgia and the South Sandwich Islands)",
+        "number": "III-54",
+        "date": "1993-07-23",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1993-07-23 No. III-54\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"GS\" (verified on the page image)",
+        "sha256": "bd139ab501c467a8db2dbc024f138275698c8747dae15a94308bc89e50c7dcee",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-54_1993-07-23.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-54 (1993-07-23) assigns GS; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-54 adds the alpha-2 code GS (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 2, an undated \"USER MEMO (update of the user memo of 1993-03-19)\": \"the ISO 3166 Maintenance Agency has recently fixed the following country code elements\": the row for GS (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "GT",
@@ -1242,13 +1538,36 @@
     },
     {
       "code": "HR",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-26, New entry in ISO 3166 (Croatia)",
+        "number": "III-26",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-26\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"HR\" (verified on the page image)",
+        "sha256": "590c5166058798427a732449ebc87acbc0de448433c09ec79de0cf59b9860292",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-26_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-26 (1992-06-15) assigns HR; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-26 adds the alpha-2 code HR (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, the block after the first rule (BA, HR, SI), under the same heading; page 2 (an undated update of this memo) lists it among \"the earlier decided and released\" code elements: the row for HR (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "HT",
@@ -1465,12 +1784,22 @@
     {
       "code": "KG",
       "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-32, New entry in ISO 3166 (Kyrgyzstan)",
+        "number": "III-32",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-32\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"KG\" (verified on the page image)",
+        "sha256": "c09e5fad078bbbcb6156c0ddc985889236b3965d2e83edee89804521f001e948",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-32_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "Newsletter III-32 (1992-06-15) assigns KG, but Newsletter III-32 Rev. (1993-07-25) \"Cancels and replaces Newsletter III-32\" and shows KG as the present entry, changing only the official name (more_docs)",
       "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "reason": "the only assigning newsletter is cancelled and replaced by one that does not assign KG; not adopted (D7: the documents are not unambiguous about KG's issue date). The 1974 list candidate is refused: post-Soviet state, SU deleted by III-37; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -1484,7 +1813,32 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Newsletter III-32 Rev., Change of official name (Kyrgyzstan), cancels and replaces Newsletter III-32",
+          "number": "III-32 Rev.",
+          "date": "1993-07-25",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"Cancels and replaces Newsletter III-32\", \"Date 1993-07-25 No. III-32 Rev.\"; column 2 \"Alpha-2 code\": present entry \"KG\", new entry \"KG ((unchanged))\" (verified on the page image)",
+          "sha256": "258eafe0b66c6724b51676f352c34b816f55497fbf47986396921bdaeda9a495",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-32Rev_1993-07-25.pdf\" (SHA256SUMS verified)"
+        },
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for KG (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "KH",
@@ -1592,13 +1946,23 @@
     },
     {
       "code": "KZ",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2002-05-20",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date; ISO 3166-1 Newsletter V-4 (2002-05-20), English version nlv4e-div.html (sha256 in the SHA256SUMS of iso3166-sources-2026-11-25.tar.gz) shows the Wikipedia row's date is a name change for KZ (\"None of the code elements ... is changed\"), which supports the quarantine",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-31, New entry in ISO 3166 (Kazakhstan)",
+        "number": "III-31",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-31\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"KZ\" (verified on the page image)",
+        "sha256": "562d3069ccbbf773bb7846fc6e76536c2e2658ac26d4fc220a48cb3ff2730e3d",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-31_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-31 (1992-06-15) assigns KZ; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2002-05-20) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-31 adds the alpha-2 code KZ (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -1612,7 +1976,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for KZ (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "LA",
@@ -1686,13 +2064,23 @@
     },
     {
       "code": "LT",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-18, New entry in ISO 3166 (Lithuania)",
+        "number": "III-18",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-18\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"LT\" (verified on the page image)",
+        "sha256": "cb3f09621342431a9a7414573a9711188eb0a0abc22a6b4e7ba97b3e833e061a",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-18_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-18 (1992-06-15) assigns LT; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-18 adds the alpha-2 code LT (D4, D5); code, action and date verified on the page image",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -1706,7 +2094,20 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, \"The previously decided and released country code elements are reproduced here for information\": the row for LT (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "LU",
@@ -1720,13 +2121,23 @@
     },
     {
       "code": "LV",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-17, New entry in ISO 3166 (Latvia)",
+        "number": "III-17",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-17\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"LV\" (verified on the page image)",
+        "sha256": "1f8948e7d2ea60c2dae1b44d8b820ff33b58e145cb14fbea592fd20d606b60ee",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-17_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-17 (1992-06-15) assigns LV; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-17 adds the alpha-2 code LV (D4, D5); code, action and date verified on the page image",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -1740,7 +2151,20 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, \"The previously decided and released country code elements are reproduced here for information\": the row for LV (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "LY",
@@ -1774,23 +2198,23 @@
     },
     {
       "code": "MD",
-      "current": null,
-      "candidate": "2008-03-31",
-      "class": "lead_only",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
       "doc": {
-        "title": "Wikipedia, ISO 3166-1, Changes (Edition/Newsletter table)",
-        "number": null,
-        "date": null,
+        "title": "ISO 3166 Newsletter III-36, New entry in ISO 3166 (Moldova, Republic of)",
+        "number": "III-36",
+        "date": "1992-06-15",
         "urls": [
-          "https://en.wikipedia.org/w/index.php?title=ISO_3166-1&oldid=1258392980"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "row for MD, as recorded in tools/wikipedia_dates.json",
-        "sha256": null,
-        "retrieved": "2026-10-28 (tools/wikipedia_dates.json)"
+        "locator": "page 1, header \"Date 1992-06-15 No. III-36\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"MD\" (verified on the page image)",
+        "sha256": "28ad08d415c409476174128cc2dc850f6c16be066ed46a2cc49a4945d2de488e",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-36_1992-06-15.pdf\" (SHA256SUMS verified)"
       },
-      "quote_ref": "tools/wikipedia_dates.json data.MD",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: 2008-03-31 is a change newsletter; Moldova added ~1992; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date; ISO 3166-1 Newsletter VI-2 (2008-04-08) changes MD's short name only; it does not assign MD",
+      "quote_ref": "ISO 3166 Newsletter III-36 (1992-06-15) assigns MD; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 2008-03-31 (tools/wikipedia_dates.json data.MD) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-36 adds the alpha-2 code MD (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -1804,7 +2228,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for MD (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "ME",
@@ -1859,13 +2297,61 @@
     },
     {
       "code": "MH",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1986-07-14",
+      "candidate": "1986-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 34, New entry in ISO 3166 (Marshall Islands)",
+        "number": "No. 34",
+        "date": "1986-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"No. 34 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"---\", new entry \"MH\". The sheet's \"Date\" (1986-05-05) is recorded as decided; the date it labels \"issued\" is the issue date (verified on the page image)",
+        "sha256": "4415d8fbb9eebf228ba9f3fffb149a49abcb68913c8efe2b9a15dc3150d9ad7a",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°34_1986-05-05.pdf\" (SHA256SUMS verified)",
+        "decided": "1986-05-05"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 34 (1986-07-14) assigns MH; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 34 adds the alpha-2 code MH (D4, D5); code, action and date verified on the page image; the sheet's Date 1986-05-05 is recorded as decided, not adopted",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Country Code Newsletter No. 34 Rev., replacement copy (col. 5 corrected), a re-publication",
+          "number": "No. 34 Rev.",
+          "date": "1986-08-04",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"No. 34 Rev. Date 1986-05-05 issued 1986-07-14 Corrected 1986-08-04\"; alpha-2 present entry \"---\", new entry \"MH\"; re-publication, cancelled by No. 34 Rev. 2 (verified on the page image)",
+          "sha256": "f41368898c3349af4c6d2964d074884d6006319c9fcae257e773d44b2d7f6a34",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°34Rev._1986-05-05.pdf\" (SHA256SUMS verified)",
+          "decided": "1986-05-05"
+        },
+        {
+          "title": "ISO 3166 Country Code Newsletter No. 34 Rev. 2, replacement copy (col. 5 corrected), a re-publication",
+          "number": "No. 34 Rev. 2",
+          "date": "1986-09-16",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"No. 34 Rev. 2 Date 1986-05-05 issued 1986-07-14 Corrected 1986-09-16\"; alpha-2 present entry \"---\", new entry \"MH\"; re-publication, marked \"No.34 Rev.1 cancelled; Newsletter 34 re-installed\" (verified on the page image)",
+          "sha256": "5e8ecef768bc644f2f4ab7c402e7ef9ef1d09e4cda174671b0ff936383c4c510",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°34Rev.2_1986-05-05.pdf\" (SHA256SUMS verified)",
+          "decided": "1986-05-05"
+        },
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for MH, newsletter reference 34/86 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "MI",
@@ -1879,13 +2365,36 @@
     },
     {
       "code": "MK",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1993-07-16",
+      "candidate": "1993-07-16",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-57, New entry in ISO 3166 (Macedonia, the former Yugoslav Republic of)",
+        "number": "III-57",
+        "date": "1993-07-16",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1993-07-16 No. III-57\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"MK\" (the name and the numeric 807 are marked provisional) (verified on the page image)",
+        "sha256": "a197884e97c9b5747d6c3a41fb7e17a5f5c2a9df79d30ebec8303b6060b0a0e1",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-57_1993-07-16.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-57 (1993-07-16) assigns MK; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-57 adds the alpha-2 code MK (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 2, an undated \"USER MEMO (update of the user memo of 1993-03-19)\": \"the ISO 3166 Maintenance Agency has recently fixed the following country code elements\": the row for MK (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "ML",
@@ -1899,13 +2408,23 @@
     },
     {
       "code": "MM",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2011-06-12",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [confirmed]: successor of BU, withdrawn 1989-12-05 (tree); bound: not before 1989-12 (ISO page BUMM: BU reserved from 1989-12, when its name changed to this code). An inference, never a date",
+      "current": "1989-12-15",
+      "candidate": "1989-12-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-1, Change of short name, official name and alpha-coding (Burma -> Myanmar)",
+        "number": "III-1",
+        "date": "1989-12-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 3 (\"(Continued)\"), header \"Date 1989-12-15 No. III-1\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"MM\"; remarks \"Previous entry: BURMA\" (page 1 deletes BU) (verified on the page image)",
+        "sha256": "4a27447f3c7a2c244545887a6c86e10fefffa54fec4607fb451b26178456f6d8",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-1_1989-12-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-1 (1989-12-15) assigns MM; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2011-06-12) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-1 adds the alpha-2 code MM (D4, D5); code, action and date verified on the page image",
       "bound": {
         "not_before": "1989-12",
         "doc": {
@@ -1943,13 +2462,37 @@
     },
     {
       "code": "MP",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1986-07-14",
+      "candidate": "1986-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 32, New entry in ISO 3166 (Northern Mariana Islands)",
+        "number": "No. 32",
+        "date": "1986-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"No. 32 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"---\", new entry \"MP\". The sheet's \"Date\" (1986-05-05) is recorded as decided; the date it labels \"issued\" is the issue date (verified on the page image)",
+        "sha256": "c7d77b664262a178490022083b2e87c5084e2b30c18ab04361a7674223f2821d",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°32_1986-05-05.pdf\" (SHA256SUMS verified)",
+        "decided": "1986-05-05"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 32 (1986-07-14) assigns MP; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 32 adds the alpha-2 code MP (D4, D5); code, action and date verified on the page image; the sheet's Date 1986-05-05 is recorded as decided, not adopted",
+      "more_docs": [
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for MP, newsletter reference 32/86 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "MQ",
@@ -2374,13 +2917,37 @@
     },
     {
       "code": "PW",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1986-07-14",
+      "candidate": "1986-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 35, New entry in ISO 3166 (Palau)",
+        "number": "No. 35",
+        "date": "1986-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"No. 35 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"---\", new entry \"PW\". The sheet's \"Date\" (1986-05-05) is recorded as decided; the date it labels \"issued\" is the issue date (verified on the page image)",
+        "sha256": "66db2b25a1b8c86b62d41f3293b42f75dd10bf367b396abd8248965456cdd5e9",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°35_1986-05-05.pdf\" (SHA256SUMS verified)",
+        "decided": "1986-05-05"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 35 (1986-07-14) assigns PW; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 35 adds the alpha-2 code PW (D4, D5); code, action and date verified on the page image; the sheet's Date 1986-05-05 is recorded as decided, not adopted",
+      "more_docs": [
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for PW, newsletter reference 35/86 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "PY",
@@ -2465,13 +3032,23 @@
     },
     {
       "code": "RU",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-29, New entry in ISO 3166 (Russian Federation)",
+        "number": "III-29",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-29\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"RU\" (verified on the page image)",
+        "sha256": "5d28ad41d86d10935bd431d7dd053daa38d6221d5075ed2cfdb5591d61030123",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-29_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-29 (1992-06-15) assigns RU; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-29 adds the alpha-2 code RU (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -2485,7 +3062,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for RU (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "RW",
@@ -2579,13 +3170,36 @@
     },
     {
       "code": "SI",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: successor state of Czechoslovakia/Yugoslavia; not a 1974 code"
+      "current": "1993-06-15",
+      "candidate": "1993-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-38, New entry in ISO 3166 (Slovenia)",
+        "number": "III-38",
+        "date": "1993-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1993-06-15 No. III-38\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"SI\" (verified on the page image)",
+        "sha256": "db450d59e58f42da1bcd9d4a32f48a197d9dec8a7efb14488f88bb3578d0c823",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-38_1993-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-38 (1993-06-15) assigns SI; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-38 adds the alpha-2 code SI (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, the block after the first rule (BA, HR, SI), under the same heading; page 2 (an undated update of this memo) lists it among \"the earlier decided and released\" code elements: the row for SI (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "SJ",
@@ -2599,13 +3213,36 @@
     },
     {
       "code": "SK",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: successor state of Czechoslovakia/Yugoslavia; not a 1974 code"
+      "current": "1993-06-15",
+      "candidate": "1993-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-49, New entry in ISO 3166 (Slovakia), partial replacement for Newsletter III-12",
+        "number": "III-49",
+        "date": "1993-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1993-06-15 No. III-49\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"SK\" (verified on the page image)",
+        "sha256": "805807bf7ac7fa01a18a4a6badf0d54801ac52ad2872a3ab49f73148ba3228ce",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-49_1993-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-49 (1993-06-15) assigns SK; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-49 adds the alpha-2 code SK (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, last block (SK, CZ), no decision date stated; page 2 repeats it: the row for SK (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "SL",
@@ -2813,13 +3450,23 @@
     },
     {
       "code": "TJ",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-33, New entry in ISO 3166 (Tajikistan)",
+        "number": "III-33",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-33\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"TJ\" (verified on the page image)",
+        "sha256": "c911b4a43386a168d8b7da6688fb2471c8cc3b48e8b51cecf986c1c142b7f3b8",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-33_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-33 (1992-06-15) assigns TJ; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-33 adds the alpha-2 code TJ (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -2833,7 +3480,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for TJ (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "TK",
@@ -2868,13 +3529,23 @@
     },
     {
       "code": "TM",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-30, New entry in ISO 3166 (Turkmenistan)",
+        "number": "III-30",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-30\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"TM\" (verified on the page image)",
+        "sha256": "8e46f2625f09fc3de9f62c430de0c424d1c72852ef2b5e144e6fd048e9fc1950",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-30_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-30 (1992-06-15) assigns TM; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-30 adds the alpha-2 code TM (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -2888,7 +3559,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for TM (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "TN",
@@ -2978,7 +3663,31 @@
       "doc": null,
       "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
       "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; ISO page SUHH (Remark part 3): Belarus and Ukraine \"were separately coded in ISO 3166 already before the USSR was split\", and BY was Byelorussian SSR (ISO 3166-3 BYAA). That contradicts the quarantine reason; it gives no date, so nothing is adopted"
+      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; ISO page SUHH (Remark part 3): Belarus and Ukraine \"were separately coded in ISO 3166 already before the USSR was split\", and BY was Byelorussian SSR (ISO 3166-3 BYAA). That contradicts the quarantine reason; it gives no date, so nothing is adopted; ISO 3166 Newsletter III-23 (1992-04-19) only renames the entry (alpha-2 unchanged), and the 1993-03-19 User Memo marks UA \"already in ISO 3166-1988\": UA predates the 1988 edition, which contradicts the quarantine reason again; no document read dates it",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Newsletter III-23, change of short and official name",
+          "number": "III-23",
+          "date": "1992-04-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, header \"Date 1992-04-19 No. III-23\"; column 2 \"Alpha-2 code\": present entry \"UA\", new entry \"UA ((unchanged))\"; short name UKRAINIAN SSR -> UKRAINE (verified on the page image)",
+          "sha256": "10b19cba0501ee5d8b46a77c8a79c2dad8039b7c9186b6f1b9aaccd1ee3a0731",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-23_1992-04-19.pdf\" (SHA256SUMS verified)"
+        },
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, the row for UA marked \"** (already in ISO 3166-1988)\" (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "UG",
@@ -3002,13 +3711,37 @@
     },
     {
       "code": "UM",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1986-07-14",
+      "candidate": "1986-07-14",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Country Code Newsletter No. 37, New entry in ISO 3166 (United States Minor Outlying Islands)",
+        "number": "No. 37",
+        "date": "1986-07-14",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"No. 37 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"---\", new entry \"UM\". The sheet's \"Date\" (1986-05-05) is recorded as decided; the date it labels \"issued\" is the issue date (verified on the page image)",
+        "sha256": "e572a757019e1b3f816abebd53cfe60f9169fa226932e3df915f8c5a034a93b5",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_N°37_1986-05-05.pdf\" (SHA256SUMS verified)",
+        "decided": "1986-05-05"
+      },
+      "quote_ref": "ISO 3166 Country Code Newsletter No. 37 (1986-07-14) assigns UM; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Country Code Newsletter No. 37 adds the alpha-2 code UM (D4, D5); code, action and date verified on the page image; the sheet's Date 1986-05-05 is recorded as decided, not adopted",
+      "more_docs": [
+        {
+          "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+          "number": "MA 201",
+          "date": "1987-08",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 4, \"New entities in ISO 3166\" (or page 2 \"Changes in name and codes\"): the row for UM, newsletter reference 37/86 (verified on the page image)",
+          "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "US",
@@ -3032,13 +3765,23 @@
     },
     {
       "code": "UZ",
-      "current": null,
-      "candidate": "1974-09-15",
-      "class": "inference",
-      "doc": null,
-      "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py",
-      "verdict": "unconfirmed",
-      "reason": "quarantined [likely]: post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition; bound: not before 1992 (ISO page SUHH: SU removed from ISO 3166-1 in 1992, divided into this code and 12 others). An inference about the earliest possible date, never a date",
+      "current": "1992-06-15",
+      "candidate": "1992-06-15",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-34, New entry in ISO 3166 (Uzbekistan)",
+        "number": "III-34",
+        "date": "1992-06-15",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1992-06-15 No. III-34\"; column 2 \"Alpha-2 code\": present entry \"---\", new entry \"UZ\" (verified on the page image)",
+        "sha256": "1014a6a076db0521adb192ea922a2fcfacbdce3c51b6ee83d5df7c771129909d",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-34_1992-06-15.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-34 (1992-06-15) assigns UZ; issue date adopted (decision D3: the newsletter's printed issue date). The previous candidate 1974-09-15 (LIST_1974 in tools/build_introduced_snapshot.py) is refused: this newsletter adds the code later.",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-34 adds the alpha-2 code UZ (D4, D5); code, action and date verified on the page image; the 1992-03-24 decision in the 1993-03-19 User Memo is recorded in more_docs as decided, not adopted",
       "bound": {
         "not_before": "1992",
         "doc": {
@@ -3052,7 +3795,21 @@
           "sha256": "c41b032e412401efef061b4a56e530ec05abf5267aad8bd73bc714fa14f55ff3",
           "retrieved": "Firefox save of the OBP page by the maintainer, 2026-11-25; iso3166-sources-2026-11-25.tar.gz obp-reserved/SU.html (SHA256SUMS verified)"
         }
-      }
+      },
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 1, under \"At its meeting 1992-03-24, the ISO 3166 Maintenance Agency, on its part, has confirmed and released for public use the country code elements listed hereafter\": the row for UZ (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)",
+          "decided": "1992-03-24"
+        }
+      ]
     },
     {
       "code": "VA",
@@ -3196,13 +3953,36 @@
     },
     {
       "code": "YT",
-      "current": null,
-      "candidate": null,
-      "class": "lead_only",
-      "doc": null,
-      "quote_ref": null,
-      "verdict": "unconfirmed",
-      "reason": "source silent"
+      "current": "1993-07-12",
+      "candidate": "1993-07-12",
+      "class": "iso_primary",
+      "doc": {
+        "title": "ISO 3166 Newsletter III-48, New entry in ISO 3166 (Mayotte)",
+        "number": "III-48",
+        "date": "1993-07-12",
+        "urls": [
+          "https://www.iso.org/committee/48750.html"
+        ],
+        "locator": "page 1, header \"Date 1993-07-12 No. III-48\"; column 2 \"Alpha-2 code\": present entry \"- - -\", new entry \"YT\" (verified on the page image)",
+        "sha256": "3adc0e38eb96d30741fcf71385416f300c7d398735ce465b1b31ed7a95c73863",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_Newsletter_III-48_1993-07-12.pdf\" (SHA256SUMS verified)"
+      },
+      "quote_ref": "ISO 3166 Newsletter III-48 (1993-07-12) assigns YT; issue date adopted (decision D3: the newsletter's printed issue date).",
+      "verdict": "adopted",
+      "reason": "ISO 3166 Newsletter III-48 adds the alpha-2 code YT (D4, D5); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO 3166 Maintenance Agency, USER MEMO 1993-03-19 (\"Update of the notice 1992-01-17/24 and of 1992-03-27/1992-06-27\"), with its undated update on page 2",
+          "number": null,
+          "date": "1993-03-19",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "page 2, an undated \"USER MEMO (update of the user memo of 1993-03-19)\": \"the ISO 3166 Maintenance Agency has recently fixed the following country code elements\": the row for YT (verified on the page image)",
+          "sha256": "10f3c5400b8b7cb0a27da8bf056f98e88db79039b01ef10454bff0d7b839c8cc",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_Update of the notice 1992-01-17_24 and of 1992-03-27_1992-06-27 and 1993-03-19.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "YU",

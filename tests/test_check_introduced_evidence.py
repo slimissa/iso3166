@@ -129,12 +129,16 @@ def _primary(led, code="SS", date_="2011-08-09"):
     (lambda led: _row(led, "RU").update(bound={"not_before": "1992", "doc": {"title": "x"}}), "RU: bound doc keys are not"),
     (lambda led: _row(led, "PS").update(bound={"not_before": "2000", "doc": _row(led, "PS")["doc"]}),
      "PS: adopted 1999-10-01 is before its bound 2000"),
+    (lambda led: _row(led, "AW")["doc"].update(decided="1986-5-5"), "AW: iso_primary decided '1986-5-5' is not YYYY-MM-DD"),
+    (lambda led: _row(led, "AW")["doc"].update(decided="1986-08-01"), "AW: iso_primary decided 1986-08-01 is after the document's date 1986-07-14"),
+    (lambda led: _row(led, "AW")["doc"].update(decision="1986-05-05"), "AW: doc keys are not"),
 ], ids=["no-rows", "missing-row", "duplicate-row", "unsorted", "missing-key", "extra-key", "bad-date",
         "bad-class", "bad-verdict", "empty-reason", "bad-doc", "current-drift", "adopted-inference",
         "adopted-ma-member", "adopted-lead", "primary-no-sha", "primary-no-url", "adopted-differs-from-tree",
         "adopted-withdrawn-differs", "adopted-no-candidate", "conflict-equal", "recheck-passed", "recheck-malformed",
         "archive-not-id_", "archive-without-original", "more-docs-empty", "more-docs-bad",
-        "bound-no-doc", "bound-bad-date", "bound-bad-doc", "adopted-before-bound"])
+        "bound-no-doc", "bound-bad-date", "bound-bad-doc", "adopted-before-bound",
+        "decided-malformed", "decided-after-date", "doc-unknown-key"])
 def test_each_rule_is_enforced(change, expect):
     found = _broken(change)
     assert any(expect in p for p in found), found
@@ -174,7 +178,10 @@ def test_every_adoption_cites_an_assignment():
 
     OBP rows cite an assignment entry of the code's own page, never the
     2011-12-13 alignment entry. Newsletter rows cite the alpha-2 cell whose
-    new entry is the code (series V) and are dated by the issue date."""
+    new entry is the code and are dated by the issue date. Series V and VI
+    are Internet Archive captures of iso.org; the pre-1997 series (No. 25 to
+    49, III, IV) are scans from the ISO/TC 46 documents page, read on the page
+    image (D4 of the 2026-11-30 session), never from OCR alone."""
     for r in LEDGER["rows"]:
         if r["class"] != "iso_primary":
             continue
@@ -184,21 +191,44 @@ def test_every_adoption_cites_an_assignment():
             assert r["quote_ref"].split(" ", 1)[1].split(";")[0] in ("Assign code elements", "Add new entry"), c
             assert doc["urls"] == [f"https://www.iso.org/obp/ui/#iso:code:3166:{c}"]
         else:
-            assert doc["number"].startswith(("V-", "VI-")), c
             assert f'new entry "{c}"' in doc["locator"], c
             assert r["candidate"] == doc["date"], c
-            assert any(u.startswith("https://web.archive.org/web/") and "id_/" in u for u in doc["urls"]), c
+            if doc["number"].startswith(("V-", "VI-")):
+                assert any(u.startswith("https://web.archive.org/web/") and "id_/" in u for u in doc["urls"]), c
+            else:
+                assert doc["number"].startswith(("No. ", "III-", "IV-")), c
+                assert doc["urls"] == ["https://www.iso.org/committee/48750.html"], c
+                assert doc["locator"].endswith("(verified on the page image)"), c
+
+
+PRE_1997 = {
+    # Country Code Newsletters (1984-1986): BF by No. 26; the 1986 sheets print
+    # "Date 1986-05-05" and "issued 1986-07-14", and the issue date dates the code.
+    "BF": ("No. 26", "1984-11-30"), "AW": ("No. 28", "1986-07-14"), "MP": ("No. 32", "1986-07-14"),
+    "FM": ("No. 33", "1986-07-14"), "MH": ("No. 34", "1986-07-14"), "PW": ("No. 35", "1986-07-14"),
+    "UM": ("No. 37", "1986-07-14"),
+    # Series III (3rd edition, 1988) and IV (4th edition, 1993).
+    "MM": ("III-1", "1989-12-15"), "EE": ("III-16", "1992-06-15"), "LV": ("III-17", "1992-06-15"),
+    "LT": ("III-18", "1992-06-15"), "HR": ("III-26", "1992-06-15"), "AM": ("III-27", "1992-06-15"),
+    "GE": ("III-28", "1992-08-28"), "RU": ("III-29", "1992-06-15"), "TM": ("III-30", "1992-06-15"),
+    "KZ": ("III-31", "1992-06-15"), "TJ": ("III-33", "1992-06-15"), "UZ": ("III-34", "1992-06-15"),
+    "AZ": ("III-35 REV", "1992-06-15"), "MD": ("III-36", "1992-06-15"),
+    "BA": ("III-38 or III-39", "1992-09-30"), "SI": ("III-38", "1993-06-15"),
+    "SK": ("III-49", "1993-06-15"), "CZ": ("III-50", "1993-06-15"), "YT": ("III-48", "1993-07-12"),
+    "GS": ("III-54", "1993-07-23"), "ER": ("III-56", "1993-07-16"), "MK": ("III-57", "1993-07-16"),
+    "CD": ("IV-2", "1997-07-14"),
+}
 
 
 def test_the_newsletter_adoptions():
-    """Series V: nine codes, each dated by the newsletter that assigns it."""
+    """Series V: nine codes; the pre-1997 series: 30, each dated by the newsletter that assigns it."""
     got = {r["code"]: (r["doc"]["number"], r["candidate"]) for r in LEDGER["rows"]
-           if r["class"] == "iso_primary" and r["doc"]["number"]}
+           if r["class"] == "iso_primary" and r["verdict"] == "adopted" and r["doc"]["number"]}
     assert got == {"PS": ("V-2", "1999-10-01"), "TL": ("V-5", "2002-05-20"),
                    "CS": ("V-8", "2003-07-23"), "AX": ("V-9", "2004-02-13"),
                    "GG": ("V-11", "2006-03-29"), "IM": ("V-11", "2006-03-29"),
                    "JE": ("V-11", "2006-03-29"), "ME": ("V-12", "2006-09-26"),
-                   "RS": ("V-12", "2006-09-26")}
+                   "RS": ("V-12", "2006-09-26"), **PRE_1997}
     ss = _row(LEDGER, "SS")
     assert [d["number"] for d in ss["more_docs"]] == ["VI-10"]
     assert ss["more_docs"][0]["date"] == ss["candidate"] == "2011-08-09"
@@ -216,7 +246,33 @@ def test_predecessor_bounds_are_inference_only():
     assert bounded == {**{c: "1992" for c in "AM AZ EE GE KG KZ LT LV MD RU TJ TM UZ".split()},
                        "MM": "1989-12", "CD": "1997-07"}
     for r in LEDGER["rows"]:
-        if "bound" in r:
-            assert r["class"] in ("inference", "lead_only"), r["code"]
+        if "bound" not in r:
+            continue
+        if r["verdict"] == "adopted":
+            # The newsletter dates the code; the bound only had to hold (rule 6).
+            assert r["class"] == "iso_primary" and r["candidate"] == r["doc"]["date"], r["code"]
+            assert r["candidate"][:len(r["bound"]["not_before"])] >= r["bound"]["not_before"], r["code"]
+        else:
             assert (r["verdict"], r["current"]) == ("unconfirmed", None), r["code"]
             assert f"not before {r['bound']['not_before']}" in r["reason"], r["code"]
+
+
+def test_a_decision_date_is_recorded_never_adopted():
+    """introduced is the publication date. A decision or release date an ISO
+    document states (the 1993-03-19 User Memo's 1992-03-24 meeting; the 1986
+    sheets' "Date" beside "issued") is kept as `decided` and never adopted."""
+    decided = {}
+    for r in LEDGER["rows"]:
+        for d in [r["doc"]] + r.get("more_docs", []):
+            if d and "decided" in d:
+                decided.setdefault(r["code"], set()).add(d["decided"])
+                if r["verdict"] == "adopted":
+                    assert r["candidate"] != d["decided"], r["code"]
+    assert {c for c, s in decided.items() if "1992-03-24" in s} == set("AM AZ GE KG KZ MD RU TJ TM UZ".split())
+    assert {c for c, s in decided.items() if "1986-05-05" in s} == set("AW FM MH MP PW UM".split())
+
+
+def test_kg_is_not_adopted_because_its_newsletter_was_cancelled():
+    kg = _row(LEDGER, "KG")
+    assert (kg["class"], kg["verdict"], kg["current"]) == ("iso_primary", "unconfirmed", None)
+    assert [d["number"] for d in kg["more_docs"]][:1] == ["III-32 Rev."]

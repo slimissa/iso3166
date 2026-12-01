@@ -16,22 +16,22 @@ registry is the repository's real `iso3166.json`.
 
 ## The failures
 
-1. **Naive: is the code in today's list?** It rejects 673 trades. 483 of them
-   are genuine, correct trades in withdrawn codes, and 190 are bugs, and the
+1. **Naive: is the code in today's list?** It rejects 660 trades. 475 of them
+   are genuine, correct trades in withdrawn codes, and 185 are bugs, and the
    validator gives the same answer for both. A report built on it silently
    loses the Soviet and Yugoslav years.
 2. **Silent-fail: `if reg.is_active_on(code, date):`.** The query is
    tri-state. `true` and `false` are answers; `null` means the registry's
    source is silent about when the code began. `None` is falsy, so the `if`
-   drops all 1,677 of those trades (77 distinct codes, among them `RU`, `CZ` and
-   `UA`), every one of them valid. That is 16.8 percent of the data, gone with
+   drops all 688 of those trades (47 distinct codes, among them `UA`, `GP` and
+   `TK`), every one of them valid. That is 6.9 percent of the data, gone with
    no error.
 
 ## The solutions
 
 3. **Temporal: `is_active_on(code, trade_date)`, read with `is True`,
    `is False` and `is None`.** It accepts the genuine legacy trades, catches
-   all 190 stale codes, and has no false accepts or false rejects against the
+   all 185 stale codes, and has no false accepts or false rejects against the
    generator's labels. The `null` rows are not rejected and not accepted: they
    are a third list, to be reviewed or resolved by another source.
 
@@ -46,43 +46,43 @@ several heirs would be a guess; this one does not.
 
 ```text
 Historical entity resolution: 10,000 synthetic trades, 1990-01-01 to 2024-12-31
-seed 3166; generator truth: 9,810 valid, 190 stale_code; notional $5,001,738,000
+seed 3166; generator truth: 9,815 valid, 185 stale_code; notional $5,001,487,000
 
 == Scenario 1: naive (is the code in today's list?) ==
-accepted : 9,327 (93.3%)
-rejected : 673 (6.7%), notional $339,861,000
-  genuine trades rejected (truth=valid): 483, notional $243,186,000
-  bugs rejected (truth=stale_code)     : 190
-  rejected codes: SU 239, YU 114, DD 85, ZR 77, AN 72, YD 36, NT 27, TP 23
+accepted : 9,340 (93.4%)
+rejected : 660 (6.6%), notional $333,859,000
+  genuine trades rejected (truth=valid): 475, notional $240,902,000
+  bugs rejected (truth=stale_code)     : 185
+  rejected codes: SU 234, YU 110, DD 84, ZR 73, AN 71, YD 37, NT 27, TP 24
 verdict  : every genuine SU, DD, YU, ZR ... trade is rejected, and it is
            rejected for the same reason as the bugs. Nothing tells them apart.
 
 == Scenario 2: temporal (is_active_on at the trade date) ==
-true     : 8,133 (81.3%)   the code existed that day
-false    : 190 (1.9%)   the code did not exist that day
-null     : 1,677 (16.8%)   the registry does not know
-check against truth: stale_code caught 190 of 190; false accepts 0; false rejects 0
-  null: 77 distinct codes, introduced date not recorded; top: RU 315, CZ 129, UA 115, CD 71, LT 67, SK 59, KZ 52, GP 23
+true     : 9,127 (91.3%)   the code existed that day
+false    : 185 (1.9%)   the code did not exist that day
+null     : 688 (6.9%)   the registry does not know
+check against truth: stale_code caught 185 of 185; false accepts 0; false rejects 0
+  null: 47 distinct codes, introduced date not recorded; top: UA 115, GP 22, TK 22, KG 21, UK 19, CC 18, BV 18, XK 16
 
 Withdrawn codes in valid trades, rolled up to today's countries:
-  AN    48 trades    $22,585,000  -> ambiguous  BQ, CW, SX
-  DD    55 trades    $27,376,000  -> resolved   DE
+  AN    48 trades    $22,356,000  -> ambiguous  BQ, CW, SX
+  DD    53 trades    $25,927,000  -> resolved   DE
   NT    20 trades     $9,693,000  -> unresolved -
-  SU   173 trades    $89,629,000  -> unresolved -
-  TP    16 trades     $6,887,000  -> resolved   TL
-  YD    29 trades    $15,908,000  -> resolved   YE
-  YU    85 trades    $43,808,000  -> ambiguous  ME, RS
-  ZR    57 trades    $27,300,000  -> resolved   CD
-  ambiguous 133, resolved 157, unresolved 193
+  SU   169 trades    $88,794,000  -> unresolved -
+  TP    17 trades     $7,232,000  -> resolved   TL
+  YD    30 trades    $16,413,000  -> resolved   YE
+  YU    83 trades    $43,760,000  -> ambiguous  ME, RS
+  ZR    55 trades    $26,727,000  -> resolved   CD
+  ambiguous 131, resolved 155, unresolved 189
 verdict  : genuine legacy trades are kept and the bugs are caught. Where the
            tree has one heir the trade rolls up; with several or none it does
            not, and the output says so instead of guessing.
 
 == Scenario 3: silent-fail (the answer read with `if`) ==
-`if is_active_on(...)` accepts 8,133 (81.3%)
-scenario 2 accepts true + null  9,810 (98.1%)
-silently dropped by `if`: 1,677 trades, notional $836,519,000, all truth=valid: True
-  dropped codes: RU 315, CZ 129, UA 115, CD 71, LT 67, SK 59, KZ 52, GP 23
+`if is_active_on(...)` accepts 9,127 (91.3%)
+scenario 2 accepts true + null  9,815 (98.2%)
+silently dropped by `if`: 688 trades, notional $355,559,000, all truth=valid: True
+  dropped codes: UA 115, GP 22, TK 22, KG 21, UK 19, CC 18, BV 18, XK 16
 verdict  : None is falsy. The query says "the source is silent" and `if`
            reads that as "no". Test `is True`, `is False`, `is None`.
 
@@ -90,7 +90,7 @@ A malformed date is not silent any more (v1.12.5):
   is_active_on('DE', '1990-13-45') raises ValueError: malformed date: '1990-13-45' (want YYYY-MM-DD)
   is_active_on('DE', datetime.date(1990, 1, 1)) -> True
   is_active_on('XX', '1990-01-01') -> False   (unknown code: known not to exist)
-  is_active_on('RU', '1990-01-01') -> None   (introduced date not recorded)
+  is_active_on('UA', '1990-01-01') -> None   (introduced date not recorded)
 
 == Honest limits, as the registry answers them ==
   successors('SU') = []   (no heir recorded in the tree)
@@ -103,12 +103,12 @@ A malformed date is not silent any more (v1.12.5):
 - **The trades are made up.** The 2 percent of bad rows, the weights and the
   dates are the generator's choices. The example shows the mechanism catches a
   known mistake; it says nothing about how often real systems make it.
-- **The answer to "which rows are unknown" depends on the registry.** 76 active
-  codes have no recorded `introduced` date, far more than the 27 that carry a
+- **The answer to "which rows are unknown" depends on the registry.** 47 active
+  codes have no recorded `introduced` date, far more than the 10 that carry a
   documented quarantine reason. `null` is the registry saying it will not guess.
   If a later release fills in dates, the numbers and `expected_output.txt`
   change, and the diff shows exactly which rows moved.
-- **`SU` has no heir.** The tree records none, so 172 genuine `SU` trades stay
+- **`SU` has no heir.** The tree records none, so 169 genuine `SU` trades stay
   unresolved. Splitting them among the successor states needs a source
   the registry does not hold.
 - **Reused codes are one entry.** `CS` was Czechoslovakia and later Serbia and

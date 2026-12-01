@@ -131,7 +131,7 @@ def main() -> int:
           f"{reg.is_active_on('DE', datetime.date(1990, 1, 1))}")
     print(f"  is_active_on('XX', '1990-01-01') -> {reg.is_active_on('XX', '1990-01-01')}"
           "   (unknown code: known not to exist)")
-    print(f"  is_active_on('RU', '1990-01-01') -> {reg.is_active_on('RU', '1990-01-01')}"
+    print(f"  is_active_on('UA', '1990-01-01') -> {reg.is_active_on('UA', '1990-01-01')}"
           "   (introduced date not recorded)")
 
     print("\n== Honest limits, as the registry answers them ==")

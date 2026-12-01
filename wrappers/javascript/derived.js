@@ -383,8 +383,8 @@ const DerivedQueries = {
    * in both; the active entry wins, as in isActiveOn). 277 keys, sorted.
    * Throws TypeError on a malformed date.
    *
-   * null is not false. On 1990-01-01: 169 true, 29 false, 79 null. Of the
-   * 79, 77 are active entries whose `introduced` is null (CZ, SK, RU among
+   * null is not false. On 1990-01-01: 177 true, 51 false, 49 null. Of the
+   * 49, 47 are active entries whose `introduced` is null (BJ, KG, UA among
    * them) and two are PU and FX, which have no withdrawal date; filtering
    * on truthiness silently drops them.
    *

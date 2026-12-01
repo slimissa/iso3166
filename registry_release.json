@@ -18,8 +18,8 @@
     {
       "path": "iso3166.json",
       "layer": "curated",
-      "bytes": 417561,
-      "sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c"
+      "bytes": 417801,
+      "sha256": "2113f5ffb01ed485ba5028053aba532d6fd63ec7f9f9c280eacf5c32523616d0"
     },
     {
       "path": "schema.json",
@@ -30,101 +30,101 @@
     {
       "path": "iso3166.sql",
       "layer": "raw",
-      "bytes": 341999,
-      "sha256": "baebd9810ad0ffa47f8853d613828fcacf8f6752273cdc995abeeca6bf9ab41e"
+      "bytes": 342239,
+      "sha256": "129aff88e1bc0d63271e43700303f30259d030f67aa853b84496896987969873"
     },
     {
       "path": "iso3166.postgresql.sql",
       "layer": "raw",
-      "bytes": 342002,
-      "sha256": "b41017bd383fbab02e1522f86217603c11441a2ce68d4a305d2bc0d920183c11"
+      "bytes": 342242,
+      "sha256": "e493ed6597163714c06c8ab2e9feecf80dcd020abfc2146fa47a913877a19f20"
     },
     {
       "path": "iso3166.mysql.sql",
       "layer": "raw",
-      "bytes": 341218,
-      "sha256": "b889e6bbbb3a530a5292a1955aacaf63b561f2469c4f36d583ca79151e881b6d"
+      "bytes": 341458,
+      "sha256": "a10bccee2b6072cae850d7f8a721907b033af29d467206ce2b252f195b87583f"
     },
     {
       "path": "iso3166.sqlite.sql",
       "layer": "raw",
-      "bytes": 340866,
-      "sha256": "1a67ca3643bc97be1bbf902e63bbdb554abded83a12184ac31e19d1d4b818bc1"
+      "bytes": 341106,
+      "sha256": "4d6baef739a1055476635c144e0564da4d9b0c6e8187026c9cc892a28429315f"
     },
     {
       "path": "iso3166.csv",
       "layer": "raw",
-      "bytes": 199132,
-      "sha256": "02c33c8f0ee2f853cd07ffb21c0e01e9edf115823726336ea61e298ef66c1e8a"
+      "bytes": 199432,
+      "sha256": "d5565048a9985e692e473be53449a912cbe3ae3252e9524ee70c34b6728049b7"
     },
     {
       "path": "iso3166.excel.csv",
       "layer": "raw",
-      "bytes": 199135,
-      "sha256": "2b1c705856bc13d77030f249cbebd4cfbbc1d87039041f6b62dc2c367cee3974"
+      "bytes": 199435,
+      "sha256": "e97ad3ef1dd833ddb75fe5a16c239c55dafacbdee3f5776f2ed2f21340c0f181"
     },
     {
       "path": "iso3166.european.csv",
       "layer": "raw",
-      "bytes": 199112,
-      "sha256": "4edc8227c43e44d54252e828ca989db2811e5989b023a9eed168b61b38054781"
+      "bytes": 199412,
+      "sha256": "e8194d5b582f05ee2ded16e87fc316978e42b0780a0ed294ed5d00ee9eb506cc"
     },
     {
       "path": "iso3166.tsv",
       "layer": "raw",
-      "bytes": 199112,
-      "sha256": "065b2650fae3db0497a6b0849aae448c0d5a892917655f2fd9c73d496b0f1984"
+      "bytes": 199412,
+      "sha256": "e976dbed082120232b82ba9d8c2f0ae8efbd46cc5ddd3d061c1d816bcdcab5ef"
     },
     {
       "path": "iso3166.parquet",
       "layer": "raw",
-      "bytes": 44350,
-      "sha256": "25f7cb45d618234a56d6d6bb0810b7dd843c913c1f199335d4b5e2559f502a3d"
+      "bytes": 44505,
+      "sha256": "b9567ddd15c12e978b27919b9ca0619d3a4da3e4c0a856a4b1da20a09400b8c3"
     },
     {
       "path": "countries_by_region.parquet",
       "layer": "aggregated",
       "bytes": 3450,
-      "sha256": "9d272731221bb9309aa0bb8cb3a2b6bc3f87234d88cf107ef8013e3750559395"
+      "sha256": "76543b7b69f884c299cf873dbb46142b8c5d8c9f6af44b70039de2167f6cd983"
     },
     {
       "path": "wrappers/python/iso3166/iso3166.json",
       "layer": "bundled",
-      "bytes": 417561,
-      "sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c"
+      "bytes": 417801,
+      "sha256": "2113f5ffb01ed485ba5028053aba532d6fd63ec7f9f9c280eacf5c32523616d0"
     },
     {
       "path": "wrappers/javascript/iso3166.json",
       "layer": "bundled",
-      "bytes": 417561,
-      "sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c"
+      "bytes": 417801,
+      "sha256": "2113f5ffb01ed485ba5028053aba532d6fd63ec7f9f9c280eacf5c32523616d0"
     },
     {
       "path": "wrappers/go/iso3166.json",
       "layer": "bundled",
-      "bytes": 417561,
-      "sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c"
+      "bytes": 417801,
+      "sha256": "2113f5ffb01ed485ba5028053aba532d6fd63ec7f9f9c280eacf5c32523616d0"
     },
     {
       "path": "wrappers/rust/iso3166.json",
       "layer": "bundled",
-      "bytes": 417561,
-      "sha256": "3c307760af70f226149956ca91e8a3fff4398d9af54578f80f9dd5deab39610c"
+      "bytes": 417801,
+      "sha256": "2113f5ffb01ed485ba5028053aba532d6fd63ec7f9f9c280eacf5c32523616d0"
     }
   ],
   "counts": {
     "active": 252,
     "withdrawn": 30,
     "officially_assigned": 249,
-    "introduced_dated": 175,
-    "introduced_null": 77,
+    "introduced_dated": 205,
+    "introduced_null": 47,
     "tests": {
-      "root": 419,
+      "root": 424,
       "python_wrapper": 126,
       "javascript": 113,
       "rust": 43,
       "go": 54,
-      "total": 755
+      "total": 760
     },
     "gates": 35,
     "claims": 18

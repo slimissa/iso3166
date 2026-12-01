@@ -12,7 +12,11 @@ Rules
     code, current, candidate, class, doc, quote_ref, verdict, reason, and
     may have recheck_date, more_docs (further documents, each held to rule
     5) and bound (a predecessor bound: {"not_before": YYYY[-MM[-DD]],
-    "doc": a document held to rule 5}; inference only, it sets nothing). class is iso_primary, ma_member, lead_only or
+    "doc": a document held to rule 5}; inference only, it sets nothing). A
+    document may also carry `decided`, YYYY-MM-DD: an earlier decision or
+    release date it states (the Maintenance Agency's meeting, a sheet's
+    "Date" beside its "issued" date). It is recorded, never adopted:
+    `introduced` is the publication date. class is iso_primary, ma_member, lead_only or
     inference; verdict is adopted, conflict or unconfirmed; current and
     candidate are null or YYYY-MM-DD; a recheck_date is YYYY-MM-DD.
  2. One row per code. The codes are exactly the keys of the snapshot's
@@ -55,6 +59,7 @@ OPTIONAL = ("recheck_date", "more_docs", "bound")
 CLASSES = ("iso_primary", "ma_member", "lead_only", "inference")
 VERDICTS = ("adopted", "conflict", "unconfirmed")
 DOC_KEYS = ("title", "number", "date", "urls", "locator", "sha256", "retrieved")
+DOC_OPTIONAL = ("decided",)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 ARCHIVE_RE = re.compile(r"^https://web\.archive\.org/web/\d{14}id_/(https?://(www\.)?iso\.org[:/].*)$")
@@ -63,9 +68,15 @@ BOUND_RE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 
 def doc_problems(doc) -> list[str]:
     """Rule 5 and rule 9 for one document; empty when it is citable."""
-    if not isinstance(doc, dict) or set(doc) != set(DOC_KEYS):
-        return [f"doc keys are not {list(DOC_KEYS)}"]
+    if not isinstance(doc, dict) or not set(DOC_KEYS) <= set(doc) \
+            or set(doc) - set(DOC_KEYS) - set(DOC_OPTIONAL):
+        return [f"doc keys are not {list(DOC_KEYS)} (+ optional {list(DOC_OPTIONAL)})"]
     out = []
+    if "decided" in doc:
+        if not _is_date(doc["decided"]):
+            out.append(f"decided {doc['decided']!r} is not YYYY-MM-DD")
+        elif _is_date(doc.get("date")) and doc["decided"] > doc["date"]:
+            out.append(f"decided {doc['decided']} is after the document's date {doc['date']}")
     if not (isinstance(doc.get("title"), str) and doc["title"].strip()
             and isinstance(doc.get("urls"), list) and doc["urls"]
             and all(isinstance(u, str) and u.startswith("http") for u in doc["urls"])
@@ -134,8 +145,9 @@ def problems(ledger: dict, snapshot: dict, tree: dict, today: date) -> list[str]
         if r["quote_ref"] is not None and not isinstance(r["quote_ref"], str):
             out.append(f"{c}: quote_ref is not a string or null")
         doc = r["doc"]
-        if doc is not None and (not isinstance(doc, dict) or set(doc) != set(DOC_KEYS)):
-            out.append(f"{c}: doc keys are not {list(DOC_KEYS)}")
+        if doc is not None and (not isinstance(doc, dict) or not set(DOC_KEYS) <= set(doc)
+                                or set(doc) - set(DOC_KEYS) - set(DOC_OPTIONAL)):
+            out.append(f"{c}: doc keys are not {list(DOC_KEYS)} (+ optional {list(DOC_OPTIONAL)})")
             doc = None
         if "recheck_date" in r:
             if not _is_date(r["recheck_date"]):

@@ -279,14 +279,14 @@ def active_on_case(reg: dict[str, Any]) -> dict[str, Any]:
         return w["introduced"] <= date
 
     codes = sorted(set(act) | set(wd))
-    allc = {"true": 169, "false": 29, "null": 79}
-    actc = {"true": 161, "false": 14, "null": 77}
+    allc = {"true": 177, "false": 51, "null": 49}
+    actc = {"true": 169, "false": 36, "null": 47}
     spot = {"DE": True, "US": True, "DD": True, "SU": True, "YU": True,
-            "CS": False, "AN": True, "BU": False, "BJ": None, "CZ": None,
-            "RU": None, "NU": None, "XK": None, "AI": None, "SK": None,
+            "CS": False, "AN": True, "BU": False, "BJ": None, "CZ": False,
+            "RU": False, "NU": None, "XK": None, "AI": None, "SK": False,
             # v1.14.0: PU and FX have no withdrawal date (unknown); GE, BQ
             # and BY resolve to their active entry.
-            "PU": None, "FX": None, "GE": None, "BQ": False, "BY": None}
+            "PU": None, "FX": None, "GE": False, "BQ": False, "BY": None}
 
     def tally(cs):
         t = {"true": 0, "false": 0, "null": 0}
@@ -304,7 +304,7 @@ def active_on_case(reg: dict[str, Any]) -> dict[str, Any]:
             "active_on (v1.12.5, Query 11): is_active_on for every code. "
             "277 keys = 252 active + the 25 withdrawn codes that are not "
             "also active (AI, BQ, BY, GE and SK: the active entry wins). "
-            "null is unknown, not false: 77 active entries have no "
+            "null is unknown, not false: 47 active entries have no "
             "introduced date, and PU and FX no withdrawal date, on "
             "1990-01-01. Every surface must return the same object."
         ),
@@ -404,7 +404,9 @@ def derived_queries_case(reg: dict[str, Any]) -> dict[str, Any]:
         ('region_tree', ['GE'], ['Asia', 'Western Asia']),
         ('region_tree', ['BQ'], ['Americas', 'Latin America and the Caribbean', 'Caribbean']),
         ('region_tree', ['BY'], ['Europe', 'Eastern Europe']),
-        ('is_active_on', ['GE', '1977-01-01'], None),
+        # v1.14.2: the active GE (Georgia) is dated 1992-08-28 by Newsletter
+        # III-28, so 1977 is before it: false, no longer unknown.
+        ('is_active_on', ['GE', '1977-01-01'], False),
         ('is_active_on', ['BQ', '1977-01-01'], False),
         ('is_active_on', ['BY', '1980-01-01'], None),
         ('successors', ['GE'], ['KI', 'TV']),

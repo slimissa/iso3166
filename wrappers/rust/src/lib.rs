@@ -1020,8 +1020,8 @@ impl CountryRegistry {
     /// keys, sorted.
     /// A malformed date is `Err(InvalidDate)`.
     ///
-    /// `None` is not `Some(false)`. On 1990-01-01 the answer is 169 true,
-    /// 29 false and 79 unknown (CZ, SK and RU among them, and PU and FX,
+    /// `None` is not `Some(false)`. On 1990-01-01 the answer is 177 true,
+    /// 51 false and 49 unknown (BJ, KG and UA among them, and PU and FX,
     /// which have no withdrawal date); filtering on
     /// `Some(true)` alone silently drops the unknowns.
     /// See docs/QUERIES.md, "Query 11".
@@ -1207,7 +1207,7 @@ mod tests {
         let count = |v: Option<bool>| m.values().filter(|x| **x == v).count();
         // CS (withdrawn) is dated 2003-07-23 by Newsletter V-8: false on 1990-01-01.
         // NU is quarantined (Newsletter V-4 renames Niue in 2002): None, not Some(false).
-        assert_eq!((count(Some(true)), count(Some(false)), count(None)), (169, 29, 79));
+        assert_eq!((count(Some(true)), count(Some(false)), count(None)), (177, 51, 49));
         for (code, v) in &m {
             assert_eq!(*v, r.is_active_on(code, "1990-01-01").unwrap(), "{}", code);
         }

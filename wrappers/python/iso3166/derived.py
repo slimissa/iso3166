@@ -478,7 +478,7 @@ class DerivedQueries:
           ``withdrawal_date``.
         * ``True``: the code was in force on that date.
         * ``None``: unknown. An active entry whose ``introduced`` is
-          null (76 of 252; see docs/QUERIES.md, "Known Nulls") cannot
+          null (47 of 252; see docs/QUERIES.md, "Known Nulls") cannot
           be answered, because the source is silent.
 
         Raises ``ValueError`` on a malformed ``date`` (v1.12.5; it used
@@ -541,10 +541,10 @@ class DerivedQueries:
         active entry wins, exactly as in ``is_active_on``). 277 keys, sorted.
         ``result[code] == reg.is_active_on(code, date)`` for every key.
 
-        **``None`` is not ``False``.** For 1990-01-01 the answer is 169
-        True, 29 False and 79 None. Of the 79, 77 are active entries whose
-        ``introduced`` is null (the source is silent; they include CZ, SK
-        and RU), and two are PU and FX, which have no withdrawal date. Do not write ``[c for c, v in r.items() if v]`` and call it
+        **``None`` is not ``False``.** For 1990-01-01 the answer is 177
+        True, 51 False and 49 None. Of the 49, 47 are active entries whose
+        ``introduced`` is null (the source is silent; they include BJ, KG
+        and UA), and two are PU and FX, which have no withdrawal date. Do not write ``[c for c, v in r.items() if v]`` and call it
         "the countries that existed"; it silently drops them. Count them
         separately, or decide per use whether unknown means in or out.
 

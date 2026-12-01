@@ -201,7 +201,7 @@ document is a claim a machine has checked.
 
 ## Why is_active_on is tri-state
 
-`introduced` is null for 76 of 252 active entries, because the source is silent
+`introduced` is null for 47 of 252 active entries, because the source is silent
 or contradicted by the tree. A boolean query would have to turn each null into
 `true` or `false`, and either answer is a claim the registry cannot back. So
 the query returns `false` only when the answer is known to be no (before
@@ -241,7 +241,7 @@ including dates before the country existed. v1.11.0 added `introduced`
   currency up to and including `withdrawal_date`, and `None` after it, because
   the code no longer exists.
 - An active entry whose `introduced` is null returns `None`: the source is
-  silent, so the registry will not guess. That is 76 entries (27 quarantined, 46
+  silent, so the registry will not guess. That is 47 entries (10 quarantined, 34
   source silent, 3 not officially assigned). The "approximation for active
   entries without `introduced`" is gone for them, replaced by `None`.
 
@@ -300,7 +300,7 @@ documented false negatives, not facts the registry asserts.
 
 ## Why the dated queries never return null
 
-`is_active_on` is tri-state because `introduced` is null for 76 active entries:
+`is_active_on` is tri-state because `introduced` is null for 47 active entries:
 the source is silent and the registry says so. Membership is different. The
 snapshot states membership for every active entry, and `[]` is a statement.
 There is no input for which the registry "does not know", so `null` would be a

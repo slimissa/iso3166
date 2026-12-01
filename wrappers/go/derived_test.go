@@ -103,8 +103,9 @@ func TestActiveOn1990(t *testing.T) {
 	// CS (withdrawn) is dated 2003-07-23 by Newsletter V-8: false on 1990-01-01.
 	// NU is quarantined (Newsletter V-4 renames Niue in 2002): unknown, not false.
 	// PU and FX (v1.14.0) have no withdrawal date: unknown.
-	if yes != 169 || no != 29 || unknown != 79 {
-		t.Errorf("true/false/unknown = %d/%d/%d, want 169/29/79", yes, no, unknown)
+	// RU, CZ and SK are dated by series III newsletters (1992, 1993): false.
+	if yes != 177 || no != 51 || unknown != 49 {
+		t.Errorf("true/false/unknown = %d/%d/%d, want 177/51/49", yes, no, unknown)
 	}
 	if _, err := r.ActiveOn("1990-13-01"); err == nil {
 		t.Error("malformed date must return an error")
