@@ -219,6 +219,62 @@ reach `AQ`. ISO's SUHH page also says BY and UA "were separately coded in ISO
 UA are quarantined in `tools/build_introduced_snapshot.py`; it gives no date,
 so `introduced` stays null for both.
 
+## Withdrawal dates against the deleting newsletters
+
+The ISO 3166 newsletters from the ISO/TC 46 documents page ("ISO 3166
+Newsletters", downloaded by the maintainer on 2026-11-30, every file checked
+against its `SHA256SUMS`; the pre-1997 ones are scans, read on the page image)
+also delete entries. This table compares each withdrawn row's
+`withdrawal_date` with the document that deleted the code. It is a report: no
+withdrawn value changes here. The registry's dates are mostly the dates of
+the event (an independence, a merger), the newsletters' the dates ISO
+published the change, so a gap of weeks or months is expected; a date the
+newsletter contradicts by more than that, or a null a newsletter could fill,
+is a lead for a later release.
+
+| Code | `withdrawal_date` | Deleting document (printed number and date) | Agrees? |
+|------|-------------------|---------------------------------------------|---------|
+| AI | 1977-06-27 | none in the archive (Newsletters No. 1 to 24 are absent) | not checked |
+| AN | 2010-12-15 | ISO 3166-1 Newsletter VI-8, 2010-12-15, "Delete entry" | yes |
+| BQ | null | none in the archive | not checked |
+| BU | 1989-12-05 | Newsletter III-1, 1989-12-15 (BURMA, alpha-2 BU deleted; MM added on page 3) | no: 10 days later |
+| BY | null | none: Newsletter III-19 (1992-06-15) renames the entry and keeps BY ("(unchanged)"); alpha-3 BYS becomes BLR | not a deletion |
+| CS | 2006-09-26 | ISO 3166-1 Newsletter V-12, 2006-09-26 (CS replaced by RS, ME) | yes |
+| CT | 1984-01-01 | ISO 3166/MA 201 (August 1987) lists the deletion under newsletter "23/84"; No. 23 is not in the archive | year only |
+| DD | 1990-10-03 | Newsletter III-13, 1990-10-30, page 3 (GERMAN DEMOCRATIC REPUBLIC, DD deleted) | no: 27 days later |
+| DY | 1977-02-01 | none in the archive | not checked |
+| FQ | 1979-01-01 | none in the archive | not checked |
+| FX | null | none in the archive (ISO 3166-3 Info-Service I-2 gives the period 1993/1997) | not checked |
+| GE | null | ISO Bulletin, April 1980, p. 5: GE becomes KI, approved by the Maintenance Agency in November 1979, official with the second edition; no day | month only, no date to compare |
+| HV | 1984-08-04 | Newsletter No. 26, 1984-11-30 (HV becomes BF) | no: 118 days later |
+| JT | 1986-01-01 | Newsletter No. 38, "Date 1986-05-05", "issued 1986-07-14" | no |
+| MI | 1986-01-01 | Newsletter No. 39, "Date 1986-05-05", "published 1986-07-14" | no |
+| NH | 1980-07-30 | none in the archive | not checked |
+| NQ | 1983-01-01 | ISO 3166/MA 201 lists the deletion under newsletter "07/83"; No. 7 is not in the archive | year only |
+| NT | 1993-07-01 | Newsletter III-46, 1993-07-12 | no: 11 days later |
+| PC | 1986-11-03 | Newsletter No. 36, "Date 1986-05-05", "issued 1986-07-14" ("Changes and replaces Newsletter No. 22") | no: the registry's date is later than the deletion |
+| PU | null | Newsletter No. 41, 1986-05-05 (no "issued" line) | the newsletter gives a date the registry lacks |
+| PZ | 1980-01-01 | ISO Bulletin, April 1980, p. 5: PZ deleted, approved in November 1979, official with the second edition; no day | month only |
+| RH | 1980-04-18 | none in the archive | not checked |
+| SK | 1975-05-16 | none in the archive | not checked |
+| SU | 1992-08-30 | Newsletter III-37: the month digit of its date is overwritten on both the English and French sides and reads 08 or 03 (1992-08-30 or 1992-03-30); the number is written III-37 over III-27 | unresolved on the page |
+| TP | 2002-05-20 | ISO 3166-1 Newsletter V-5, 2002-05-20 (TP becomes TL) | yes |
+| VD | 1976-07-02 | none in the archive | not checked |
+| WK | 1986-01-01 | Newsletter No. 40, "Date 1986-05-05", "issued 1986-07-14" | no |
+| YD | 1990-05-22 | Newsletter III-7, continuation sheet "III-7 c": YD becomes YE; its date reads 1990-03-14 or 1990-08-14 (the first page of III-7 is 1990-08-14) | no |
+| YU | 2003-07-23 | ISO 3166-1 Newsletter V-8, 2003-07-23 (YU replaced by CS) | yes |
+| ZR | 1997-05-17 | Newsletter IV-2, 1997-07-14 (ZR becomes CD) | no: 58 days later |
+
+Czechoslovakia (`CSHH`, not in the registry) is deleted by Newsletter III-51,
+1993-06-15. Four rows agree with their newsletter; ten have a deleting document with a
+different date (BU, DD, HV, JT, MI, NT, PC, WK, YD, ZR); two (CT, NQ) agree in
+the year only; GE and PZ have a month only; SU cannot be read with
+certainty; PU has a newsletter date and a null; BY was renamed, not deleted;
+nine have no deleting document in the archive. If the
+registry ever adopts the publication rule of
+[`decisions/introduced-evidence.md`](decisions/introduced-evidence.md) for
+withdrawal dates too, this table is the list to work from.
+
 ## Page hashes
 
 | File | sha256 | Against `SHA256SUMS` |
