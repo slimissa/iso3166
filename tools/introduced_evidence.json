@@ -1504,7 +1504,31 @@
       "doc": null,
       "quote_ref": "LIST_1974 in tools/build_introduced_snapshot.py; tools/wikipedia_dates.json also has 2002-05-20",
       "verdict": "unconfirmed",
-      "reason": "quarantined [confirmed]: successor of CT, withdrawn 1984-01-01 (tree)"
+      "reason": "quarantined [confirmed]: successor of CT, withdrawn 1984-01-01 (tree). CONTRADICTED by an ISO document: the ISO Bulletin of April 1980 (p. 5, English and French) lists KI as the new code that replaces GE (Gilbert Islands), approved by the Maintenance Agency in November 1979 and official only when ISO Council adopts the second edition; so KI is not a 1974 code. The Bulletin prints no day and the second edition (1981) has not been read, so nothing is adopted",
+      "more_docs": [
+        {
+          "title": "ISO Bulletin, April 1980, \"ISO 3166-1974: Country codes - under revision\" (English edition)",
+          "number": null,
+          "date": "1980-04",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "printed page 5 (PDF page 1), table \"Change of codes\": former entry GILBERT ISLANDS, GE GEL; new entry KIRIBATI, KI KIR; approved at the Maintenance Agency meeting of November 1979, not official before ISO Council adopts the second edition",
+          "sha256": "fbe48d45954ac1748759cb042fff0b7518408e5381ce7fd806dc7036421f2653",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_1974_ISO_Bulletin_April_1980.pdf\" (SHA256SUMS verified)"
+        },
+        {
+          "title": "ISO Bulletin, avril 1980, \"ISO 3166-1974 : Codes pour la représentation des noms de pays - en cours de révision\" (French edition)",
+          "number": null,
+          "date": "1980-04",
+          "urls": [
+            "https://www.iso.org/committee/48750.html"
+          ],
+          "locator": "printed page 5 (PDF page 1), table \"Changements de code\": GILBERT, ÎLES, GE GEL -> KIRIBATI, KI KIR",
+          "sha256": "6b31cc33b1a567bbd3d41ff84d437c2e4049a3f62706dccce1486ce8217abdc7",
+          "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_ISO 3166_1974_ISO_Bulletin_April_1980 - F version.pdf\" (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "KM",

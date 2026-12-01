@@ -80,6 +80,24 @@ entered through the editions of 1981, 1988, 1993 or 1997. The ISO 3166-3
 pages corroborate one thing without dating it: TP (East Timor) was in ISO
 3166 "From 1974", under the name Portuguese Timor (Part 3 Newsletter I-1).
 
+### The April 1980 ISO Bulletin
+
+The ISO Bulletin of April 1980 (printed page 5; English and French editions,
+from the ISO 3166 Newsletters page of ISO/TC 46, sha256 in the KI ledger row)
+reports the changes the Maintenance Agency approved in November 1979: GE
+(Gilbert Islands) becomes KI (Kiribati), PZ (Panama Canal Zone) is deleted,
+and twelve entities change name (eleven in the French list, which adds
+Bermuda and leaves out the two whose French names do not change). It does not
+reproduce the ISO 3166:1974 list and does not state that edition's
+publication date; it refers to "the lists on pages 3-22 of ISO 3166-1974,
+Amendment 1 published 1977-08-01 and Amendment 2 published 1978-07-15", and
+says the changes become official only when ISO Council adopts the second
+edition. So it settles neither the 161 dates nor their membership in the
+1974 edition: an entity it renames may have entered through either
+amendment. Two things follow. The 1974 list rows keep `inference`; and KI,
+which the 1974 list holds, is a 1979 replacement of GE, which the KI row
+now cites. No value changes.
+
 ## NU: a date the newsletters contradict
 
 NU's value, 2002-05-20, comes from the Wikipedia table. Newsletter V-4 of that
@@ -147,7 +165,7 @@ gives no date, so both stay null.
 |------|---------------------|--------------|-------|
 | BJ | `1974-09-15` | DYBJ: "Name changed to Benin (BJ, BEN, 204)" | none (no date on the page) |
 | DJ | `1974-09-15` | AIDJ: "Name changed ... to Djibouti (DJ, DJI, 262)" | none |
-| KI | `1974-09-15` | CTKI: "Now part of Kiribati"; GEHH: divided into Kiribati and Tuvalu | none |
+| KI | `1974-09-15` | CTKI: "Now part of Kiribati"; GEHH: divided into Kiribati and Tuvalu; ISO Bulletin April 1980, p. 5: GE becomes KI (approved November 1979) | none (the Bulletin prints a month only) |
 | MM | `1974-09-15` | BUMM: "Reserved from 1989-12"; name changed to Myanmar | not before 1989-12 |
 | VU | `1974-09-15` | NHVU: "Name changed from New Hebrides to Vanuatu" | none |
 | ZW | `1974-09-15` | RHZW: "Name changed from Southern Rhodesia ... to Zimbabwe" | none |
