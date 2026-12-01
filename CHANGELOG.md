@@ -8,9 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Release safety: four hazards in `scripts/release.sh` and the CHANGELOG checks, three of them from the ISO 10383 planner's gap report and one from the v1.14.1 release. Tooling, tests and docs only.
+`introduced` from ISO's own pre-1997 documents: 30 codes that were null are now dated by the ISO 3166 newsletter that adds them (1984 to 1997), each read on the page image of a scan from the ISO/TC 46 documents page. No dated value changes. Release safety: four hazards in `scripts/release.sh` and the CHANGELOG checks, three of them from the ISO 10383 planner's gap report and one from the v1.14.1 release.
 
-Consumer impact: none (tooling only). No data file and no generated output changes.
+Consumer impact: none. The only data field that changes is `introduced`, on 30 active records (null to a date), with the generated outputs that carry it. No consumer reads `introduced`, measured at each consumer's `origin/main` on 2026-11-30 (Rule 30): ISO 4217 `cee010b` vendors the whole record but reads `alpha_2`, `region`, `subregion` and `currency_codes`; ISO 10383 `db454bc` vendors only the alpha-2 set; Exchange Calendar `2e0e289` reads `alpha_2` and `name`; Asset Identifiers `0a9e5b1` keeps its own alpha-2 list and Corporate Actions `e66509b` reads no ISO 3166 data. `is_active_on` and `active_on` answers move for the 30 codes: on 1990-01-01, `active_on` is 177 true, 51 false, 49 null (was 169, 29, 79).
+
+### Added
+
+- `docs/decisions/introduced-evidence.md`: `introduced` is the publication date. An earlier decision or release date an ISO document states (the 1993-03-19 User Memo's Maintenance Agency meeting of 1992-03-24 for ten post-Soviet codes; the 1986 sheets' "Date 1986-05-05" beside "issued 1986-07-14") is kept as `decided` on that document and never adopted; `is_active_on` answers `false` between the two dates. `tools/check_introduced_evidence.py` accepts the optional `decided` key (YYYY-MM-DD, not after the document's date); `tests/test_check_introduced_evidence.py` pins the rule, the 30 adoptions, KG and three negative cases (root suite 424 tests, was 419).
+- The ledger cites the April 1980 ISO Bulletin on the `KI` row (GE becomes KI, approved in November 1979) and the 1993 User Memo on `BY` and `UA` ("already in ISO 3166-1988"). The Bulletin does not reproduce the 1974 list or state its date, so the 161 dates of the 1974 list keep `inference`.
+- `docs/withdrawn-completeness.md` compares every withdrawn row's `withdrawal_date` with the newsletter that deleted it: 4 agree, 10 differ (BU, DD, HV, JT, MI, NT, PC, WK, YD, ZR), 9 have no deleting document in the archive. No withdrawn value changes.
 
 ### Fixed
 
@@ -21,10 +27,16 @@ Consumer impact: none (tooling only). No data file and no generated output chang
 
 ### Changed
 
+- `introduced` set for 30 active codes from the ISO 3166 newsletter that adds them, by its printed issue date (`tools/build_introduced_snapshot.py --apply`; each is an `iso_primary` / `adopted` ledger row naming the file, its sha256, the page and what it shows, "verified on the page image"): `BF` 1984-11-30 (No. 26, HV -> BF); `AW`, `MP`, `FM`, `MH`, `PW`, `UM` 1986-07-14 (Nos. 28, 32 to 35, 37, "issued 1986-07-14"); `MM` 1989-12-15 (III-1); `EE`, `LV`, `LT`, `HR`, `AM`, `RU`, `TM`, `KZ`, `TJ`, `UZ`, `AZ`, `MD` 1992-06-15 (III-16 to III-36); `GE` 1992-08-28 (III-28); `BA` 1992-09-30 (III-38 or III-39); `SI`, `SK`, `CZ` 1993-06-15 (III-38, III-49, III-50); `YT` 1993-07-12 (III-48); `ER`, `MK` 1993-07-16 (III-56, III-57); `GS` 1993-07-23 (III-54); `CD` 1997-07-14 (IV-2, ZR -> CD). 18 of them were quarantined and 12 source-silent; all were null.
+- `KG` stays null: Newsletter III-32 adds it, but III-32 Rev. (1993-07-25) cancels and replaces it. Its ledger row is `iso_primary` / `unconfirmed` and cites both.
+- Active `introduced` nulls: 47 (was 77): 10 quarantined, 34 source-silent, 3 not officially assigned. 205 active codes are dated.
+
 - `tools/release_paths.py` (new) derives the release commit's files from the tree: the `bumped: true` sites of `tools/version_axes.json`, the `Cargo.lock` that `cargo build` rewrites, and every output of the generators `release.sh` step 2 runs (26 files today). `tests/test_release_paths.py` runs the bump, the README rewrite and every step-2 generator in a copy of the tree and requires the changed files to equal that list; it also forbids `git add -A`, `git add .`, `git add --all` and `git add -u` in `release.sh`.
 - `tools/check_cross_language.sh` gains `--probe-list`. `tests/test_cross_language_codes.py` fails if CI, the gate and `make test` ever probe different codes, or drop TW or XK.
 - `tests/test_release_ci_poll.py` pins the push/validate filter in both polls; `tests/test_changelog_dates.py` pins the dated-heading rule and its preflight call.
 - `docs/RELEASE_PATTERN.md` gains Rules 31 to 33, each pinned in `tests/test_release_pattern.py`, with receipts in `docs/README-AUDIT-NOTES.md`. `docs/AUDIT.md` lists `release_paths.py`.
+- The `active_on` 1990-01-01 pins move in all four wrappers, their doc comments, both CLIs' help, `tools/gen_consistency_fixture.py` (CZ, RU, SK and GE are `false`, no longer unknown; E62 `is_active_on("GE", "1977-01-01")` is `false`) and `docs/QUERIES.md`. The historical-entity-resolution example's expected output is regenerated (its unknown trades fall from 1,677 to 688) and it now shows `UA`, still null, as its unknown example instead of `RU`.
+- README, `docs/QUERIES.md`, `docs/QUERIES-DECISIONS.md`, `docs/PROVENANCE.md` and `docs/introduced-reconnaissance.md` follow: the counts, the quarantine tables, the pre-1997 newsletters, ISO's two replies of 2026-11-30 and what still waits (III-39, Newsletters No. 1 to 24, the 1974 edition text through INNORPI).
 
 ## [1.14.1] — 2026-11-29
 

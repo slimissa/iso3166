@@ -2298,5 +2298,135 @@
       "file": "README.md",
       "contains": "gen_iso4217_list_one.py                 # Generate tests/iso4217_list_one.json"
     }
+  ],
+  "1.14.2": [
+    {
+      "file": "tools/release_paths.py",
+      "contains": "def derive(root: Path = PROJECT_ROOT) -> dict[str, str]:"
+    },
+    {
+      "file": "tests/test_release_paths.py"
+    },
+    {
+      "file": "scripts/release.sh",
+      "absent": "git add -A"
+    },
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Rule 31: `release.sh` step 3 stages exactly the files steps 1 and 2 write,"
+    },
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Rule 32: both CI polls of `release.sh`"
+    },
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Rule 33: every released heading reads"
+    },
+    {
+      "file": "tools/check_version_consistency.py",
+      "contains": "--released-heading"
+    },
+    {
+      "file": "tools/check_cross_language.sh",
+      "contains": "--probe-list"
+    },
+    {
+      "file": "iso3166.json",
+      "contains": "\"introduced\": \"1986-07-14\""
+    },
+    {
+      "file": "iso3166.json",
+      "contains": "\"introduced\": \"1992-06-15\""
+    },
+    {
+      "file": "iso3166.json",
+      "contains": "\"introduced\": \"1997-07-14\""
+    },
+    {
+      "file": "tools/introduced_snapshot.json",
+      "contains": "\"active_from_iso_primary\": 44"
+    },
+    {
+      "file": "tools/introduced_snapshot.json",
+      "contains": "\"active_null_source_silent\": 34"
+    },
+    {
+      "file": "tools/introduced_snapshot.json",
+      "contains": "\"active_null_quarantined\": 10"
+    },
+    {
+      "file": "tools/introduced_evidence.json",
+      "contains": "\"decided\": \"1992-03-24\""
+    },
+    {
+      "file": "tools/introduced_evidence.json",
+      "contains": "\"decided\": \"1986-05-05\""
+    },
+    {
+      "file": "tools/introduced_evidence.json",
+      "contains": "\"number\": \"III-32 Rev.\""
+    },
+    {
+      "file": "tools/introduced_evidence.json",
+      "contains": "ISO-TC 46_ISO 3166_1974_ISO_Bulletin_April_1980.pdf"
+    },
+    {
+      "file": "tools/check_introduced_evidence.py",
+      "contains": "DOC_OPTIONAL = (\"decided\",)"
+    },
+    {
+      "file": "tests/test_check_introduced_evidence.py",
+      "contains": "def test_a_decision_date_is_recorded_never_adopted():"
+    },
+    {
+      "file": "docs/decisions/introduced-evidence.md",
+      "contains": "### Publication date, not decision date (2026-11-30)"
+    },
+    {
+      "file": "tools/gen_consistency_fixture.py",
+      "contains": "allc = {\"true\": 177, \"false\": 51, \"null\": 49}"
+    },
+    {
+      "file": "wrappers/python/tests/test_derived.py",
+      "contains": "== (177, 51, 49)"
+    },
+    {
+      "file": "wrappers/javascript/test/clubs.test.js",
+      "contains": "[177, 51, 49]"
+    },
+    {
+      "file": "wrappers/go/derived_test.go",
+      "contains": "unknown != 49"
+    },
+    {
+      "file": "wrappers/rust/src/lib.rs",
+      "contains": "count(None)), (177, 51, 49));"
+    },
+    {
+      "file": "docs/QUERIES.md",
+      "contains": "| E62 | `is_active_on` | `[\"GE\", \"1977-01-01\"]` | `false` |"
+    },
+    {
+      "file": "examples/historical-entity-resolution/expected_output.txt",
+      "contains": "null     : 688 (6.9%)"
+    },
+    {
+      "file": "README.md",
+      "contains": "Of 252 active entries, **205 are dated and 47 are null**."
+    },
+    {
+      "file": "docs/introduced-reconnaissance.md",
+      "contains": "## The pre-1997 newsletters (2026-11-30)",
+      "absent": "## The 28 quarantined codes"
+    },
+    {
+      "file": "docs/withdrawn-completeness.md",
+      "contains": "## Withdrawal dates against the deleting newsletters"
+    },
+    {
+      "file": "docs/PROVENANCE.md",
+      "contains": "Of the 205\n  dated active codes, 44 are `iso_primary`"
+    }
   ]
 }

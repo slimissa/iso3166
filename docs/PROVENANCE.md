@@ -68,14 +68,17 @@ recorded exceptions. Each is justified in its ADR under `docs/decisions/`.
   does not publish those facts.
 - `introduced`, narrowed: the exception covers only the rows of
   `tools/introduced_evidence.json` that are still `lead_only` or `inference`
-  (ADR [introduced-evidence](decisions/introduced-evidence.md)). Of the 175
-  dated active codes, 14 are `iso_primary` and outside the exception: 8 dated
-  by the ISO 3166-1 newsletter that assigns them (V-2 to V-12, Internet
-  Archive captures of iso.org) and 6 by the ISO OBP change history. 161 are
-  `inference` (a maintainer-supplied 1974 list; the ISO 3166:1974 text has
-  not been read). Of the 77 null active codes, 23 have an `inference`
-  candidate and 54 a `lead_only` row (5 quarantined Wikipedia dates, NU
-  among them since Newsletter V-4 shows its date is a name change, 46 with no source, 3 not officially
+  (ADR [introduced-evidence](decisions/introduced-evidence.md)). Of the 205
+  dated active codes, 44 are `iso_primary` and outside the exception: 30
+  dated by the pre-1997 ISO 3166 newsletter that adds them (Nos. 26 to 37,
+  series III and IV, scans from the ISO/TC 46 documents page read on the
+  page image), 8 by the ISO 3166-1 newsletter that assigns them (V-2 to
+  V-12, Internet Archive captures of iso.org) and 6 by the ISO OBP change
+  history. 161 are `inference` (a maintainer-supplied 1974 list; the ISO
+  3166:1974 text has not been read). Of the 47 null active codes, 7 have an
+  `inference` candidate, 1 (KG) an `iso_primary` row that is not adopted
+  because its newsletter was cancelled, and 39 a `lead_only` row (NU and SH,
+  whose Wikipedia dates are refused, 34 with no source, 3 not officially
   assigned). Of the 25 withdrawn-only codes, `CS` is `iso_primary`
   (2003-07-23, Newsletter V-8) and 24 are `lead_only` with no candidate
   (FX and PU since v1.14.0).
