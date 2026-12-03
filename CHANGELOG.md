@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.2] — 2026-12-03
+
 `introduced` from ISO's own pre-1997 documents: 30 codes that were null are now dated by the ISO 3166 newsletter that adds them (1984 to 1997), each read on the page image of a scan from the ISO/TC 46 documents page. No dated value changes. Release safety: four hazards in `scripts/release.sh` and the CHANGELOG checks, three of them from the ISO 10383 planner's gap report and one from the v1.14.1 release.
 
 Consumer impact: none. The only data field that changes is `introduced`, on 30 active records (null to a date), with the generated outputs that carry it. No consumer reads `introduced`, measured at each consumer's `origin/main` on 2026-11-30 (Rule 30): ISO 4217 `cee010b` vendors the whole record but reads `alpha_2`, `region`, `subregion` and `currency_codes`; ISO 10383 `db454bc` vendors only the alpha-2 set; Exchange Calendar `2e0e289` reads `alpha_2` and `name`; Asset Identifiers `0a9e5b1` keeps its own alpha-2 list and Corporate Actions `e66509b` reads no ISO 3166 data. `is_active_on` and `active_on` answers move for the 30 codes: on 1990-01-01, `active_on` is 177 true, 51 false, 49 null (was 169, 29, 79).
