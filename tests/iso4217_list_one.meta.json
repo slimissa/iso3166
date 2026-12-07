@@ -1,0 +1,10 @@
+{
+  "$comment": "Review date of tests/iso4217_list_one.json, the List One fixture (the fixture itself keeps exactly the keys published and codes; tests/test_currency_codes_in_list_one.py). source_published is the fixture's published date, the List One publication it was made from; vendored_at is the author date of the commit that last changed the fixture (git log -1 --format=%ad --date=short -- tests/iso4217_list_one.json). refresh_cadence is monthly, quarterly or yearly, and review_by = vendored_at + 1 cadence period (tools/cadence.py). tools/check_snapshot_freshness.py checks review_by (a date, \"closed\" or unset), from an explicit list of extra files outside tools/*_snapshot.json. Refresh with tools/gen_iso4217_list_one.py and update source_published, vendored_at and review_by here.",
+  "source": "SIX ISO 4217 List One",
+  "source_published": "2026-09-17",
+  "vendored_at": "2026-11-29",
+  "meta": {
+    "refresh_cadence": "quarterly",
+    "review_by": "2027-02-28"
+  }
+}

@@ -13,8 +13,18 @@ The XML itself is not committed. Refresh procedure, on every List One
 publication:
 
     python3 tools/gen_iso4217_list_one.py --source path/to/list-one.xml
-    # review the diff
-    git add tests/iso4217_list_one.json
+    # review the diff, then update tests/iso4217_list_one.meta.json:
+    #   source_published = the fixture's new "published"
+    #   vendored_at      = the date of the commit (YYYY-MM-DD)
+    #   meta.review_by   = vendored_at + 1 refresh_cadence period
+    #                      (python3 -c 'import sys; sys.path.insert(0, "tools");
+    #                       from cadence import review_by;
+    #                       print(review_by("YYYY-MM-DD", "quarterly"))')
+    git add tests/iso4217_list_one.json tests/iso4217_list_one.meta.json
+
+tests/test_list_one_meta.py checks that the meta file agrees with the
+fixture and that review_by follows the cadence rule;
+tools/check_snapshot_freshness.py fails the gate once review_by is past.
 
 Usage:
     python3 tools/gen_iso4217_list_one.py --source PATH

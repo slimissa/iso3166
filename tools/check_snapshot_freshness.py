@@ -2,8 +2,15 @@
 """
 tools/check_snapshot_freshness.py
 
-Reads every tools/*_snapshot.json and verifies that its
-meta.review_by field is not in the past.
+Reads every tools/*_snapshot.json, and the fixtures in EXTRA_FILES,
+and verifies that their meta.review_by field is not in the past.
+
+EXTRA_FILES is an explicit list of vendored files outside tools/ (today:
+tests/iso4217_list_one.json, SIX's ISO 4217 List One). Each is read like a
+snapshot: from its sibling <stem>.meta.json when there is one, with the
+same three states. They are kept out of the tools/*_snapshot.json glob on
+purpose: qlf-sentinel reads that glob, and the fixture is not a snapshot
+of a QuantOS registry. An extra file that is absent is skipped.
 
 This tool checks the snapshot's own review date. It is not the
 mechanism that catches version drift between a vendored snapshot
@@ -90,6 +97,9 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT_GLOB = "tools/*_snapshot.json"
+# Vendored files outside the glob, checked the same way (from their sibling
+# <stem>.meta.json). Not snapshots for qlf-sentinel, so not in the glob.
+EXTRA_FILES = ("tests/iso4217_list_one.json",)
 
 
 def sibling_meta_path(snapshot_path: Path) -> Path:
@@ -366,8 +376,9 @@ def main(argv: list[str] | None = None) -> int:
     snapshots = sorted(PROJECT_ROOT.glob(SNAPSHOT_GLOB))
     if not snapshots:
         raise FatalError(f"no files matched {SNAPSHOT_GLOB} under {PROJECT_ROOT}")
+    extras = [PROJECT_ROOT / rel for rel in EXTRA_FILES if (PROJECT_ROOT / rel).is_file()]
 
-    results = [evaluate(p, today) for p in snapshots]
+    results = [evaluate(p, today) for p in snapshots + extras]
     upstream = ([u for u in (check_upstream(p) for p in snapshots) if u]
                 if args.check_upstream else [])
 
