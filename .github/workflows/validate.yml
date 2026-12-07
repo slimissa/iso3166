@@ -106,8 +106,10 @@ jobs:
   # 2b. The ISO 4217 snapshot is well-formed. (Advisory in v1.0.0:
   #     the snapshot is a committed extract, and CI cannot verify it
   #     against the live ISO 4217 registry without network access.
-  #     The full source-vs-snapshot check runs manually via
-  #     tools/gen_iso4217_snapshot.py --check --source PATH.)
+  #     The full source-vs-snapshot check runs in the release gate,
+  #     tools/gen_iso4217_snapshot.py --check --at-tag, which fetches
+  #     slimissa/iso4217 at the vendored tag; --check --source PATH
+  #     checks against a local file.)
   # =================================================================
   check-iso4217-snapshot:
     name: check ISO 4217 snapshot well-formedness

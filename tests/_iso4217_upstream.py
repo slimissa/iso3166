@@ -1,0 +1,103 @@
+"""Helpers for the ISO 4217 vendoring tests: a local upstream, a scratch root.
+
+The upstream is a local bare git repository holding an iso4217.json at an
+annotated tag, so no test touches the network (the pattern of
+tests/test_check_snapshot_upstream.py). The scratch root holds copies of
+the tools under test and of the committed snapshot and meta files, so a
+test can edit them without touching the repository.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS = ROOT / "tools"
+SNAPSHOT = "iso4217_snapshot.json"
+META = "iso4217_snapshot.meta.json"
+
+
+def git(cwd: Path, *args: str) -> str:
+    p = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t",
+                        "-c", "advice.detachedHead=false", *args],
+                       cwd=cwd, check=True, capture_output=True, text=True)
+    return p.stdout.strip()
+
+
+def source_from_snapshot(snapshot: dict, extra_active: tuple[str, ...] = ()) -> str:
+    """An iso4217.json from which gen_iso4217_snapshot.py makes SNAPSHOT again.
+
+    The generator keeps only the alpha codes and meta.version/meta.updated,
+    so the committed snapshot determines a source that reproduces it.
+    """
+    meta = snapshot["meta"]
+    doc = {
+        "meta": {"version": meta["iso4217_version"], "updated": meta["iso4217_updated"]},
+        "currencies": {
+            "active": [{"code": c} for c in list(snapshot["active"]) + list(extra_active)],
+            "withdrawn": [{"code": c} for c in snapshot["withdrawn"]],
+        },
+    }
+    return json.dumps(doc, indent=2) + "\n"
+
+
+def committed_snapshot() -> dict:
+    return json.loads((TOOLS / SNAPSHOT).read_text(encoding="utf-8"))
+
+
+def make_upstream(tmp: Path, files: dict[str, str], tags: tuple[str, ...] = ("v1.9.7",),
+                  name: str = "upstream") -> Path:
+    """A bare repository whose single commit holds FILES, tagged with TAGS."""
+    work = tmp / f"{name}-work"
+    work.mkdir()
+    git(work, "init", "-q", "-b", "main")
+    for rel, text in files.items():
+        (work / rel).write_text(text, encoding="utf-8")
+    git(work, "add", "-A")
+    git(work, "commit", "-q", "-m", "c")
+    for t in tags:
+        git(work, "tag", "-a", t, "-m", t)
+    bare = tmp / f"{name}.git"
+    git(tmp, "clone", "-q", "--bare", str(work), str(bare))
+    return bare
+
+
+def tag_commit(bare: Path, tag: str) -> str:
+    return git(bare, "rev-parse", f"refs/tags/{tag}^{{commit}}")
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def make_root(tmp: Path, tools: tuple[str, ...] = ("gen_iso4217_snapshot.py",)) -> Path:
+    """A scratch repository root with copies of TOOLS and the vendoring files."""
+    root = tmp / "root"
+    (root / "tools").mkdir(parents=True)
+    (root / "iso3166.json").write_text("{}\n", encoding="utf-8")
+    for name in tools + (SNAPSHOT, META):
+        shutil.copy2(TOOLS / name, root / "tools" / name)
+    return root
+
+
+def edit_json(path: Path, change) -> None:
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    change(doc)
+    path.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def run_tool(root: Path, tool: str, *args: str, upstream: Path | str | None = None,
+             tmpdir: Path | None = None) -> subprocess.CompletedProcess:
+    env = {k: v for k, v in os.environ.items() if k != "ISO4217_UPSTREAM"}
+    if upstream is not None:
+        env["ISO4217_UPSTREAM"] = str(upstream)
+    if tmpdir is not None:
+        tmpdir.mkdir(exist_ok=True)
+        env["TMPDIR"] = str(tmpdir)
+    return subprocess.run([sys.executable, str(root / "tools" / tool), *args],
+                          capture_output=True, text=True, env=env, cwd=root)

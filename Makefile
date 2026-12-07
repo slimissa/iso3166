@@ -13,6 +13,10 @@
 # Needs GNU make, python3, and for `make test` also node, cargo and go.
 
 PYTHON   ?= python3
+# `make package` regenerates tools/iso4217_snapshot.json from a local ISO 4217
+# registry file when one is present (manual, offline path). The release gate
+# does not read it: it fetches slimissa/iso4217 at the vendored tag
+# (gen_iso4217_snapshot.py --check --at-tag).
 CURRENCY_SOURCE ?= iso4217.json
 
 .DEFAULT_GOAL := help

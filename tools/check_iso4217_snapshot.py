@@ -6,8 +6,9 @@ Well-formedness check for tools/iso4217_snapshot.json. Advisory in
 v1.0.0. Verifies the file parses, has no duplicate codes, all codes
 match ^[A-Z]{3}$, and meta counts agree with the actual arrays.
 
-The source-vs-snapshot freshness check is manual:
-    tools/gen_iso4217_snapshot.py --check --source PATH
+The source-vs-snapshot check is tools/gen_iso4217_snapshot.py:
+    tools/gen_iso4217_snapshot.py --check --at-tag        # release gate
+    tools/gen_iso4217_snapshot.py --check --source PATH   # a local file
 
 Exit codes:
     0  Well-formed.

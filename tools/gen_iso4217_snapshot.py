@@ -17,6 +17,19 @@ Refresh procedure (manual, on every ISO 4217 release):
     # review the diff
     git add tools/iso4217_snapshot.json
 
+Checking the committed snapshot against its source (the release gate):
+
+    python3 tools/gen_iso4217_snapshot.py --check --at-tag
+
+--at-tag reads source_repo and source_version from the sibling
+tools/iso4217_snapshot.meta.json, shallow-clones the tag v<source_version>
+of https://github.com/<source_repo>.git into a temporary directory, reads
+iso4217.json from it and runs the same comparison as --check --source.
+The environment variable ISO4217_UPSTREAM replaces that URL (a path or a
+URL; the tests point it at a local bare repository). An upstream that
+cannot be reached, a missing tag and a tag without iso4217.json exit 2 with
+a message naming the URL and the tag: never a pass, never a warning.
+
 The generator preserves meta.review_by and meta.refresh_cadence from
 the existing snapshot. Set review_by manually once if it is null; the
 tool preserves the value on every subsequent run.
@@ -30,20 +43,26 @@ the embedded meta; tests/test_snapshot_meta.py checks that they agree.
 Usage:
     python3 tools/gen_iso4217_snapshot.py --source PATH
     python3 tools/gen_iso4217_snapshot.py --check --source PATH
+    python3 tools/gen_iso4217_snapshot.py --check --at-tag
 
 Exit codes:
     0  Success (wrote or --check matched)
     1  --check found a stale snapshot
-    2  Usage error (bad source, unreadable)
+    2  Usage error (bad source, unreadable; --at-tag: upstream unreachable,
+       tag missing, no iso4217.json at the tag)
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import os
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +76,10 @@ if not (PROJECT_ROOT / "iso3166.json").is_file():
 
 
 OUTPUT = PROJECT_ROOT / "tools/iso4217_snapshot.json"
+META = PROJECT_ROOT / "tools/iso4217_snapshot.meta.json"
+SOURCE_FILE = "iso4217.json"
+UPSTREAM_ENV = "ISO4217_UPSTREAM"
+GIT_TIMEOUT = 300
 
 # Only 3-letter alphabetic codes are currencies. ISO 4217's
 # active array contains synthetic identifiers (MXN_OLD, and
@@ -70,6 +93,75 @@ class FatalError(SystemExit):
     def __init__(self, message: str, code: int = 2) -> None:
         print(f"error: {message}", file=sys.stderr)
         super().__init__(code)
+
+
+def read_vendoring(meta_path: Path = META) -> dict[str, Any]:
+    """source_repo and source_version from the sibling meta file.
+
+    source_repo lives in the file's "meta" object (Sentinel CC-2);
+    source_version is at the top level and in "meta" (they agree,
+    tests/test_snapshot_meta.py rule d).
+    """
+    try:
+        doc = json.loads(meta_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise FatalError(f"{meta_path}: cannot read: {exc}") from exc
+    meta = doc.get("meta") if isinstance(doc, dict) else None
+    if not isinstance(meta, dict):
+        raise FatalError(f"{meta_path}: no meta object")
+    repo = meta.get("source_repo")
+    version = doc.get("source_version") or meta.get("source_version")
+    if not isinstance(repo, str) or not repo:
+        raise FatalError(f"{meta_path}: meta.source_repo is missing")
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise FatalError(f"{meta_path}: source_version {version!r} is not X.Y.Z")
+    return {"repo": repo, "version": version}
+
+
+def upstream_url(repo: str) -> str:
+    """The clone URL of REPO (owner/name), or $ISO4217_UPSTREAM when set."""
+    override = os.environ.get(UPSTREAM_ENV)
+    if override:
+        return override
+    return f"https://github.com/{repo}.git"
+
+
+def _git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
+    try:
+        return subprocess.run(["git", "-c", "advice.detachedHead=false", *args],
+                              cwd=cwd, capture_output=True, text=True,
+                              timeout=GIT_TIMEOUT)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return subprocess.CompletedProcess(args, 128, "", str(exc))
+
+
+def _last_line(text: str) -> str:
+    lines = [l for l in text.strip().splitlines() if l.strip()]
+    return lines[-1] if lines else "no output"
+
+
+@contextlib.contextmanager
+def fetched_source(url: str, tag: str) -> Iterator[tuple[Path, str]]:
+    """Shallow-clone TAG of URL into a temporary directory.
+
+    Yields (path to iso4217.json, commit the tag peels to); the directory
+    is removed on exit. Exit 2 when the upstream cannot be reached, the tag
+    does not exist or the tag has no iso4217.json.
+    """
+    with tempfile.TemporaryDirectory(prefix="iso4217-at-tag.") as tmp:
+        dest = Path(tmp) / "src"
+        r = _git("clone", "--quiet", "--depth", "1", "--branch", tag, url, str(dest))
+        if r.returncode != 0:
+            raise FatalError(f"cannot fetch tag {tag} from {url}: {_last_line(r.stderr)}")
+        # --branch also accepts a branch name: insist on a tag.
+        r = _git("rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}", cwd=dest)
+        if r.returncode != 0:
+            raise FatalError(f"{url}: {tag} is not a tag")
+        commit = r.stdout.strip()
+        source = dest / SOURCE_FILE
+        if not source.is_file():
+            raise FatalError(f"{url}: tag {tag} has no {SOURCE_FILE}")
+        yield source, commit
 
 
 def _read_existing_meta() -> tuple[str | None, str | None]:
@@ -175,17 +267,36 @@ def build_snapshot(source_path: Path) -> dict[str, Any]:
     }
 
 
+def render(doc: dict[str, Any]) -> str:
+    return json.dumps(doc, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--source", type=Path, required=True,
-                    help="Path to a checked-out iso4217.json.")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--source", type=Path,
+                     help="Path to a checked-out iso4217.json.")
+    src.add_argument("--at-tag", action="store_true",
+                     help="With --check: fetch iso4217.json at the tag the sibling "
+                          "meta file names (v<source_version> of source_repo; "
+                          f"${UPSTREAM_ENV} overrides the URL).")
     ap.add_argument("--check", action="store_true",
                     help="Verify the committed snapshot is current.")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
+    if args.at_tag and not args.check:
+        ap.error("--at-tag needs --check; tools/revendor_iso4217.py writes a new vendoring")
 
-    doc = build_snapshot(args.source)
-    text = json.dumps(doc, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+    if args.at_tag:
+        vend = read_vendoring()
+        url, tag = upstream_url(vend["repo"]), f"v{vend['version']}"
+        with fetched_source(url, tag) as (source, _commit):
+            doc = build_snapshot(source)
+        if not args.quiet:
+            print(f"  source: {url} at {tag}")
+    else:
+        doc = build_snapshot(args.source)
+    text = render(doc)
 
     if args.check:
         if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == text:
