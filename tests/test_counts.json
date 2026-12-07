@@ -1,5 +1,5 @@
 {
-  "total": 449,
+  "total": 459,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -36,6 +36,7 @@
     "tests/test_release_evidence_unique.py": 6,
     "tests/test_release_paths.py": 17,
     "tests/test_release_pattern.py": 6,
+    "tests/test_revendor_iso4217.py": 10,
     "tests/test_snapshot_meta.py": 52,
     "tests/test_validate_require_schema.py": 4,
     "tests/test_validate_snapshot_value.py": 9,

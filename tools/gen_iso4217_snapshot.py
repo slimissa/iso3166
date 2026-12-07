@@ -9,13 +9,17 @@ just the alpha currency codes, so that this repository can validate
 currency_codes references without a runtime dependency on the sibling
 registry.
 
-Refresh procedure (manual, on every ISO 4217 release):
+Refresh procedure, on every ISO 4217 release: tools/revendor_iso4217.py
 
-    git fetch --tags
-    git checkout vX.Y.Z
-    python3 tools/gen_iso4217_snapshot.py --source path/to/iso4217.json
-    # review the diff
-    git add tools/iso4217_snapshot.json
+    python3 tools/revendor_iso4217.py --tag vX.Y.Z [--today YYYY-MM-DD]
+    # review the diff it summarises, then stage and commit both files
+    git add tools/iso4217_snapshot.json tools/iso4217_snapshot.meta.json
+
+It fetches iso4217.json at the tag (the --at-tag fetch below), writes the
+snapshot with this tool's build_snapshot, and rewrites the sibling meta
+file: source_version, vendored_at, vendored_from, source_commit,
+source_sha256 and review_by. --source PATH still writes the snapshot alone
+from a local file, for a manual or offline run.
 
 Checking the committed snapshot against its source (the release gate):
 
@@ -39,10 +43,10 @@ the existing snapshot. Set review_by manually once if it is null; the
 tool preserves the value on every subsequent run.
 
 The vendoring metadata (Sentinel CC-2) lives in the sibling
-tools/iso4217_snapshot.meta.json, which this tool does not write. After
-a refresh, update its source_version, vendored_at and vendored_from, and
-set review_by = vendored_at + 3 months (tools/cadence.py) there and in
-the embedded meta; tests/test_snapshot_meta.py checks that they agree.
+tools/iso4217_snapshot.meta.json, which this tool reads but does not
+write; tools/revendor_iso4217.py writes it, with review_by =
+vendored_at + 1 refresh_cadence period (tools/cadence.py) there and in
+the embedded meta. tests/test_snapshot_meta.py checks that they agree.
 
 Usage:
     python3 tools/gen_iso4217_snapshot.py --source PATH
