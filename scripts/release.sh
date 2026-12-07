@@ -763,4 +763,12 @@ if [ "$DRY_RUN" = "0" ]; then
     echo "  verification report committed"
 fi
 
-step "done — v$VERSION released"
+# BEGIN final-banner
+# A dry run released nothing, so its last line says so; a log that ends in
+# "released" comes from a real run.
+if [ "$DRY_RUN" = "1" ]; then
+    step "dry run complete — nothing released (v$VERSION)"
+else
+    step "done — v$VERSION released"
+fi
+# END final-banner

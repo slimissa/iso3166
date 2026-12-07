@@ -1,5 +1,5 @@
 {
-  "total": 486,
+  "total": 490,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -35,6 +35,7 @@
     "tests/test_registry_release_released_at.py": 6,
     "tests/test_release_ci_poll.py": 3,
     "tests/test_release_date_rule.py": 14,
+    "tests/test_release_dry_run_banner.py": 4,
     "tests/test_release_evidence_unique.py": 6,
     "tests/test_release_paths.py": 17,
     "tests/test_release_pattern.py": 7,

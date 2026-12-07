@@ -33,6 +33,8 @@
 #      gate) must not truncate the outer run's record: the outer report
 #      keeps every command (the v1.12.3 report kept 11 of 38).
 #  11. two runs print two different gate-record paths, none of them fixed.
+#  12. a --dry-run (0.0.2, no --force) ends with the dry-run banner, never
+#      with "released", and creates no tag (v1.14.3).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -358,6 +360,18 @@ if [ -n "$REC_C" ] && [ -n "$REC_D" ] && [ "$REC_C" != "$REC_D" ] \
    && [ "$REC_C" != "/tmp/release-gate.rec" ] && [ "$REC_D" != "/tmp/release-gate.rec" ]; then
     pass "11. two runs use two different gate records ($(basename "$(dirname "$REC_C")") and $(basename "$(dirname "$REC_D")"))"
 else fail "11. the two runs shared a gate record ('$REC_C' / '$REC_D')"; fi
+
+# 12. A dry run says so on its last line and tags nothing.
+DRY_REPO="$TMP/repo_dry"
+build_repo "$DRY_REPO" "$REAL_SH"
+run_sh "$DRY_REPO" 0.0.2 --dry-run
+LAST="$(printf '%s\n' "$OUT" | grep -v '^[[:space:]]*$' | tail -n 1)"
+if [ "$RC" -eq 0 ] \
+   && [ "$LAST" = "=== dry run complete — nothing released (v0.0.2) ===" ] \
+   && ! grep -q "released ===" <<<"$(grep -v 'nothing released' <<<"$OUT")" \
+   && [ -z "$(git -C "$DRY_REPO" tag)" ]; then
+    pass "12. a dry run ends with '=== dry run complete — nothing released (v0.0.2) ===' (no tag)"
+else fail "12. dry-run banner (rc=$RC, last line: '$LAST')"; fi
 
 if [ "$fails" -ne 0 ]; then echo "FAIL: $fails scenario(s) failed" >&2; exit 1; fi
 echo "PASS"
