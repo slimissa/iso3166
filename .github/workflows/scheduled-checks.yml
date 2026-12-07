@@ -1,0 +1,248 @@
+# Scheduled checks: network checks that can turn red without a commit.
+#
+# Advisory, never a release gate (Rule 35). Each job asks something outside
+# the tree: an upstream release, SIX's List One, a consumer's vendored
+# version, an advisory database, or a review date 30 days ahead. Their
+# answers change while the tree does not, so they run here on a schedule,
+# not on push. release.sh preflight prints the conclusion of the latest run
+# on main and never stops on it; validate.yml keeps its push-time audits.
+#
+# A failed run emails the maintainer: GitHub notifies the user who last
+# changed the cron line of a scheduled workflow. Nothing here opens an
+# issue, uses a secret or writes to the repository.
+#
+# GitHub disables a scheduled workflow after 60 days without repository
+# activity; re-enable it from the Actions tab (or push a commit).
+#
+# The file name starts with "schedule": release.sh check_workflows_covered
+# exempts it from POLLED_WORKFLOWS, so a release never waits for it.
+name: scheduled-checks
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
+
+jobs:
+  # A review_by date that passes within 30 days fails the gate then.
+  freshness-lookahead:
+    name: snapshot review dates, 30 days ahead
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: check_snapshot_freshness.py --today today+30
+        run: |
+          rc=0
+          python3 tools/check_snapshot_freshness.py --today "$(date -u -d '+30 days' +%F)" > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "freshness-lookahead: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # The release gate's check: the vendored tag still peels to source_commit.
+  iso4217-tag-pinned:
+    name: ISO 4217 vendored tag still pinned
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: gen_iso4217_snapshot.py --check --at-tag
+        run: |
+          rc=0
+          python3 tools/gen_iso4217_snapshot.py --check --at-tag > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "iso4217-tag-pinned: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # A newer slimissa/iso4217 tag whose codes differ from the snapshot.
+  iso4217-content-drift:
+    name: ISO 4217 content at the latest tag
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: gen_iso4217_snapshot.py --check --at-latest
+        run: |
+          rc=0
+          python3 tools/gen_iso4217_snapshot.py --check --at-latest > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "iso4217-content-drift: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # A List One publication newer than tests/iso4217_list_one.json.
+  list-one-drift:
+    name: SIX List One against the fixture
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: check_list_one_upstream.py
+        run: |
+          rc=0
+          python3 tools/check_list_one_upstream.py > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "list-one-drift: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # Registries that vendor iso3166.json, 5 or more minors behind.
+  consumers-current:
+    name: consumers' vendored versions
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: check_consumers_current.py
+        run: |
+          rc=0
+          python3 tools/check_consumers_current.py > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "consumers-current: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # Advisories against the locked Rust dependencies (validate.yml runs the
+  # same audit on push).
+  audit-rust:
+    name: cargo audit (wrappers/rust)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: wrappers/rust
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+
+      - name: cargo audit
+        working-directory: wrappers/rust
+        run: |
+          rc=0
+          cargo audit > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "audit-rust: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # Advisories against the dev requirements.
+  audit-python:
+    name: pip-audit (requirements-dev.txt)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit
+        run: python3 -m pip install pip-audit
+
+      - name: pip-audit
+        run: |
+          rc=0
+          pip-audit -r requirements-dev.txt --strict > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "audit-python: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # Advisories reachable from the Go wrapper.
+  audit-go:
+    name: govulncheck (wrappers/go)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.24"
+          cache: "false"
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+
+      - name: govulncheck
+        working-directory: wrappers/go
+        run: |
+          rc=0
+          "$(go env GOPATH)/bin/govulncheck" ./... > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "audit-go: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  # Advisories against the JavaScript wrapper's runtime dependencies. It has
+  # none today; the job stays so that the first one is audited. npm audit
+  # needs a lockfile and none is committed, so one is resolved here, in the
+  # runner, and never written back.
+  audit-js:
+    name: npm audit (wrappers/javascript)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Resolve a lockfile (runner only)
+        working-directory: wrappers/javascript
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: npm audit
+        working-directory: wrappers/javascript
+        run: |
+          rc=0
+          npm audit --omit=dev > "$RUNNER_TEMP/out.log" 2>&1 || rc=$?
+          cat "$RUNNER_TEMP/out.log"
+          if [ "$rc" = 0 ]; then result=ok; else result="FAILED (exit $rc)"; fi
+          last=$(awk 'NF && !/^=+$/ { l = $0 } END { print l }' "$RUNNER_TEMP/out.log")
+          echo "audit-js: $result: $last" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"

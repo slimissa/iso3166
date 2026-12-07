@@ -12,6 +12,13 @@ whether each has a `--check` mode, and whether it runs in CI
 This file changes when a tool is added, removed, or wired into (or out
 of) CI or the gate. State as of v1.8.0.
 
+Since v1.14.4 a third place runs checks:
+`.github/workflows/scheduled-checks.yml`, daily and advisory, never a
+gate (Rule 35). It runs `check_snapshot_freshness.py --today` (30 days
+ahead), `gen_iso4217_snapshot.py --check --at-tag` and `--check
+--at-latest`, `check_list_one_upstream.py`, `check_consumers_current.py`,
+and the four dependency audits that CI also runs on push.
+
 ## Category A — Producers
 
 Tools that write committed artifacts.

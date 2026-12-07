@@ -996,8 +996,8 @@ Beyond the seven-layer validator, the repo carries fifteen auxiliary checks, lis
 | `tools/check_release_claims.py` | Verifies machine-checkable claims about the version being released. | release gate only |
 | `tools/check_release_diff.py` | After the version bump and regeneration, every generated artifact differs from `HEAD` only in the version string and the `updated` date; Parquet tables must hold the same data. | release gate only |
 | `tools/check_registry_freshness.py` | Fails when any entry's `last_verified` is older than 365 days. | CI (`validate-json`) and release gate |
-| `tools/check_consumers_current.py` | Fetches each consumer's vendoring metadata (`tools/consumers.json`) from GitHub and prints how many minor versions behind this registry it is; exits 1 at 5 or more. A comparison that cannot run exits 2. | advisory, network; not in the gate or CI |
-| `tools/check_list_one_upstream.py` | Downloads SIX's current ISO 4217 List One (one request) and compares its publication date and codes with `tests/iso4217_list_one.json`; exits 1 on any difference, naming the new date and the codes added and removed. Unreachable or not List One exits 2. Writes nothing. | advisory, network; not in the gate or CI |
+| `tools/check_consumers_current.py` | Fetches each consumer's vendoring metadata (`tools/consumers.json`) from GitHub and prints how many minor versions behind this registry it is; exits 1 at 5 or more. A comparison that cannot run exits 2. | advisory, network: `scheduled-checks.yml`; not in the gate or CI |
+| `tools/check_list_one_upstream.py` | Downloads SIX's current ISO 4217 List One (one request) and compares its publication date and codes with `tests/iso4217_list_one.json`; exits 1 on any difference, naming the new date and the codes added and removed. Unreachable or not List One exits 2. Writes nothing. | advisory, network: `scheduled-checks.yml`; not in the gate or CI |
 | `tools/check_state_doc.py` | Verifies every number in `docs/STATE.md` against the tree. | CI and release gate |
 | `tools/check_docs_match_tree.py` | Verifies the counts, versions and lists that the README, ENRICHMENT, PROVENANCE, CONTRIBUTING and LAYERS docs state about the tree. | CI and release gate |
 | `tools/check_doc_status.py` | Every status line (`Status as of vX.Y.Z (recheck YYYY-MM-DD)`) in README, CONTRIBUTING and `docs/` has a recheck date that has not passed, and no version later than `VERSION`. On the recheck day it still passes; the day after, it fails. | CI (`check-docs-match-tree`) and release gate |
@@ -1024,7 +1024,9 @@ The [`Makefile`](./Makefile) at the repository root names the commands that alre
 
 ## 14. Continuous integration
 
-One workflow, [`.github/workflows/validate.yml`](./.github/workflows/validate.yml), with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
+Two workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
+
+[`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity.
 
 There is no sanctions workflow. `sanctions-freshness.yml` does not exist: v1.15.0, the sanctions release, has not shipped.
 
@@ -1149,7 +1151,8 @@ iso3166/
   schema.json                               # JSON Schema for iso3166.json (schema version 1.0.0)
   .github/
     workflows/
-      validate.yml                          # The only workflow: 23 CI jobs
+      scheduled-checks.yml                  # Advisory network checks, daily; never a release gate (Rule 35)
+      validate.yml                          # CI: 23 CI jobs
   bin/
     iso3166                                 # Repo-local shim: installed `iso3166` if present, else tools/iso3166_cli.py
   docs/
@@ -1221,6 +1224,7 @@ iso3166/
     test_consumers_json.py                  # consumers.json is well formed and agrees with JOINS.md and README section 22
     test_check_consumers_current.py         # check_consumers_current.py reads served metadata, exits 0/1/2
     test_check_list_one_upstream.py         # check_list_one_upstream.py against synthetic XML (file:// and 127.0.0.1), exits 0/1/2, writes nothing
+    test_scheduled_workflow.py              # scheduled-checks.yml: schedule and dispatch only, read-only, nine jobs and their commands; release.sh exempts it
     test_check_doc_status.py                # check_doc_status.py: past, due-today, missing and malformed recheck dates
     test_check_snapshot_upstream.py         # check_snapshot_freshness.py --check-upstream against a local repository
     test_cross_language_derived_sort.py     # cross_language_derived.py rejects an active_on map whose keys are out of order
