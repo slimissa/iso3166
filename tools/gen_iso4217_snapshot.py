@@ -25,6 +25,10 @@ Checking the committed snapshot against its source (the release gate):
 tools/iso4217_snapshot.meta.json, shallow-clones the tag v<source_version>
 of https://github.com/<source_repo>.git into a temporary directory, reads
 iso4217.json from it and runs the same comparison as --check --source.
+Before comparing, it checks the pins of the meta file's top level: the tag
+must peel to source_commit (else exit 1, "tag vX.Y.Z moved") and the
+file's sha256 must equal source_sha256 (else exit 1). A moved tag and a
+hand-edited source file therefore fail, even when the codes still match.
 The environment variable ISO4217_UPSTREAM replaces that URL (a path or a
 URL; the tests point it at a local bare repository). An upstream that
 cannot be reached, a missing tag and a tag without iso4217.json exit 2 with
@@ -47,14 +51,17 @@ Usage:
 
 Exit codes:
     0  Success (wrote or --check matched)
-    1  --check found a stale snapshot
+    1  --check found a stale snapshot; --at-tag: the tag moved off
+       source_commit, or the file's sha256 is not source_sha256
     2  Usage error (bad source, unreadable; --at-tag: upstream unreachable,
-       tag missing, no iso4217.json at the tag)
+       tag missing, no iso4217.json at the tag, source_commit or
+       source_sha256 missing or malformed in the meta file)
 """
 from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import json
 import os
 import re
@@ -95,12 +102,32 @@ class FatalError(SystemExit):
         super().__init__(code)
 
 
+COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+def pin_problems(doc: Any) -> list[str]:
+    """What is wrong with source_commit and source_sha256 at the top level."""
+    if not isinstance(doc, dict):
+        return ["the meta file is not a JSON object"]
+    out = []
+    for key, pattern, what in (("source_commit", COMMIT_RE, "40 lowercase hex"),
+                               ("source_sha256", SHA256_RE, "64 lowercase hex")):
+        value = doc.get(key)
+        if value is None:
+            out.append(f"{key} is missing at the top level")
+        elif not isinstance(value, str) or not pattern.match(value):
+            out.append(f"{key} {value!r} is not {what}")
+    return out
+
+
 def read_vendoring(meta_path: Path = META) -> dict[str, Any]:
-    """source_repo and source_version from the sibling meta file.
+    """source_repo, source_version, source_commit and source_sha256.
 
     source_repo lives in the file's "meta" object (Sentinel CC-2);
     source_version is at the top level and in "meta" (they agree,
-    tests/test_snapshot_meta.py rule d).
+    tests/test_snapshot_meta.py rule d); source_commit and source_sha256
+    are at the top level only.
     """
     try:
         doc = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -115,7 +142,15 @@ def read_vendoring(meta_path: Path = META) -> dict[str, Any]:
         raise FatalError(f"{meta_path}: meta.source_repo is missing")
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise FatalError(f"{meta_path}: source_version {version!r} is not X.Y.Z")
-    return {"repo": repo, "version": version}
+    problems = pin_problems(doc)
+    if problems:
+        raise FatalError(f"{meta_path}: " + "; ".join(problems))
+    return {"repo": repo, "version": version,
+            "commit": doc["source_commit"], "sha256": doc["source_sha256"]}
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def upstream_url(repo: str) -> str:
@@ -290,7 +325,14 @@ def main() -> int:
     if args.at_tag:
         vend = read_vendoring()
         url, tag = upstream_url(vend["repo"]), f"v{vend['version']}"
-        with fetched_source(url, tag) as (source, _commit):
+        with fetched_source(url, tag) as (source, commit):
+            if commit != vend["commit"]:
+                raise FatalError(f"tag {tag} moved: expected {vend['commit']}, got {commit} "
+                                 f"({url})", code=1)
+            got = file_sha256(source)
+            if got != vend["sha256"]:
+                raise FatalError(f"{SOURCE_FILE} at {tag} has sha256 {got}, expected "
+                                 f"{vend['sha256']} (source_sha256; {url})", code=1)
             doc = build_snapshot(source)
         if not args.quiet:
             print(f"  source: {url} at {tag}")

@@ -101,3 +101,19 @@ def run_tool(root: Path, tool: str, *args: str, upstream: Path | str | None = No
         env["TMPDIR"] = str(tmpdir)
     return subprocess.run([sys.executable, str(root / "tools" / tool), *args],
                           capture_output=True, text=True, env=env, cwd=root)
+
+
+def pin(root: Path, commit: str, sha256: str) -> None:
+    """Set source_commit and source_sha256 in the scratch root's meta file."""
+    edit_json(root / "tools" / META,
+              lambda d: d.update(source_commit=commit, source_sha256=sha256))
+
+
+def move_tag(bare: Path, tag: str, tmp: Path) -> str:
+    """Re-point TAG of BARE at a new commit with the same files; return it."""
+    work = tmp / "mover"
+    git(tmp, "clone", "-q", str(bare), str(work))
+    git(work, "commit", "-q", "--allow-empty", "-m", "moved")
+    git(work, "tag", "-f", "-a", tag, "-m", "moved")
+    git(work, "push", "-q", "--force", "origin", f"refs/tags/{tag}")
+    return tag_commit(bare, tag)

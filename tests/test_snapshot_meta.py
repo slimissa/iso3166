@@ -6,7 +6,9 @@ vendored_at plus one cadence period (tools/cadence.py); every key present
 both at the top level and in "meta" has the same value in both; every key
 shared by the sibling "meta" and the snapshot's embedded "meta" has the same
 value in both; and the sibling's source_version is the embedded
-iso4217_version. Every tools/*.meta.json, the club and introduced files
+iso4217_version; and (g) the top level pins the upstream: source_commit is
+40 lowercase hex and source_sha256 64 lowercase hex, and neither is copied
+into "meta". Every tools/*.meta.json, the club and introduced files
 included, uses the same cadence vocabulary and the same review_by rule.
 
 Modelled on tests/test_snapshot_meta.py of slimissa/iso10383 at tag v1.1.9
@@ -33,6 +35,8 @@ META = "iso4217_snapshot.meta.json"
 SNAPSHOT = "iso4217_snapshot.json"
 FIVE = ("source", "source_version", "vendored_at", "review_by", "refresh_cadence")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+PINS = (("source_commit", re.compile(r"^[0-9a-f]{40}$"), "40 lowercase hex"),
+        ("source_sha256", re.compile(r"^[0-9a-f]{64}$"), "64 lowercase hex"))
 
 
 def _iso_date(v):
@@ -94,6 +98,14 @@ def problems(meta_path: Path, snapshot_path: Path) -> list[str]:
     if meta.get("source_version") != embedded.get("iso4217_version"):
         out.append(f"meta.source_version {meta.get('source_version')!r} != "
                    f"embedded iso4217_version {embedded.get('iso4217_version')!r}")
+    # (g) the upstream pins, top level only
+    for key, pattern, what in PINS:
+        if key not in doc:
+            out.append(f"{key} is missing at the top level")
+        elif not (isinstance(doc[key], str) and pattern.match(doc[key])):
+            out.append(f"{key} {doc[key]!r} is not {what}")
+        if key in meta:
+            out.append(f"{key} belongs at the top level, not in meta (Sentinel CC-2)")
     return out
 
 
@@ -177,8 +189,13 @@ def test_unbroken_copy_passes(tmp_path):
      "review_by: sibling meta '2027-02-28' != embedded meta '2027-10-25'"),
     ("snapshot", lambda d: d["meta"].update(iso4217_version="1.9.4"),
      "!= embedded iso4217_version '1.9.4'"),
+    ("meta", lambda d: d.pop("source_commit"), "source_commit is missing at the top level"),
+    ("meta", lambda d: d.update(source_sha256="3834BE76"), "source_sha256 '3834BE76' is not 64 lowercase hex"),
+    ("meta", lambda d: d["meta"].update(source_commit=d["source_commit"]),
+     "source_commit belongs at the top level, not in meta"),
 ], ids=["a-no-meta", "a-missing-key", "a-source-type", "a-semver", "a-date",
-        "b-cadence", "c-review-by", "d-copies-differ", "e-embedded-drift", "f-version"])
+        "b-cadence", "c-review-by", "d-copies-differ", "e-embedded-drift", "f-version",
+        "g-no-commit", "g-sha256-format", "g-pin-in-meta"])
 def test_each_rule_is_enforced(tmp_path, target, change, expect):
     m, s = _copy(tmp_path)
     _edit(m if target == "meta" else s, change)
