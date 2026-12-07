@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.3] — 2026-12-07
+
 Vendoring integrity: the release gate fetches the ISO 4217 source at its tag instead of reading a hand-fed file, and the vendored release is pinned by commit and by file hash. A revendor tool, a review date for the List One fixture, and two release-script fixes: the released heading must carry the release date (Rule 34), and a dry run says it released nothing. Tooling, tests and docs only.
 
 Consumer impact: none. No data file and no generated output changes; `tools/iso4217_snapshot.json` is byte-identical, and `tools/iso4217_snapshot.meta.json` gains two top-level keys that no consumer reads (qlf-sentinel CC-2 reads the `meta` object, which is unchanged).
