@@ -262,3 +262,21 @@ date three days before the release. v1.14.3 adds `--release-date` to
 `tools/check_version_consistency.py --released-heading` and passes the
 current date from `release.sh` preflight: a real run stops, a dry run
 warns. The 1.14.2 heading is not edited.
+
+### Rule 35 — Checks that can turn red without a commit run on a schedule
+
+On 2026-12-06 RustSec published RUSTSEC-2026-0649 and RUSTSEC-2026-0650
+against `serde_json`. The next push, the seven v1.14.3 commits
+`73b623c..3e8dd67` (2026-12-07), changed no file under `wrappers/rust/`,
+and `cargo audit` in `validate.yml` failed it. `2705d3f` updated
+`wrappers/rust/Cargo.lock` to `serde_json` 1.0.157 before the release
+commit. The same class of check already existed outside CI with no
+schedule: `check_snapshot_freshness.py --check-upstream` and
+`check_consumers_current.py` ran only when someone remembered them, and
+ISO 4217 content drift and SIX List One drift had no check at all.
+v1.14.4 adds `.github/workflows/scheduled-checks.yml` (daily, advisory),
+`gen_iso4217_snapshot.py --check --at-latest`,
+`tools/check_list_one_upstream.py` and a preflight line that prints the
+scheduled run's last conclusion without stopping. The push-time audits
+in `validate.yml` are kept.
+

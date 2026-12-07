@@ -792,6 +792,40 @@ Reference: ISO 3166 v1.14.2. Its heading was committed as
 (`49be06a`) and the tag were made on 2026-12-06. Every check passed, Rule
 33's included. The 1.14.2 heading stays as it is.
 
+### 35. Checks That Can Turn Red Without a Commit Run on a Schedule
+
+Rule 35: a network check whose answer can change while the tree does not
+(upstream drift, a new advisory, a review date coming up) runs on a
+schedule, in a workflow whose file name starts with `schedule`, never on
+push and never as a release blocker. A push-time check of the outside
+world turns an unrelated push red, and a release that waits on it waits on
+something no commit can fix. `.github/workflows/scheduled-checks.yml`
+runs daily and on manual dispatch, read-only, one job per check: snapshot
+review dates 30 days ahead, `gen_iso4217_snapshot.py --check --at-tag` and
+`--check --at-latest`, `check_list_one_upstream.py`,
+`check_consumers_current.py`, and `cargo audit`, `pip-audit`,
+`govulncheck` and `npm audit`. The `schedule` prefix keeps it out of
+`POLLED_WORKFLOWS` (`check_workflows_covered`). `release.sh` preflight
+prints the conclusion of its latest run on `main` as one line (`WARN:` on
+a failure, `unavailable` without a run) and never stops on it, in a dry
+run and a real run alike. A failed run emails the maintainer; GitHub
+disables a schedule after 60 days without repository activity. The
+push-time audits in `validate.yml` stay: a new dependency is audited by
+the commit that adds it.
+
+Rule 25 is unchanged and complementary. `check_registry_freshness.py`
+needs no network: it reads the tree and today's date, and since v1.12.13
+its red CI on day 366 is the intended forcing function, so it stays in CI
+and the gate. Rule 35 moves nothing out of CI or the gate; it adds the
+checks that need the network, and one look ahead: the scheduled
+`check_snapshot_freshness.py --today` run, 30 days ahead, fails a month
+before a snapshot's `review_by` fails the gate.
+
+Reference: ISO 3166 v1.14.3. RUSTSEC-2026-0649 and RUSTSEC-2026-0650
+(`serde_json`, published 2026-12-06) made `cargo audit` fail CI on a push
+that changed no Rust file (`73b623c..3e8dd67`); `2705d3f` moved
+`wrappers/rust/Cargo.lock` to `serde_json` 1.0.157 before the release.
+
 ### A10. Three files, three lifetimes
 
 The pattern is documented in three files, not one:

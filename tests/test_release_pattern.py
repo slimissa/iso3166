@@ -89,3 +89,22 @@ def test_rule_34_release_date():
         "Rule 34 lost its reference: v1.14.2 headed 2026-12-03, tagged 2026-12-06"
     assert "### Rule 34" in notes, "Missing Rule 34 receipt in README-AUDIT-NOTES.md"
     assert '--release-date "$RELEASE_DATE"' in release
+
+
+def test_rule_35_scheduled_checks():
+    """Pin Rule 35: heading, its sentence, Rule 25's relation, the reference, the receipt."""
+    pattern = " ".join(Path("docs/RELEASE_PATTERN.md").read_text(encoding="utf-8").split())
+    notes = Path("docs/README-AUDIT-NOTES.md").read_text(encoding="utf-8")
+    release = Path("scripts/release.sh").read_text(encoding="utf-8")
+    assert "### 35. Checks That Can Turn Red Without a Commit Run on a Schedule" in pattern
+    assert ("runs on a schedule, in a workflow whose file name starts with `schedule`, "
+            "never on push and never as a release blocker") in pattern, \
+        "Rule 35 lost its sentence: network checks run on a schedule, never on push or as a blocker"
+    assert "Rule 25 is unchanged and complementary." in pattern
+    assert "The push-time audits in `validate.yml` stay" in pattern
+    assert "`2705d3f` moved `wrappers/rust/Cargo.lock` to `serde_json` 1.0.157" in pattern, \
+        "Rule 35 lost its reference: v1.14.3, the serde_json advisories of 2026-12-06"
+    assert "### Rule 35" in notes, "Missing Rule 35 receipt in README-AUDIT-NOTES.md"
+    assert "# BEGIN scheduled-checks" in release
+    assert Path(".github/workflows/scheduled-checks.yml").is_file()
+

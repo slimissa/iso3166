@@ -2058,7 +2058,7 @@
     },
     {
       "file": "docs/withdrawn-completeness.md",
-      "absent": "‡"
+      "absent": "\u2021"
     }
   ],
   "1.14.0": [
@@ -2432,11 +2432,11 @@
   "1.14.3": [
     {
       "file": "docs/RELEASE_PATTERN.md",
-      "contains": "Rule 34: the date in `## [X.Y.Z] — YYYY-MM-DD` is the day the release is"
+      "contains": "Rule 34: the date in `## [X.Y.Z] \u2014 YYYY-MM-DD` is the day the release is"
     },
     {
       "file": "docs/README-AUDIT-NOTES.md",
-      "contains": "### Rule 34 — The released heading carries the release date"
+      "contains": "### Rule 34 \u2014 The released heading carries the release date"
     },
     {
       "file": "tools/check_version_consistency.py",
@@ -2485,7 +2485,7 @@
     },
     {
       "file": "scripts/release.sh",
-      "contains": "step \"dry run complete — nothing released (v$VERSION)\""
+      "contains": "step \"dry run complete \u2014 nothing released (v$VERSION)\""
     },
     {
       "file": "tests/test_release_force.sh",
@@ -2494,6 +2494,33 @@
     {
       "file": "README.md",
       "contains": "| 7 | `gen_iso4217_snapshot.py --check --at-tag` |"
+    }
+  ],
+  "1.14.4": [
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Rule 35: a network check whose answer can change while the tree does not"
+    },
+    {
+      "file": "docs/README-AUDIT-NOTES.md",
+      "contains": "### Rule 35 \u2014 Checks that can turn red without a commit run on a schedule"
+    },
+    {
+      "file": "tests/test_release_pattern.py",
+      "contains": "def test_rule_35_scheduled_checks():"
+    },
+    {
+      "file": ".github/workflows/scheduled-checks.yml",
+      "contains": "    - cron: \"41 5 * * *\""
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "# BEGIN scheduled-checks"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "    \"validate.yml\"\n)",
+      "absent": "\"scheduled-checks.yml\"\n)"
     }
   ]
 }
