@@ -2521,6 +2521,30 @@
       "file": "scripts/release.sh",
       "contains": "    \"validate.yml\"\n)",
       "absent": "\"scheduled-checks.yml\"\n)"
+    },
+    {
+      "file": "tools/gen_iso4217_snapshot.py",
+      "contains": "VERSION_BOUND_META = (\"iso4217_version\", \"iso4217_updated\", \"source_version\")"
+    },
+    {
+      "file": "tools/gen_iso4217_snapshot.py",
+      "contains": "from check_snapshot_freshness import stable_tags"
+    },
+    {
+      "file": "tools/check_list_one_upstream.py",
+      "contains": "from gen_iso4217_list_one import UsageError, facts_from_xml"
+    },
+    {
+      "file": "tests/test_scheduled_workflow.py",
+      "contains": "def test_release_sh_exempts_the_file_and_does_not_poll_it(tmp_path):"
+    },
+    {
+      "file": "tests/test_release_scheduled_line.py",
+      "contains": "def test_a_failed_run_warns_and_continues(tmp_path, dry_run):"
+    },
+    {
+      "file": "README.md",
+      "contains": "| Root (Python) | `python3 -m pytest tests/ -q` | 540 |"
     }
   ]
 }

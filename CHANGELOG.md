@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Scheduled checks: the network checks that can turn red without a commit (upstream drift, advisories, review dates ahead) run daily in a new advisory workflow, never on push and never as a release blocker (Rule 35). Two drift checks are new: ISO 4217 content at the latest upstream tag, and SIX's List One against the fixture.
+
+Consumer impact: none. No data, generated output or wrapper changes.
+
+### Added
+
+- `tools/gen_iso4217_snapshot.py --check --at-latest`: lists the stable `vX.Y.Z` tags of `slimissa/iso4217` (the `--check-upstream` listing of `check_snapshot_freshness.py`, imported), fetches `iso4217.json` at the highest one (the `--at-tag` code path; `ISO4217_UPSTREAM` applies), and compares the snapshot built from it with the committed one, ignoring the meta keys that only name the release (`VERSION_BOUND_META`: `iso4217_version`, `iso4217_updated`, `source_version`). Exit 0 with `vendored is the latest` or `no content change`; exit 1 with the codes added and removed per list and the count change; exit 2 when upstream is unreachable, has no stable tag, or its latest tag is older than the vendored one. It verifies no pin and never writes; `--at-latest` without `--check` exits 2. Run against github.com on 2026-12-07: `latest v1.9.7 (vendored v1.9.7): vendored is the latest`.
+- `tools/check_list_one_upstream.py`: one request to SIX's List One XML (`LIST_ONE_URL` overrides; User-Agent names the repository), parsed with `gen_iso4217_list_one.py`'s `facts_from_xml` in a temporary directory, compared with `tests/iso4217_list_one.json`. Exit 0 when the publication date and the codes match, 1 with the new date and the codes added and removed, 2 when SIX cannot be reached or the file is not List One. Writes nothing.
+- `.github/workflows/scheduled-checks.yml`: daily at 05:41 UTC and on manual dispatch, `contents: read`, no secrets, no issues, no writes. Nine jobs, one per check, each writing one line to the run summary: `check_snapshot_freshness.py --today` 30 days ahead, `gen_iso4217_snapshot.py --check --at-tag` and `--check --at-latest`, `check_list_one_upstream.py`, `check_consumers_current.py`, `cargo audit`, `pip-audit -r requirements-dev.txt --strict`, `govulncheck` and `npm audit --omit=dev` (the JavaScript wrapper has no lockfile, so the job resolves one in the runner first). The `schedule` file-name prefix exempts it from `POLLED_WORKFLOWS`; `release.sh`'s exemption list is unchanged.
+- `docs/RELEASE_PATTERN.md` Rule 35, with its receipt in `docs/README-AUDIT-NOTES.md` and pins in `tests/test_release_pattern.py`. Reference: v1.14.3, where the `serde_json` advisories of 2026-12-06 failed `cargo audit` on a push that changed no Rust file (`73b623c..3e8dd67`), fixed by `2705d3f`. Rule 25 is unchanged; the push-time audits in `validate.yml` stay.
+- Tests (root suite 540, was 490): `tests/test_gen_iso4217_at_latest.py`, `tests/test_check_list_one_upstream.py`, `tests/test_scheduled_workflow.py`, `tests/test_release_scheduled_line.py`, and the Rule 35 pin. No test touches the network: local bare repositories, `file://` URLs and a server on 127.0.0.1; the List One XML is synthetic.
+
+### Changed
+
+- `release.sh` preflight prints one line after the CI-on-HEAD check: `  scheduled checks: <conclusion> (<YYYY-MM-DD>, run <id>)` for the latest `scheduled-checks.yml` run on `main`, `WARN: ` before a failure, `  scheduled checks: unavailable` without a run or when `gh` cannot answer. It never stops, in a dry run or a real one. `tests/test_release_ci_poll.py` counts it apart from the two CI polls.
+- README (CI section, preflight, the tools, tests and workflow trees, the auxiliary-check table, test counts) and `docs/AUDIT.md` follow; `registry_release.json` is regenerated for the new test counts (root 540, total 876).
+
 ## [1.14.3] — 2026-12-07
 
 Vendoring integrity: the release gate fetches the ISO 4217 source at its tag instead of reading a hand-fed file, and the vendored release is pinned by commit and by file hash. A revendor tool, a review date for the List One fixture, and two release-script fixes: the released heading must carry the release date (Rule 34), and a dry run says it released nothing. Tooling, tests and docs only.
