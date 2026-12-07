@@ -22,6 +22,9 @@ publication:
     #                       print(review_by("YYYY-MM-DD", "quarterly"))')
     git add tests/iso4217_list_one.json tests/iso4217_list_one.meta.json
 
+tools/check_list_one_upstream.py (advisory, network) downloads the current
+List One and reports when its date or codes differ from the fixture.
+
 tests/test_list_one_meta.py checks that the meta file agrees with the
 fixture and that review_by follows the cadence rule;
 tools/check_snapshot_freshness.py fails the gate once review_by is past.

@@ -985,7 +985,7 @@ Every number is a test run: `pytest` (the root count is pinned in `tests/test_co
 
 ### Additional checks
 
-Beyond the seven-layer validator, the repo carries fourteen auxiliary checks, listed with where each one runs. Cross-language agreement is checked separately by `tools/check_cross_language.sh`.
+Beyond the seven-layer validator, the repo carries fifteen auxiliary checks, listed with where each one runs. Cross-language agreement is checked separately by `tools/check_cross_language.sh`.
 
 | Tool | Purpose | Runs in |
 |------|---------|---------|
@@ -997,6 +997,7 @@ Beyond the seven-layer validator, the repo carries fourteen auxiliary checks, li
 | `tools/check_release_diff.py` | After the version bump and regeneration, every generated artifact differs from `HEAD` only in the version string and the `updated` date; Parquet tables must hold the same data. | release gate only |
 | `tools/check_registry_freshness.py` | Fails when any entry's `last_verified` is older than 365 days. | CI (`validate-json`) and release gate |
 | `tools/check_consumers_current.py` | Fetches each consumer's vendoring metadata (`tools/consumers.json`) from GitHub and prints how many minor versions behind this registry it is; exits 1 at 5 or more. A comparison that cannot run exits 2. | advisory, network; not in the gate or CI |
+| `tools/check_list_one_upstream.py` | Downloads SIX's current ISO 4217 List One (one request) and compares its publication date and codes with `tests/iso4217_list_one.json`; exits 1 on any difference, naming the new date and the codes added and removed. Unreachable or not List One exits 2. Writes nothing. | advisory, network; not in the gate or CI |
 | `tools/check_state_doc.py` | Verifies every number in `docs/STATE.md` against the tree. | CI and release gate |
 | `tools/check_docs_match_tree.py` | Verifies the counts, versions and lists that the README, ENRICHMENT, PROVENANCE, CONTRIBUTING and LAYERS docs state about the tree. | CI and release gate |
 | `tools/check_doc_status.py` | Every status line (`Status as of vX.Y.Z (recheck YYYY-MM-DD)`) in README, CONTRIBUTING and `docs/` has a recheck date that has not passed, and no version later than `VERSION`. On the recheck day it still passes; the day after, it fails. | CI (`check-docs-match-tree`) and release gate |
@@ -1219,6 +1220,7 @@ iso3166/
     test_release_evidence_unique.py         # release.sh uses per-run temp files; the v1.12.3 report is known incomplete
     test_consumers_json.py                  # consumers.json is well formed and agrees with JOINS.md and README section 22
     test_check_consumers_current.py         # check_consumers_current.py reads served metadata, exits 0/1/2
+    test_check_list_one_upstream.py         # check_list_one_upstream.py against synthetic XML (file:// and 127.0.0.1), exits 0/1/2, writes nothing
     test_check_doc_status.py                # check_doc_status.py: past, due-today, missing and malformed recheck dates
     test_check_snapshot_upstream.py         # check_snapshot_freshness.py --check-upstream against a local repository
     test_cross_language_derived_sort.py     # cross_language_derived.py rejects an active_on map whose keys are out of order
@@ -1273,6 +1275,7 @@ iso3166/
     check_mojibake.py                       # UTF-8 / Latin-1 round-trip corruption detector
     check_registry_freshness.py             # `last_verified` within 365 days on every entry
     check_consumers_current.py              # Consumers' vendored versions against this one (advisory, network)
+    check_list_one_upstream.py              # SIX's current List One against tests/iso4217_list_one.json (advisory, network)
     check_release_claims.py                 # Verify the claims for one version in release_claims.json
     check_release_diff.py                   # Regenerated artifacts differ from HEAD only in the version
     check_snapshot_freshness.py             # Every snapshot's meta.review_by not in the past (--check-upstream: version gap, opt-in)

@@ -41,6 +41,7 @@ Tools that verify data.
 | `check_mojibake.py` | yes | yes |
 | `check_snapshot_freshness.py` | yes | yes |
 | `check_consumers_current.py` | no | no (advisory, network) |
+| `check_list_one_upstream.py` | no | no (advisory, network) |
 | `check_introduced.py` | via `validate.py` | yes |
 | `check_introduced_meta.py` | yes | yes |
 | `check_release_claims.py` | no | yes |
@@ -68,8 +69,9 @@ Tools that `scripts/release.sh` calls to build the release itself.
 
 ## Notes
 
-Rows with a `no` are the gaps. After v1.12.9 four rows remain:
-`check_consumers_current.py` (advisory, network, deliberately outside
+Rows with a `no` are the gaps. As of v1.14.4 five rows remain:
+`check_consumers_current.py` and, since v1.14.4,
+`check_list_one_upstream.py` (advisory, network, deliberately outside
 both); `gen_iso4217_snapshot.py` (gate only; it fetches its source);
 `enrich_independent.py` (CI only); `check_release_claims.py` (gate
 only).

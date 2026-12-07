@@ -1,5 +1,5 @@
 {
-  "total": 505,
+  "total": 518,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -9,6 +9,7 @@
     "tests/test_check_doc_status.py": 12,
     "tests/test_check_introduced_evidence.py": 49,
     "tests/test_check_introduced_future.py": 5,
+    "tests/test_check_list_one_upstream.py": 13,
     "tests/test_check_release_diff.py": 5,
     "tests/test_check_snapshot_upstream.py": 7,
     "tests/test_cli.py": 5,
