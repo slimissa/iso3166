@@ -27,7 +27,8 @@ Tools that write committed artifacts.
 | `gen_withdrawn_doc.py` | yes | yes | yes |
 | `build_introduced_snapshot.py` | yes | yes | yes |
 | `build_club_snapshots.py` | yes | yes | yes |
-| `gen_iso4217_snapshot.py` | yes | no (needs the source file) | yes (`--check --source "$CURRENCY_SOURCE"`) |
+| `gen_iso4217_snapshot.py` | yes | no (needs the network) | yes (`--check --at-tag`) |
+| `revendor_iso4217.py` | no (it writes a vendoring) | no | no |
 
 ## Category B — Validators
 
@@ -69,16 +70,23 @@ Tools that `scripts/release.sh` calls to build the release itself.
 
 Rows with a `no` are the gaps. After v1.12.9 four rows remain:
 `check_consumers_current.py` (advisory, network, deliberately outside
-both); `gen_iso4217_snapshot.py` (gate only; it needs a source file);
+both); `gen_iso4217_snapshot.py` (gate only; it fetches its source);
 `enrich_independent.py` (CI only); `check_release_claims.py` (gate
 only).
 
-- **`gen_iso4217_snapshot.py`.** It has no `--check` mode without
-  `--source`: it compares the snapshot with a registry file from
-  `slimissa/iso4217`. The gate reads that file from `$CURRENCY_SOURCE`
-  (default `iso4217.json`, a gitignored local copy) and step 0 refuses
-  to start without it. CI has no such file, so CI runs
-  `check_iso4217_snapshot.py` (well-formedness) instead.
+- **`gen_iso4217_snapshot.py`.** Its `--check` compares the snapshot
+  with a registry file from `slimissa/iso4217`. Since v1.14.3 the gate
+  runs `--check --at-tag`, which shallow-clones the tag
+  `v<source_version>` named by `tools/iso4217_snapshot.meta.json`,
+  refuses a tag that no longer peels to `source_commit` and a file whose
+  sha256 is not `source_sha256`, then compares; an unreachable upstream
+  exits 2. `CURRENCY_SOURCE` is retired: step 0 refuses it. `--source
+  PATH` remains for a manual, offline check. CI does not fetch, so CI
+  runs `check_iso4217_snapshot.py` (well-formedness, and the format of
+  the two pins) instead.
+- **`revendor_iso4217.py`.** Not a check: it writes a new vendoring
+  (snapshot and meta file) from a tag and stages nothing. Its offline
+  tests use a local bare upstream.
 
 - **`parse_source.py`.** The gate and CI run `--verify` against
   `iso3166.json` (it checks the registry's code sets against the frozen

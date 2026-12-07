@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 760 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 826 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.2 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -935,10 +935,10 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 1 | `check_version_consistency.py` | Any version site disagreeing with `VERSION` |
 | 2 | `check_release_claims.py "$VERSION"` | A claim for this version in `tools/release_claims.json` that is false (10 for 1.12.5) |
 | 3 | `check_mojibake.py` | UTF-8 / Latin-1 round-trip corruption and unclosed code fences in text files |
-| 4 | `check_snapshot_freshness.py` | A `*_snapshot.json` whose `meta.review_by` has passed |
+| 4 | `check_snapshot_freshness.py` | A `*_snapshot.json`, or the List One fixture (`tests/iso4217_list_one.meta.json`), whose `meta.review_by` has passed |
 | 5 | `check_registry_freshness.py` | An entry whose `last_verified` is more than 365 days old |
 | 6 | `check_iso4217_snapshot.py` | `tools/iso4217_snapshot.json` that does not parse, holds duplicate codes, or disagrees with its own meta counts |
-| 7 | `gen_iso4217_snapshot.py --check --source "$CURRENCY_SOURCE"` | A committed `tools/iso4217_snapshot.json` that differs from what the generator makes from the ISO 4217 registry file at `$CURRENCY_SOURCE` (default `iso4217.json`, a local copy that is not committed). Step 0 refuses to start without the file |
+| 7 | `gen_iso4217_snapshot.py --check --at-tag` | A committed `tools/iso4217_snapshot.json` that differs from what the generator makes from `iso4217.json` at the vendored tag, fetched from `slimissa/iso4217` (the tag `v<source_version>` of `tools/iso4217_snapshot.meta.json`); a tag that no longer peels to the pinned `source_commit`, or a file whose sha256 is not `source_sha256`. An unreachable upstream or a missing tag exits 2: never a pass |
 | 8 | `validate.py iso3166.json --strict-count --strict-independent --require-schema` | Any of the seven validator layers; a count mismatch; an `independent` regression in Northern America; a missing `jsonschema` (the schema layer must run) |
 | 9 | `parse_source.py --verify iso3166.json` | A code set in `iso3166.json` that disagrees with the frozen ground-truth sets in `tools/parse_source.py` (run on its own) |
 | 10 | `check_introduced.py` | An active entry whose `introduced` differs from `tools/introduced_snapshot.json` |
@@ -959,7 +959,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (424 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (490 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -974,12 +974,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 424 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 490 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **760** |
+| **Total** | | **826** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1062,14 +1062,14 @@ There is no sanctions workflow. `sanctions-freshness.yml` does not exist: v1.15.
 Releases are cut by [`scripts/release.sh`](./scripts/release.sh):
 
 ```bash
-bash scripts/release.sh <version> --dry-run   # print every step; changes nothing
+bash scripts/release.sh <version> --dry-run   # print every step; changes nothing; ends with "=== dry run complete — nothing released (v<version>) ==="
 bash scripts/release.sh <version>             # release
 bash scripts/release.sh <version> --force     # resume from a post-commit state
 ```
 
 It requires bash 4+, git, `gh`, python3 and cargo, runs on Linux only (it uses GNU `grep -P`), and needs a clean tree on `main`. In order:
 
-0. **Preflight.** Inside a git repository, tree clean, branch `main`, `HEAD` equal to `origin/main`, CI on `HEAD` complete and green, a `## [<version>]` section in `CHANGELOG.md`, the tag free locally and on `origin`, `VERSION` different from the target, the ISO 4217 registry file that gate line 7 reads (`$CURRENCY_SOURCE`, default `iso4217.json`) present, and the committed artifacts equal to what the tree generates: every export `--check` runs first, then the generators run, then `git diff --exit-code` compares the regenerated files with `HEAD` (in `--force` mode this runs at the start of step 2, where `HEAD` is the release commit). The release's entry in `tools/release_claims.json` is checked at gate line 2 (`check_release_claims.py`), not in preflight: that check exits 2 when the entry is missing. A `--check` after regeneration would compare a file with itself, so the gate has none; `tools/check_release_diff.py` checks the bumped, regenerated tree against `HEAD` instead.
+0. **Preflight.** Inside a git repository, tree clean, branch `main`, `HEAD` equal to `origin/main`, CI on `HEAD` complete and green, a `## [<version>]` section in `CHANGELOG.md`, the tag free locally and on `origin`, `VERSION` different from the target, the heading dated with the release date, today (Rule 34; a `--dry-run` only warns), `CURRENCY_SOURCE` unset (retired: gate line 7 fetches the ISO 4217 source at the vendored tag), and the committed artifacts equal to what the tree generates: every export `--check` runs first, then the generators run, then `git diff --exit-code` compares the regenerated files with `HEAD` (in `--force` mode this runs at the start of step 2, where `HEAD` is the release commit). The release's entry in `tools/release_claims.json` is checked at gate line 2 (`check_release_claims.py`), not in preflight: that check exits 2 when the entry is missing. A `--check` after regeneration would compare a file with itself, so the gate has none; `tools/check_release_diff.py` checks the bumped, regenerated tree against `HEAD` instead.
 1. **Bump the version sites** (below).
 2. **Regenerate and gate.** Regenerates SQL, CSV, Parquet, aggregated, wrapper copies, the fixture, `WITHDRAWN.md` and `STATE.md`, then runs the gate: 35 checks run in sequence, listed in [Section 13](#13-validation). The first failure stops the release.
 3. **Commit** `chore: release v<version>`, after checking that staged paths are not all ignored by the workflow's `paths-ignore`.
@@ -1244,7 +1244,14 @@ iso3166/
     test_release_paths.py                   # The release commit's path list equals what a bump and step 2 write; no git add -A
     test_currency_codes_in_list_one.py      # Every currency_codes entry is in ISO 4217 List One, or a dated, reasoned exception
     test_xcg_mutants.py                     # 17 mutants of the XCG data and its List One guard, each run in a copy; all must be killed
-    test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys and no drift from the embedded meta; every *.meta.json: the cadence rule
+    test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys, the source_commit/source_sha256 pins and no drift from the embedded meta; every *.meta.json: the cadence rule
+    _iso4217_upstream.py                    # Test helper: a local bare upstream holding iso4217.json at a tag, and a scratch root
+    test_gen_iso4217_at_tag.py              # gen_iso4217_snapshot.py --check --at-tag: fetch, pins, exit 2 when unreachable; CURRENCY_SOURCE refused
+    test_revendor_iso4217.py                # revendor_iso4217.py: v1.9.7 again changes only the pins; a new tag rewrites every vendoring key
+    iso4217_list_one.meta.json              # Review date of the List One fixture (quarterly; read by check_snapshot_freshness.py)
+    test_list_one_meta.py                   # The List One meta file: values, review_by rule, and the freshness check's three states
+    test_release_date_rule.py               # Rule 34: the released heading carries the release date; preflight stops or warns
+    test_release_dry_run_banner.py          # A dry run ends with the dry-run banner, a real run with 'released'
   tools/
     archive/                                # tools/archive/: one-shot tools kept for the record; neither CI nor the gate runs them
       build_initial_data.py                 # Archival: one-shot importer that produced the first iso3166.json
@@ -1293,7 +1300,7 @@ iso3166/
     export_sql.py                           # Generate the four SQL files (--check)
     gen_consistency_fixture.py              # Regenerate the cross-language fixture (--check)
     gen_iso4217_list_one.py                 # Generate tests/iso4217_list_one.json from SIX's ISO 4217 List One XML (--check)
-    gen_iso4217_snapshot.py                 # Generate iso4217_snapshot.json from an ISO 4217 registry file
+    gen_iso4217_snapshot.py                 # Generate iso4217_snapshot.json from an ISO 4217 registry file (--check --source PATH, or --check --at-tag: fetch the vendored tag)
     gen_state_doc.py                        # Generate docs/STATE.md
     gen_withdrawn_doc.py                    # Generate docs/WITHDRAWN.md (--check)
     iana_tld_snapshot.json                  # Snapshot: IANA ccTLDs (248)
@@ -1313,6 +1320,7 @@ iso3166/
     patterns.py                             # Regular expressions shared by more than one tool
     release_claims.json                     # Machine-checkable claims per version
     release_paths.py                        # The files a release commit stages: bumped sites + step-2 outputs, derived (release.sh step 3)
+    revendor_iso4217.py                     # Vendor slimissa/iso4217 at a tag: snapshot and meta file (pins, dates, review_by); stages nothing
     sync_wrappers.py                        # Copy iso3166.json into the four wrapper directories (--check)
     validate.py                             # Seven-layer validator (--require-schema fails when the schema layer cannot run)
     version_axes.json                       # The one list of version sites: read by check_version_consistency.py (check, and --bump/--expect for release.sh)

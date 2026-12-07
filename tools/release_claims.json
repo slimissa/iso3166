@@ -2449,6 +2449,51 @@
     {
       "file": "tests/test_release_pattern.py",
       "contains": "def test_rule_34_release_date():"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "gate python3 tools/gen_iso4217_snapshot.py --check --at-tag"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "CURRENCY_SOURCE is retired; the gate fetches slimissa/iso4217 at the vendored tag",
+      "absent": "CURRENCY_SOURCE="
+    },
+    {
+      "file": "tools/gen_iso4217_snapshot.py",
+      "contains": "ISO4217_UPSTREAM"
+    },
+    {
+      "file": "tools/iso4217_snapshot.meta.json",
+      "contains": "\"source_commit\": \"4a13606ec055a88a48a11acf39628bb3794017dd\""
+    },
+    {
+      "file": "tools/iso4217_snapshot.meta.json",
+      "contains": "\"source_sha256\": \"3834be76a94c361cdee22eaf20283ea47deefa8440dfa96c5642475e9ce27a69\""
+    },
+    {
+      "file": "tools/revendor_iso4217.py",
+      "contains": "It prints what changed and what to review. It never stages and never"
+    },
+    {
+      "file": "tests/iso4217_list_one.meta.json",
+      "contains": "\"review_by\": \"2027-02-28\""
+    },
+    {
+      "file": "tools/check_snapshot_freshness.py",
+      "contains": "EXTRA_FILES = (\"tests/iso4217_list_one.json\",)"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "step \"dry run complete — nothing released (v$VERSION)\""
+    },
+    {
+      "file": "tests/test_release_force.sh",
+      "contains": "12. a --dry-run (0.0.2, no --force) ends with the dry-run banner"
+    },
+    {
+      "file": "README.md",
+      "contains": "| 7 | `gen_iso4217_snapshot.py --check --at-tag` |"
     }
   ]
 }
