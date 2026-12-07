@@ -287,6 +287,31 @@ if echo "$HEAD_RUNS" | grep -qvx 'completed success'; then
     die "CI on HEAD ($LOCAL_SHA) did not conclude 'success' (got: $BAD_RUNS); fix and push before releasing"
 fi
 echo "  CI on HEAD is green"
+# BEGIN scheduled-checks
+# The latest run of the scheduled workflow on main (Rule 35): network checks
+# that can turn red without a commit. One line, never a stop; a dry run and
+# a real run print the same. A failure gets a WARN: prefix; no run, or a gh
+# that cannot answer, prints "unavailable".
+SCHED_RUN=$(gh run list --workflow scheduled-checks.yml --branch main --limit 1 \
+    --json status,conclusion,createdAt,databaseId \
+    --jq '.[0] // empty | "\(.status),\(.conclusion),\(.createdAt[0:10]),\(.databaseId)"' \
+    2>/dev/null || true)
+SCHED_STATUS="" SCHED_CONCLUSION="" SCHED_DAY="" SCHED_ID=""
+IFS=, read -r SCHED_STATUS SCHED_CONCLUSION SCHED_DAY SCHED_ID <<< "$SCHED_RUN" || true
+if [ "$SCHED_STATUS" = "completed" ]; then
+    SCHED_RESULT="$SCHED_CONCLUSION"
+else
+    SCHED_RESULT="$SCHED_STATUS"
+fi
+if [[ ! "$SCHED_DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [[ ! "$SCHED_ID" =~ ^[0-9]+$ ]] \
+        || [ -z "$SCHED_RESULT" ]; then
+    echo "  scheduled checks: unavailable"
+elif [ "$SCHED_RESULT" = "failure" ]; then
+    echo "WARN: scheduled checks: failure ($SCHED_DAY, run $SCHED_ID)"
+else
+    echo "  scheduled checks: $SCHED_RESULT ($SCHED_DAY, run $SCHED_ID)"
+fi
+# END scheduled-checks
 
 # The heading of the version being released must be dated (Rule 33):
 # '## [X.Y.Z] — YYYY-MM-DD' with a real date, not a placeholder.

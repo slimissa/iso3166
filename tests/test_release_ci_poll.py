@@ -28,8 +28,14 @@ def gh_run_list_calls(text: str) -> list[str]:
             if not m.group(0).rstrip().endswith("`")]  # skip prose in comments
 
 
+# The preflight line of Rule 35 reads the scheduled workflow; it waits for
+# nothing and decides nothing, so it is not one of the two CI polls.
+SCHEDULED_QUERY = "gh run list --workflow scheduled-checks.yml"
+
+
 def poll_problems(text: str) -> list[str]:
-    calls = [c for c in gh_run_list_calls(text) if "--jq" in c]
+    calls = [c for c in gh_run_list_calls(text)
+             if "--jq" in c and not c.startswith(SCHEDULED_QUERY)]
     problems = []
     if len(calls) != 2:
         problems.append(f"expected 2 gh run list polls (preflight, step 4), found {len(calls)}")
@@ -66,3 +72,9 @@ def test_the_workflow_is_named_validate_and_runs_on_push():
     assert re.search(r"^name: validate$", text, re.M)
     on = text[text.index("\non:"):text.index("\njobs:")]
     assert re.search(r"^  push:$", on, re.M), "validate.yml lost its push trigger"
+
+
+def test_the_scheduled_query_is_the_only_other_run_list_call():
+    calls = [c for c in gh_run_list_calls(RELEASE_SH.read_text(encoding="utf-8")) if "--jq" in c]
+    assert sum(c.startswith(SCHEDULED_QUERY) for c in calls) == 1
+    assert len(calls) == 3
