@@ -28,6 +28,10 @@ Consumer impact: none. No data file and no generated output changes; `tools/iso4
 - Tests (root suite 490, was 424): `tests/test_gen_iso4217_at_tag.py`, `tests/test_revendor_iso4217.py`, `tests/test_list_one_meta.py`, `tests/test_release_date_rule.py`, `tests/test_release_dry_run_banner.py`, the helper `tests/_iso4217_upstream.py`, and scenario 12 of `tests/test_release_force.sh` (a whole `--dry-run` ends with the dry-run banner and tags nothing). No test touches the network.
 - README (gate line 7, preflight, the tools and tests trees, test counts) and `docs/AUDIT.md` follow; `registry_release.json` is regenerated for the new test counts (root 490, total 826).
 
+### Security
+
+- Rust wrapper: `serde_json` 1.0.151 → 1.0.157 in `wrappers/rust/Cargo.lock` (RUSTSEC-2026-0649, RUSTSEC-2026-0650, published 2026-12-06; `cargo audit` failed CI). `Cargo.toml` already allows it (`serde_json = "1"`).
+
 ## [1.14.2] — 2026-12-03
 
 `introduced` from ISO's own pre-1997 documents: 30 codes that were null are now dated by the ISO 3166 newsletter that adds them (1984 to 1997), each read on the page image of a scan from the ISO/TC 46 documents page. No dated value changes. Release safety: four hazards in `scripts/release.sh` and the CHANGELOG checks, three of them from the ISO 10383 planner's gap report and one from the v1.14.1 release.
