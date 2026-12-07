@@ -84,6 +84,9 @@ only).
   PATH` remains for a manual, offline check. CI does not fetch, so CI
   runs `check_iso4217_snapshot.py` (well-formedness, and the format of
   the two pins) instead.
+  `--check --at-latest` (v1.14.4) compares the content of the highest
+  stable tag upstream with the committed snapshot, version keys aside;
+  it is advisory and runs only in the scheduled workflow (Rule 35).
 - **`revendor_iso4217.py`.** Not a check: it writes a new vendoring
   (snapshot and meta file) from a tag and stages nothing. Its offline
   tests use a local bare upstream.

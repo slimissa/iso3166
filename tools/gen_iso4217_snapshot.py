@@ -48,10 +48,26 @@ write; tools/revendor_iso4217.py writes it, with review_by =
 vendored_at + 1 refresh_cadence period (tools/cadence.py) there and in
 the embedded meta. tests/test_snapshot_meta.py checks that they agree.
 
+Content drift at the latest upstream release (advisory, scheduled):
+
+    python3 tools/gen_iso4217_snapshot.py --check --at-latest
+
+--at-latest lists the stable vX.Y.Z tags of source_repo (the listing of
+check_snapshot_freshness.py --check-upstream, through the same URL as
+--at-tag, so ISO4217_UPSTREAM applies), fetches iso4217.json at the
+highest one, builds a snapshot from it and compares it with the committed
+snapshot, ignoring the meta keys that only name the source release
+(VERSION_BOUND_META). It verifies no pin and never writes. "no content
+change" means a revendoring would only move the version; otherwise it
+prints, per list, the codes added and removed and the count change. It is
+not part of the release gate; .github/workflows/scheduled-checks.yml runs
+it (Rule 35).
+
 Usage:
     python3 tools/gen_iso4217_snapshot.py --source PATH
     python3 tools/gen_iso4217_snapshot.py --check --source PATH
     python3 tools/gen_iso4217_snapshot.py --check --at-tag
+    python3 tools/gen_iso4217_snapshot.py --check --at-latest
 
 Exit codes:
     0  Success (wrote or --check matched)
@@ -60,6 +76,14 @@ Exit codes:
     2  Usage error (bad source, unreadable; --at-tag: upstream unreachable,
        tag missing, no iso4217.json at the tag, source_commit or
        source_sha256 missing or malformed in the meta file)
+
+--check --at-latest:
+    0  the latest tag is the vendored one ("vendored is the latest"), or
+       its content equals the committed snapshot ("no content change")
+    1  the content at the latest tag differs (the diff is printed)
+    2  upstream unreachable, no stable tag, the latest tag older than the
+       vendored one, no iso4217.json at the latest tag; --at-latest
+       without --check
 """
 from __future__ import annotations
 
@@ -125,13 +149,12 @@ def pin_problems(doc: Any) -> list[str]:
     return out
 
 
-def read_vendoring(meta_path: Path = META) -> dict[str, Any]:
-    """source_repo, source_version, source_commit and source_sha256.
+def read_source_ref(meta_path: Path = META) -> tuple[dict[str, Any], str, str]:
+    """(the parsed meta file, source_repo, source_version); no pin is read.
 
     source_repo lives in the file's "meta" object (Sentinel CC-2);
     source_version is at the top level and in "meta" (they agree,
-    tests/test_snapshot_meta.py rule d); source_commit and source_sha256
-    are at the top level only.
+    tests/test_snapshot_meta.py rule d).
     """
     try:
         doc = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -146,6 +169,15 @@ def read_vendoring(meta_path: Path = META) -> dict[str, Any]:
         raise FatalError(f"{meta_path}: meta.source_repo is missing")
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise FatalError(f"{meta_path}: source_version {version!r} is not X.Y.Z")
+    return doc, repo, version
+
+
+def read_vendoring(meta_path: Path = META) -> dict[str, Any]:
+    """source_repo, source_version, source_commit and source_sha256.
+
+    source_commit and source_sha256 are at the top level only.
+    """
+    doc, repo, version = read_source_ref(meta_path)
     problems = pin_problems(doc)
     if problems:
         raise FatalError(f"{meta_path}: " + "; ".join(problems))
@@ -310,6 +342,75 @@ def render(doc: dict[str, Any]) -> str:
     return json.dumps(doc, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
 
 
+# Meta keys that only name the source release. A newer tag changes them
+# even when no code moved, so --at-latest leaves them out of the comparison.
+VERSION_BOUND_META = ("iso4217_version", "iso4217_updated", "source_version")
+
+
+def content_diff(committed: dict[str, Any], latest: dict[str, Any]) -> list[str]:
+    """Lines describing how LATEST differs from COMMITTED, version keys aside.
+
+    Empty when the two carry the same content.
+    """
+    lines: list[str] = []
+    for key in ("active", "withdrawn"):
+        old, new = set(committed.get(key) or ()), set(latest.get(key) or ())
+        added, removed = sorted(new - old), sorted(old - new)
+        if added or removed or len(old) != len(new):
+            parts = [f"+{c}" for c in added] + [f"-{c}" for c in removed]
+            lines.append(f"  {key}: {' '.join(parts) or 'same codes'} "
+                         f"(count {len(old)} -> {len(new)})")
+    old_meta = dict(committed.get("meta") or {})
+    new_meta = dict(latest.get("meta") or {})
+    for key in sorted(set(old_meta) | set(new_meta)):
+        if key in VERSION_BOUND_META or key in ("count_active", "count_withdrawn"):
+            continue
+        if old_meta.get(key) != new_meta.get(key):
+            lines.append(f"  meta.{key}: {old_meta.get(key)!r} -> {new_meta.get(key)!r}")
+    for key in sorted(set(committed) | set(latest)):
+        if key in ("active", "withdrawn", "meta"):
+            continue
+        if committed.get(key) != latest.get(key):
+            lines.append(f"  {key}: differs")
+    return lines
+
+
+def check_at_latest() -> int:
+    """--check --at-latest: compare the committed snapshot with the latest tag."""
+    from check_snapshot_freshness import stable_tags  # the --check-upstream listing
+
+    _, repo, version = read_source_ref()
+    url = upstream_url(repo)
+    try:
+        tags = stable_tags(url, timeout=GIT_TIMEOUT)
+    except OSError as exc:
+        raise FatalError(f"cannot list the tags of {url}: {exc}") from exc
+    if not tags:
+        raise FatalError(f"{url}: no stable vX.Y.Z tag")
+    latest = "v" + ".".join(str(n) for n in tags[-1])
+    vendored = f"v{version}"
+    head = f"latest {latest} (vendored {vendored})"
+    if tags[-1] == tuple(int(n) for n in version.split(".")):
+        print(f"{head}: vendored is the latest")
+        return 0
+    if tags[-1] < tuple(int(n) for n in version.split(".")):
+        raise FatalError(f"{head}: the vendored tag is newer than every stable tag of {url}")
+    try:
+        committed = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise FatalError(f"{OUTPUT}: cannot read: {exc}") from exc
+    with fetched_source(url, latest) as (source, _commit):
+        doc = build_snapshot(source)
+    lines = content_diff(committed, doc)
+    if not lines:
+        print(f"{head}: no content change")
+        return 0
+    print(f"{head}: content changed")
+    for line in lines:
+        print(line)
+    return 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     src = ap.add_mutually_exclusive_group(required=True)
@@ -319,12 +420,20 @@ def main() -> int:
                      help="With --check: fetch iso4217.json at the tag the sibling "
                           "meta file names (v<source_version> of source_repo; "
                           f"${UPSTREAM_ENV} overrides the URL).")
+    src.add_argument("--at-latest", action="store_true",
+                     help="With --check: compare the content of iso4217.json at the "
+                          "highest stable tag of source_repo with the committed "
+                          "snapshot, version keys aside. Advisory; never writes.")
     ap.add_argument("--check", action="store_true",
                     help="Verify the committed snapshot is current.")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
     if args.at_tag and not args.check:
         ap.error("--at-tag needs --check; tools/revendor_iso4217.py writes a new vendoring")
+    if args.at_latest and not args.check:
+        ap.error("--at-latest needs --check; it reports drift and never writes")
+    if args.at_latest:
+        return check_at_latest()
 
     if args.at_tag:
         vend = read_vendoring()

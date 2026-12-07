@@ -1247,6 +1247,7 @@ iso3166/
     test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys, the source_commit/source_sha256 pins and no drift from the embedded meta; every *.meta.json: the cadence rule
     _iso4217_upstream.py                    # Test helper: a local bare upstream holding iso4217.json at a tag, and a scratch root
     test_gen_iso4217_at_tag.py              # gen_iso4217_snapshot.py --check --at-tag: fetch, pins, exit 2 when unreachable; CURRENCY_SOURCE refused
+    test_gen_iso4217_at_latest.py           # gen_iso4217_snapshot.py --check --at-latest: latest stable tag, content diff, exit 0/1/2, never writes
     test_revendor_iso4217.py                # revendor_iso4217.py: v1.9.7 again changes only the pins; a new tag rewrites every vendoring key
     iso4217_list_one.meta.json              # Review date of the List One fixture (quarterly; read by check_snapshot_freshness.py)
     test_list_one_meta.py                   # The List One meta file: values, review_by rule, and the freshness check's three states
@@ -1300,7 +1301,7 @@ iso3166/
     export_sql.py                           # Generate the four SQL files (--check)
     gen_consistency_fixture.py              # Regenerate the cross-language fixture (--check)
     gen_iso4217_list_one.py                 # Generate tests/iso4217_list_one.json from SIX's ISO 4217 List One XML (--check)
-    gen_iso4217_snapshot.py                 # Generate iso4217_snapshot.json from an ISO 4217 registry file (--check --source PATH, or --check --at-tag: fetch the vendored tag)
+    gen_iso4217_snapshot.py                 # Generate iso4217_snapshot.json from an ISO 4217 registry file (--check --source PATH, or --check --at-tag: fetch the vendored tag; --check --at-latest: content drift at the latest tag, advisory)
     gen_state_doc.py                        # Generate docs/STATE.md
     gen_withdrawn_doc.py                    # Generate docs/WITHDRAWN.md (--check)
     iana_tld_snapshot.json                  # Snapshot: IANA ccTLDs (248)
