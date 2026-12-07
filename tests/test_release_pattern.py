@@ -107,4 +107,3 @@ def test_rule_35_scheduled_checks():
     assert "### Rule 35" in notes, "Missing Rule 35 receipt in README-AUDIT-NOTES.md"
     assert "# BEGIN scheduled-checks" in release
     assert Path(".github/workflows/scheduled-checks.yml").is_file()
-

@@ -804,7 +804,12 @@ runs daily and on manual dispatch, read-only, one job per check: snapshot
 review dates 30 days ahead, `gen_iso4217_snapshot.py --check --at-tag` and
 `--check --at-latest`, `check_list_one_upstream.py`,
 `check_consumers_current.py`, and `cargo audit`, `pip-audit`,
-`govulncheck` and `npm audit`. The `schedule` prefix keeps it out of
+`govulncheck` and `npm audit`. A red job means an action in this
+repository; the one exception, `check_consumers_current.py`, runs with
+`continue-on-error`: a consumer's lag is fixed in the consumer's
+repository, so it shows in the run summary and the job's own status
+without failing the run (on its first run, 2026-12-07, Exchange Calendar
+vendored 1.5.2). The `schedule` prefix keeps it out of
 `POLLED_WORKFLOWS` (`check_workflows_covered`). `release.sh` preflight
 prints the conclusion of its latest run on `main` as one line (`WARN:` on
 a failure, `unavailable` without a run) and never stops on it, in a dry

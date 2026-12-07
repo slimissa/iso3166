@@ -65,6 +65,10 @@ def test_read_only_no_secrets_no_issues():
 
 def test_the_jobs_and_their_commands():
     assert list(DOC["jobs"]) == list(COMMANDS)
+    # Only a consumer's lag, which this repository cannot fix, may fail
+    # without failing the run (Rule 35).
+    lenient = {j for j, body in DOC["jobs"].items() if body.get("continue-on-error")}
+    assert lenient == {"consumers-current"}, lenient
     for job, cmd in COMMANDS.items():
         step = _check_step(job)
         lines = [l.strip() for l in step["run"].splitlines()]

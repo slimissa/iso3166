@@ -119,10 +119,14 @@ jobs:
           echo "list-one-drift: $result: $last" >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
 
-  # Registries that vendor iso3166.json, 5 or more minors behind.
+  # Registries that vendor iso3166.json, 5 or more minors behind. The only
+  # job with continue-on-error: a consumer's lag is fixed in the consumer's
+  # repository, not here, so it shows in the summary and the job's own
+  # status without turning the run red (Rule 35).
   consumers-current:
     name: consumers' vendored versions
     runs-on: ubuntu-24.04
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v5
 

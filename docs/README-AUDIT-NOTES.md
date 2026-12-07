@@ -279,4 +279,3 @@ v1.14.4 adds `.github/workflows/scheduled-checks.yml` (daily, advisory),
 `tools/check_list_one_upstream.py` and a preflight line that prints the
 scheduled run's last conclusion without stopping. The push-time audits
 in `validate.yml` are kept.
-
