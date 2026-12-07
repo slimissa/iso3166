@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.4] — 2026-12-07
+
 Scheduled checks: the network checks that can turn red without a commit (upstream drift, advisories, review dates ahead) run daily in a new advisory workflow, never on push and never as a release blocker (Rule 35). Two drift checks are new: ISO 4217 content at the latest upstream tag, and SIX's List One against the fixture.
 
 Consumer impact: none. No data, generated output or wrapper changes.
