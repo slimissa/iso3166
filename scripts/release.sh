@@ -292,6 +292,20 @@ echo "  CI on HEAD is green"
 # '## [X.Y.Z] — YYYY-MM-DD' with a real date, not a placeholder.
 python3 tools/check_version_consistency.py --released-heading "$VERSION" \
     || die "CHANGELOG.md needs '## [$VERSION] — YYYY-MM-DD' with a real date before releasing (see above)"
+# BEGIN release-date
+# ... and that date must be the release date, today (Rule 34): v1.14.2 was
+# headed 2026-12-03 and tagged 2026-12-06. A real run (and a --force resume)
+# stops; a dry run may happen days before the release, so it warns.
+RELEASE_DATE="$(date +%F)"
+if ! python3 tools/check_version_consistency.py --released-heading "$VERSION" \
+        --release-date "$RELEASE_DATE"; then
+    if [ "$DRY_RUN" = "1" ]; then
+        echo "WARN: the '## [$VERSION]' heading is not dated $RELEASE_DATE; a real run today would stop here (Rule 34)"
+    else
+        die "the '## [$VERSION]' heading must carry the release date, $RELEASE_DATE (Rule 34; see above)"
+    fi
+fi
+# END release-date
 
 # Current version must differ from target, unless --force.
 CURRENT_VERSION=$(cat VERSION)

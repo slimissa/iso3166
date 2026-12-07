@@ -251,3 +251,14 @@ before the tag. One older released heading fails the new rule:
 `## [1.12.5]`, tagged on 2026-11-08 with no date. Released headings are not
 edited, so v1.14.2 lists it by name in `UNDATED_RELEASED` in
 `tools/check_version_consistency.py`, and the entry must keep matching it.
+
+### Rule 34 — The released heading carries the release date
+
+The v1.14.2 section was committed as `## [1.14.2] — 2026-12-03`
+(`a441a21`, 2026-12-03), and the release commit (`49be06a`) and the
+annotated tag `v1.14.2` were made on 2026-12-06. Rule 33 passed: the
+heading carried a real date. The CHANGELOG therefore records a release
+date three days before the release. v1.14.3 adds `--release-date` to
+`tools/check_version_consistency.py --released-heading` and passes the
+current date from `release.sh` preflight: a real run stops, a dry run
+warns. The 1.14.2 heading is not edited.

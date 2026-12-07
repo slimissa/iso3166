@@ -774,6 +774,24 @@ Reference: ISO 3166 v1.14.1. Its section was committed as
 and `release.sh --dry-run` all accepted it, and it was dated by hand
 (`bdb4de7`) before the tag.
 
+### 34. The Released Heading Carries the Release Date
+
+Rule 34: the date in `## [X.Y.Z] — YYYY-MM-DD` is the day the release is
+made. A real date that is not the release date passes Rule 33, because Rule
+33 checks only that a date exists. `release.sh` preflight runs
+`tools/check_version_consistency.py --released-heading X.Y.Z --release-date
+"$(date +%F)"` after the Rule 33 check: a real run, and a `--force` resume,
+stop when the dates differ; a `--dry-run` prints a `WARN:` line and
+continues, because a dry run may happen days before the release. A heading
+committed ahead of the release (the CHANGELOG-first pattern) is re-dated on
+release day, before the release run. Released headings are not edited
+after the fact.
+
+Reference: ISO 3166 v1.14.2. Its heading was committed as
+`## [1.14.2] — 2026-12-03` (`a441a21`, 2026-12-03); the release commit
+(`49be06a`) and the tag were made on 2026-12-06. Every check passed, Rule
+33's included. The 1.14.2 heading stays as it is.
+
 ### A10. Three files, three lifetimes
 
 The pattern is documented in three files, not one:

@@ -44,6 +44,15 @@ UNDATED_RELEASED and are not edited; an entry that no longer matches its
 heading fails. --released-heading X.Y.Z checks one heading, without that
 exemption; release.sh preflight runs it for the version being released.
 
+The heading's date is the release date (v1.14.3, Rule 34)
+--------------------------------------------------------
+--released-heading X.Y.Z --release-date YYYY-MM-DD also fails when the
+heading is dated, but not with that date. release.sh preflight passes the
+day it runs: a real run (and a --force resume) stops, a --dry-run prints a
+WARN line and continues, since a dry run may happen days before the
+release. Rule 33 alone accepted v1.14.2's heading, dated 2026-12-03 for a
+tag made on 2026-12-06.
+
 Usage:
     python3 tools/check_version_consistency.py
     python3 tools/check_version_consistency.py --json
@@ -51,6 +60,7 @@ Usage:
     python3 tools/check_version_consistency.py --expect 1.12.6 # release.sh
     python3 tools/check_version_consistency.py --root DIR --axes FILE
     python3 tools/check_version_consistency.py --released-heading 1.14.2  # release.sh preflight
+    python3 tools/check_version_consistency.py --released-heading 1.14.3 --release-date 2026-12-20
 
 Exit codes:
     0  All sites agree (--bump: every bumped site now reads the version).
@@ -213,11 +223,23 @@ def changelog_date_problems(text: str, exempt: dict[str, str] | None = None) -> 
     return problems
 
 
-def released_heading_problem(text: str, version: str) -> str | None:
-    """The problem with the heading for VERSION (no exemption), or None."""
+def released_heading_problem(text: str, version: str,
+                             release_date: str | None = None) -> str | None:
+    """The problem with the heading for VERSION (no exemption), or None.
+
+    With RELEASE_DATE, a dated heading must carry that date (Rule 34).
+    """
     for m in RELEASED_HEADING_RE.finditer(text):
         if m.group(1) == version:
-            return heading_problem(version, m.group(2))
+            problem = heading_problem(version, m.group(2))
+            if problem or release_date is None:
+                return problem
+            dated = DATED_SUFFIX_RE.match(m.group(2)).group(1)
+            if dated != release_date:
+                return (f"'## [{version}] \u2014 {dated}' is dated {dated}, but the release "
+                        f"date is {release_date}; the heading carries the release date "
+                        f"(Rule 34): write '## [{version}] \u2014 {release_date}'")
+            return None
     return f"no '## [{version}]' section; write '## [{version}] \u2014 YYYY-MM-DD' before releasing"
 
 
@@ -515,11 +537,22 @@ def main() -> int:
     ap.add_argument("--released-heading", metavar="X.Y.Z",
                     help="Check only that the CHANGELOG heading for X.Y.Z reads "
                          "'## [X.Y.Z] \u2014 YYYY-MM-DD' with a real date (release.sh preflight).")
+    ap.add_argument("--release-date", metavar="YYYY-MM-DD",
+                    help="With --released-heading: also fail when the heading's date is not "
+                         "YYYY-MM-DD, the release date (Rule 34; release.sh preflight).")
     ap.add_argument("--root", type=Path, default=PROJECT_ROOT,
                     help="Repository root (default: this checkout).")
     ap.add_argument("--axes", type=Path, default=None,
                     help="version_axes.json (default: <root>/tools/version_axes.json).")
     args = ap.parse_args()
+    if args.release_date is not None:
+        if not args.released_heading:
+            ap.error("--release-date needs --released-heading")
+        try:
+            if date.fromisoformat(args.release_date).isoformat() != args.release_date:
+                raise ValueError
+        except ValueError:
+            ap.error(f"--release-date must be YYYY-MM-DD, got {args.release_date!r}")
 
     root = args.root.resolve()
     axes = load_axes(args.axes or root / "tools" / "version_axes.json")
@@ -533,11 +566,15 @@ def main() -> int:
             text = (root / path).read_text(encoding="utf-8")
         except OSError as exc:
             raise FatalError(f"{path}: {exc}") from exc
-        problem = released_heading_problem(text, args.released_heading)
+        problem = released_heading_problem(text, args.released_heading, args.release_date)
         if problem:
             print(f"  FAIL  {path}: {problem}", file=sys.stderr)
             return 1
-        print(f"  {path}: '## [{args.released_heading}]' is dated")
+        if args.release_date:
+            print(f"  {path}: '## [{args.released_heading}]' is dated {args.release_date}, "
+                  "the release date")
+        else:
+            print(f"  {path}: '## [{args.released_heading}]' is dated")
         return 0
 
     exit_code, results = run(root, axes, expect=args.expect)

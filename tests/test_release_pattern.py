@@ -75,3 +75,17 @@ def test_rules_31_to_33_release_safety():
         "Rule 33 lost its sentence: a placeholder date passes version-only checks"
     for rule in ("### Rule 31", "### Rule 32", "### Rule 33"):
         assert rule in notes, f"Missing {rule} receipt in README-AUDIT-NOTES.md"
+
+
+def test_rule_34_release_date():
+    """Pin Rule 34: heading, its sentence, the reference, the receipt, the preflight line."""
+    pattern = " ".join(Path("docs/RELEASE_PATTERN.md").read_text(encoding="utf-8").split())
+    notes = Path("docs/README-AUDIT-NOTES.md").read_text(encoding="utf-8")
+    release = Path("scripts/release.sh").read_text(encoding="utf-8")
+    assert "### 34. The Released Heading Carries the Release Date" in pattern
+    assert "A real date that is not the release date passes Rule 33" in pattern, \
+        "Rule 34 lost its sentence: a real date that is not the release date passes Rule 33"
+    assert "`## [1.14.2] — 2026-12-03` (`a441a21`, 2026-12-03)" in pattern, \
+        "Rule 34 lost its reference: v1.14.2 headed 2026-12-03, tagged 2026-12-06"
+    assert "### Rule 34" in notes, "Missing Rule 34 receipt in README-AUDIT-NOTES.md"
+    assert '--release-date "$RELEASE_DATE"' in release

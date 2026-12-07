@@ -2428,5 +2428,27 @@
       "file": "docs/PROVENANCE.md",
       "contains": "Of the 205\n  dated active codes, 44 are `iso_primary`"
     }
+  ],
+  "1.14.3": [
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Rule 34: the date in `## [X.Y.Z] — YYYY-MM-DD` is the day the release is"
+    },
+    {
+      "file": "docs/README-AUDIT-NOTES.md",
+      "contains": "### Rule 34 — The released heading carries the release date"
+    },
+    {
+      "file": "tools/check_version_consistency.py",
+      "contains": "--release-date"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "--release-date \"$RELEASE_DATE\""
+    },
+    {
+      "file": "tests/test_release_pattern.py",
+      "contains": "def test_rule_34_release_date():"
+    }
   ]
 }
