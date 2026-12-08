@@ -35,6 +35,18 @@
 #  11. two runs print two different gate-record paths, none of them fixed.
 #  12. a --dry-run (0.0.2, no --force) ends with the dry-run banner, never
 #      with "released", and creates no tag (v1.14.3).
+#  13. the preflight interpreter check (v1.14.5): (a) a python3 that is not
+#      the repository's .venv/bin/python3 stops the run before any other
+#      check; (b) ISO3166_ALLOW_SYSTEM_PYTHON=1 accepts it with a WARN;
+#      (c) a module the gate imports that does not load stops the run and
+#      is named.
+#
+# Every throwaway repository has a .venv: a symlink to one shared virtualenv
+# (created with --without-pip; git ignores it through .git/info/exclude),
+# and run_sh puts its bin first on PATH, so the preflight interpreter check
+# passes as it does for the maintainer. pyarrow, pandas, jsonschema and yaml
+# are empty stub modules beside the pytest stub; the stub tools import none
+# of them.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -69,6 +81,15 @@ chmod +x "$TMP/bin/gh"
 printf '#!/usr/bin/env bash\nexit 0\n' > "$TMP/bin/cargo"
 chmod +x "$TMP/bin/cargo"
 
+# The shared virtualenv every throwaway repository's .venv points to, and the
+# stub modules its preflight import check loads (see the header).
+python3 -m venv --without-pip "$TMP/venv"
+mkdir -p "$TMP/.pytest_stub"
+for m in pyarrow pandas jsonschema yaml; do
+    printf '# stub module for tests/test_release_force.sh\n' > "$TMP/.pytest_stub/$m.py"
+done
+unset ISO3166_ALLOW_SYSTEM_PYTHON
+
 # Step 0 refuses CURRENCY_SOURCE (retired: the gate fetches the ISO 4217
 # source at the vendored tag; gen_iso4217_snapshot.py is a stub here). Make
 # sure an inherited value does not stop every scenario.
@@ -85,6 +106,8 @@ build_repo() {
     git init -q -b main "$dir"
     (
         cd "$dir"
+        printf '.venv\n' >> .git/info/exclude
+        ln -s "$TMP/venv" .venv
         git remote add origin "$dir.origin"
         mkdir -p scripts tools tests docs wrappers/python/tests wrappers/rust
         : > docs/.gitkeep; : > wrappers/rust/.gitkeep
@@ -139,7 +162,10 @@ run_sh() {
         printf 'import sys\nsys.exit(0)\n' > "$TMP/.pytest_stub/pytest.py"
     fi
     set +e
-    OUT="$(cd "$dir" && PYTHONPATH="$TMP/.pytest_stub${PYTHONPATH:+:$PYTHONPATH}" bash scripts/release.sh "$@" 2>&1)"
+    local path="$dir/.venv/bin:$PATH"
+    # NO_VENV=1: run with the PATH this test inherited (scenario 13).
+    [ "${NO_VENV:-0}" = "1" ] && path="$PATH"
+    OUT="$(cd "$dir" && PATH="$path" PYTHONPATH="$TMP/.pytest_stub${PYTHONPATH:+:$PYTHONPATH}" bash scripts/release.sh "$@" 2>&1)"
     RC=$?
     set -e
 }
@@ -372,6 +398,32 @@ if [ "$RC" -eq 0 ] \
    && [ -z "$(git -C "$DRY_REPO" tag)" ]; then
     pass "12. a dry run ends with '=== dry run complete — nothing released (v0.0.2) ===' (no tag)"
 else fail "12. dry-run banner (rc=$RC, last line: '$LAST')"; fi
+
+# 13. The preflight interpreter check.
+ENV_REPO="$TMP/repo_env"
+build_repo "$ENV_REPO" "$REAL_SH"
+# (a) python3 is not the repository's .venv/bin/python3.
+NO_VENV=1 run_sh "$ENV_REPO" 0.0.2 --dry-run
+if [ "$RC" -eq 1 ] && grep -q "not this repository's $ENV_REPO/.venv/bin/python3" <<<"$OUT" \
+   && grep -qF "python3 is $(command -v python3)" <<<"$OUT" \
+   && ! grep -q "CI on HEAD" <<<"$OUT" && [ -z "$(git -C "$ENV_REPO" tag)" ]; then
+    pass "13a. a python3 outside the repository's .venv stops preflight first, naming it"
+else fail "13a. interpreter check (rc=$RC): $(grep -m1 ERROR <<<"$OUT")"; fi
+# (b) ISO3166_ALLOW_SYSTEM_PYTHON=1 accepts it with a WARN.
+NO_VENV=1 ISO3166_ALLOW_SYSTEM_PYTHON=1 run_sh "$ENV_REPO" 0.0.2 --dry-run
+LAST="$(printf '%s\n' "$OUT" | grep -v '^[[:space:]]*$' | tail -n 1)"
+if [ "$RC" -eq 0 ] && grep -q "^WARN: python3 is .*accepted because ISO3166_ALLOW_SYSTEM_PYTHON=1" <<<"$OUT" \
+   && [ "$LAST" = "=== dry run complete — nothing released (v0.0.2) ===" ]; then
+    pass "13b. ISO3166_ALLOW_SYSTEM_PYTHON=1 accepts another python3 with a WARN"
+else fail "13b. override (rc=$RC, last line: '$LAST')"; fi
+# (c) A module the gate imports does not load.
+printf 'raise ImportError("blocked by scenario 13c")\n' > "$TMP/.pytest_stub/yaml.py"
+run_sh "$ENV_REPO" 0.0.2 --dry-run
+printf '# stub module for tests/test_release_force.sh\n' > "$TMP/.pytest_stub/yaml.py"
+if [ "$RC" -eq 1 ] && grep -q "cannot import: yaml (ImportError: blocked by scenario 13c)" <<<"$OUT" \
+   && [ -z "$(git -C "$ENV_REPO" tag)" ]; then
+    pass "13c. a gate module that does not import stops preflight, naming it"
+else fail "13c. import check (rc=$RC): $(grep -m1 ERROR <<<"$OUT")"; fi
 
 if [ "$fails" -ne 0 ]; then echo "FAIL: $fails scenario(s) failed" >&2; exit 1; fi
 echo "PASS"

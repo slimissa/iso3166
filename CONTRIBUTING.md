@@ -258,7 +258,11 @@ To run `scripts/release.sh <version>` on a fresh machine, install:
   (the gate runs `cargo clippy --all-targets -- -D warnings`; needed since
   v1.10.1)
 - node and go, which `tools/check_cross_language.sh` runs in the gate
-- `make dev-install` inside a virtualenv (see Tooling)
+- `make dev-install` inside the repository's virtualenv, `.venv` (see Tooling).
+  Preflight checks it first: `python3` on `PATH` must be `.venv/bin/python3`
+  and `pyarrow`, `pandas`, `jsonschema` and `yaml` must import, or the run
+  stops. `ISO3166_ALLOW_SYSTEM_PYTHON=1` accepts another interpreter with a
+  warning; the imports are checked either way.
 
 CI installs all of these by default. A local release machine needs them added
 once. `scripts/release.sh` does not need bash 4 features: it uses no

@@ -20,7 +20,8 @@
 #   report. The gate and the CI check are NOT bypassed. --force and
 #   --dry-run are mutually exclusive.
 #
-# Requires: bash 4+, git, gh, python3, cargo, GNU coreutils. The
+# Requires: bash 4+, git, gh, python3 (this repository's .venv; preflight
+# checks it), cargo, GNU coreutils. The
 # working tree must be clean and on main.
 #
 # Platform: Linux-only. Tested on Ubuntu 22.04. Uses GNU grep -P,
@@ -243,6 +244,41 @@ step "0/7 preflight"
 if [ -n "${CURRENCY_SOURCE+set}" ]; then
     die "CURRENCY_SOURCE is retired; the gate fetches slimissa/iso4217 at the vendored tag"
 fi
+
+# BEGIN python-environment
+# The interpreter is checked before anything else runs Python (v1.14.5). On
+# 2026-12-08 a run outside the virtualenv reported a missing pyarrow as
+# "committed artifact is stale". python3 on PATH must be this repository's
+# .venv/bin/python3: its directory, symlinks resolved, is .venv/bin, and its
+# sys.prefix is .venv. ISO3166_ALLOW_SYSTEM_PYTHON=1 accepts another
+# interpreter with a WARN. Either way the modules the gate imports must load.
+VENV_DIR="$REPO_ROOT/.venv"
+PY_BIN="$(command -v python3 || true)"
+[ -n "$PY_BIN" ] || die "python3 is not on PATH; run: source .venv/bin/activate"
+PY_PREFIX="$(python3 -c 'import sys; print(sys.prefix)' 2>/dev/null || true)"
+if [ "$(realpath -m "$(dirname "$PY_BIN")")" = "$(realpath -m "$VENV_DIR/bin")" ] \
+        && [ -n "$PY_PREFIX" ] \
+        && [ "$(realpath -m "$PY_PREFIX")" = "$(realpath -m "$VENV_DIR")" ]; then
+    echo "  python3: $PY_BIN (this repository's .venv)"
+elif [ "${ISO3166_ALLOW_SYSTEM_PYTHON:-0}" = "1" ]; then
+    echo "WARN: python3 is $PY_BIN (sys.prefix ${PY_PREFIX:-unknown}), not $VENV_DIR/bin/python3; accepted because ISO3166_ALLOW_SYSTEM_PYTHON=1"
+else
+    die "python3 is $PY_BIN (sys.prefix ${PY_PREFIX:-unknown}), not this repository's $VENV_DIR/bin/python3; run: source .venv/bin/activate (or set ISO3166_ALLOW_SYSTEM_PYTHON=1 to accept it)"
+fi
+PY_MISSING="$(python3 -c '
+import importlib, sys
+bad = []
+for name in sys.argv[1:]:
+    try:
+        importlib.import_module(name)
+    except Exception as exc:
+        bad.append(f"{name} ({type(exc).__name__}: {exc})")
+print("; ".join(bad))
+' pyarrow pandas jsonschema yaml 2>&1 || echo "python3 could not run")"
+if [ -n "$PY_MISSING" ]; then
+    die "python3 ($PY_BIN) cannot import: $PY_MISSING; run: pip install -r requirements-dev.txt -c constraints.txt"
+fi
+# END python-environment
 
 [ -d .git ] || die "not in a git repository"
 

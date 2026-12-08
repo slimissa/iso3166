@@ -1,5 +1,5 @@
 {
-  "total": 562,
+  "total": 573,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -44,6 +44,7 @@
     "tests/test_release_evidence_unique.py": 6,
     "tests/test_release_paths.py": 17,
     "tests/test_release_pattern.py": 8,
+    "tests/test_release_python_environment.py": 11,
     "tests/test_release_scheduled_line.py": 12,
     "tests/test_revendor_iso4217.py": 10,
     "tests/test_scheduled_workflow.py": 8,
