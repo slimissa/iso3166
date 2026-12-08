@@ -8,7 +8,8 @@ Usage:
     python3 tools/gen_withdrawn_doc.py
     python3 tools/gen_withdrawn_doc.py --check
 
---check exits 1 if the committed doc differs from a fresh generation.
+--check exits 1 if the committed doc differs from a fresh generation, and
+2 when the registry cannot be read: nothing was compared (v1.14.5).
 """
 from __future__ import annotations
 
@@ -125,7 +126,11 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
-    reg = json.loads(args.registry.read_text(encoding="utf-8"))
+    try:
+        reg = json.loads(args.registry.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot read {args.registry}: {exc}", file=sys.stderr)
+        return 2
     text = build(reg)
 
     if args.check:

@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 909 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 929 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.4 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1001,7 +1001,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (573 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (593 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1016,12 +1016,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 573 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 593 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **909** |
+| **Total** | | **929** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1114,7 +1114,7 @@ bash scripts/release.sh <version> --force     # resume from a post-commit state
 
 It requires bash 4+, git, `gh`, python3 and cargo, runs on Linux only (it uses GNU `grep -P`), and needs a clean tree on `main`. In order:
 
-0. **Preflight.** Before anything runs Python (only the `CURRENCY_SOURCE` refusal below comes earlier), the interpreter: `python3` on `PATH` must be the repository's `.venv/bin/python3` (its directory and `sys.prefix`, symlinks resolved; `ISO3166_ALLOW_SYSTEM_PYTHON=1` accepts another one with a `WARN:`), and `pyarrow`, `pandas`, `jsonschema` and `yaml` must import; otherwise the run stops, naming the interpreter or the module. Then: inside a git repository, tree clean, branch `main`, `HEAD` equal to `origin/main`, CI on `HEAD` complete and green (then one line, never a stop: the conclusion of the latest `scheduled-checks.yml` run on `main`, `WARN:` on a failure, `unavailable` when there is none; Rule 35), a `## [<version>]` section in `CHANGELOG.md`, the tag free locally and on `origin`, `VERSION` different from the target, the heading dated with the release date, today (Rule 34; a `--dry-run` only warns), `CURRENCY_SOURCE` unset (retired: gate line 7 fetches the ISO 4217 source at the vendored tag), and the committed artifacts equal to what the tree generates: every export `--check` runs first, then the generators run, then `git diff --exit-code` compares the regenerated files with `HEAD` (in `--force` mode this runs at the start of step 2, where `HEAD` is the release commit). The release's entry in `tools/release_claims.json` is checked at gate line 2 (`check_release_claims.py`), not in preflight: that check exits 2 when the entry is missing. A `--check` after regeneration would compare a file with itself, so the gate has none; `tools/check_release_diff.py` checks the bumped, regenerated tree against `HEAD` instead.
+0. **Preflight.** Before anything runs Python (only the `CURRENCY_SOURCE` refusal below comes earlier), the interpreter: `python3` on `PATH` must be the repository's `.venv/bin/python3` (its directory and `sys.prefix`, symlinks resolved; `ISO3166_ALLOW_SYSTEM_PYTHON=1` accepts another one with a `WARN:`), and `pyarrow`, `pandas`, `jsonschema` and `yaml` must import; otherwise the run stops, naming the interpreter or the module. Then: inside a git repository, tree clean, branch `main`, `HEAD` equal to `origin/main`, CI on `HEAD` complete and green (then one line, never a stop: the conclusion of the latest `scheduled-checks.yml` run on `main`, `WARN:` on a failure, `unavailable` when there is none; Rule 35), a `## [<version>]` section in `CHANGELOG.md`, the tag free locally and on `origin`, `VERSION` different from the target, the heading dated with the release date, today (Rule 34; a `--dry-run` only warns), `CURRENCY_SOURCE` unset (retired: gate line 7 fetches the ISO 4217 source at the vendored tag), and the committed artifacts equal to what the tree generates: every export `--check` runs first (exit 1 is a stale artifact; any other non-zero exit stops the run as `TOOL ERROR: <cmd> (exit N): could not run; nothing was compared`), then the generators run, then `git diff --exit-code` compares the regenerated files with `HEAD` (in `--force` mode this runs at the start of step 2, where `HEAD` is the release commit). The release's entry in `tools/release_claims.json` is checked at gate line 2 (`check_release_claims.py`), not in preflight: that check exits 2 when the entry is missing. A `--check` after regeneration would compare a file with itself, so the gate has none; `tools/check_release_diff.py` checks the bumped, regenerated tree against `HEAD` instead.
 1. **Bump the version sites** (below).
 2. **Regenerate and gate.** Regenerates SQL, CSV, Parquet, aggregated, wrapper copies, the fixture, `WITHDRAWN.md` and `STATE.md`, then runs the gate: 35 checks run in sequence, listed in [Section 13](#13-validation). The first failure stops the release.
 3. **Commit** `chore: release v<version>`, after checking that staged paths are not all ignored by the workflow's `paths-ignore`.
@@ -1271,6 +1271,7 @@ iso3166/
     test_check_list_one_upstream.py         # check_list_one_upstream.py against synthetic XML (file:// and 127.0.0.1), exits 0/1/2, writes nothing
     test_scheduled_workflow.py              # scheduled-checks.yml: schedule and dispatch only, read-only, nine jobs and their commands; release.sh exempts it
     test_security_policy.py                 # SECURITY.md: advisory URL, every path it names exists; the List One parser refuses external entities and amplification
+    test_tool_error_not_stale.py            # The seven freshness --check tools exit 2 when nothing was compared; release.sh reports that as TOOL ERROR, never stale
     test_check_doc_status.py                # check_doc_status.py: past, due-today, missing and malformed recheck dates
     test_check_snapshot_upstream.py         # check_snapshot_freshness.py --check-upstream against a local repository
     test_cross_language_derived_sort.py     # cross_language_derived.py rejects an active_on map whose keys are out of order

@@ -21,8 +21,10 @@ directory without touching the committed files.
 
 Exit codes:
     0  Success (write or --check matched)
-    1  --check found a stale artifact
-    2  Usage error (missing input or malformed schema)
+    1  --check found a stale artifact (different, missing or corrupt)
+    2  Usage error (missing input or malformed schema), or a dependency is
+       missing (pandas, or a Parquet engine such as pyarrow): nothing was
+       compared (v1.14.5)
 """
 from __future__ import annotations
 
@@ -30,7 +32,13 @@ import argparse
 import sys
 from pathlib import Path
 
-import pandas as pd
+try:
+    import pandas as pd
+except ImportError as _exc:  # a check that cannot run is not a finding (exit 2)
+    print(f"error: cannot import pandas ({_exc}); nothing was compared. "
+          "Install with: pip install -r requirements-dev.txt -c constraints.txt",
+          file=sys.stderr)
+    sys.exit(2)
 
 # No iso3166.json fail-fast check here, unlike the other tools:
 # tests/test_architecture.py forbids this file from naming the RAW layer.
@@ -150,6 +158,10 @@ def main() -> int:
             print(f"  {_shown(output_path)}: STALE (content mismatch)", file=sys.stderr)
             print(f"\n{exc}", file=sys.stderr)
             return 1
+        except ImportError as exc:
+            print(f"error: cannot read {_shown(output_path)}: {exc}; nothing was compared",
+                  file=sys.stderr)
+            return 2
         except Exception as exc:
             print(f"  {_shown(output_path)}: STALE (read error: {exc})", file=sys.stderr)
             return 1

@@ -184,6 +184,12 @@ gate() {
 # countries_by_region.parquet is not in the byte diff: its --check compares
 # tables, not bytes (the bytes vary with the pyarrow version), and stage 1
 # has already run that comparison.
+#
+# A check that could not run is not a finding (v1.14.5). Every --check here
+# exits 1 when the committed file differs and 2 when it could not compare
+# (a usage, read or dependency error). Only exit 1 means "stale"; any other
+# non-zero exit is reported as TOOL ERROR and stops the run with that. On
+# 2026-12-08 a run without pyarrow reported "committed artifact is stale".
 FRESHNESS_ARTIFACTS=(
     'iso3166*.sql' 'iso3166*.csv' 'iso3166*.tsv'
     iso3166.parquet
@@ -206,10 +212,14 @@ artifact_freshness() {
         rc=0
         out=$($cmd 2>&1) || rc=$?
         printf '%s\t%s\n' "$rc" "$cmd" >> "$GATE_REC"
-        if [ "$rc" -ne 0 ]; then
+        if [ "$rc" -eq 1 ]; then
             echo "FRESHNESS FAIL: $cmd"
             printf '%s\n' "$out" | tail -8
             die "committed artifact is stale ($cmd); regenerate, commit, push and wait for CI, then re-run"
+        elif [ "$rc" -ne 0 ]; then
+            echo "TOOL ERROR: $cmd (exit $rc): could not run; nothing was compared"
+            printf '%s\n' "$out" | tail -8
+            die "TOOL ERROR: $cmd (exit $rc): could not run; nothing was compared"
         fi
     done
     if [ "$mode" = "check-only" ]; then

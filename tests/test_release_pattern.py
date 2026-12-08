@@ -107,3 +107,19 @@ def test_rule_35_scheduled_checks():
     assert "### Rule 35" in notes, "Missing Rule 35 receipt in README-AUDIT-NOTES.md"
     assert "# BEGIN scheduled-checks" in release
     assert Path(".github/workflows/scheduled-checks.yml").is_file()
+
+
+def test_a_check_that_could_not_run_is_not_a_finding():
+    """Pin the v1.14.5 amendment to "Every tool proves its own reachability"."""
+    pattern = " ".join(Path("docs/RELEASE_PATTERN.md").read_text(encoding="utf-8").split())
+    notes = Path("docs/README-AUDIT-NOTES.md").read_text(encoding="utf-8")
+    release = Path("scripts/release.sh").read_text(encoding="utf-8")
+    start = pattern.index("### Every tool proves its own reachability")
+    section = pattern[start:pattern.index("###", start + 3)]
+    assert "**A check that could not run is not a finding** (v1.14.5 amendment)" in section
+    assert ("exits 0 when the committed file equals a fresh build, 1 when it differs, "
+            "and 2 when nothing was compared") in section
+    assert "ISO 3166, 2026-12-08" in section, "the amendment lost its reference"
+    assert "### Rule B amendment — A check that could not run is not a finding" in notes
+    assert "could not run; nothing was compared" in release
+    assert "# BEGIN python-environment" in release

@@ -996,6 +996,29 @@ Applies to: every tool with an output path in the repo, every
 generator, every exporter. A tool with no CI execution is a tool
 whose unreachable paths are invisible.
 
+**A check that could not run is not a finding** (v1.14.5 amendment).
+Reaching a tool is not enough: its exit code must say which of three
+things happened. A `--check` exits 0 when the committed file equals a
+fresh build, 1 when it differs, and 2 when nothing was compared: a usage
+error, an input it cannot read, a dependency it cannot import. Whatever
+calls it reads 1 as "stale" and every other non-zero exit as "the tool
+could not run", and says so: `release.sh`'s artifact freshness block
+prints `TOOL ERROR: <cmd> (exit N): could not run; nothing was
+compared` and stops with that line, never with "committed artifact is
+stale". A check that cannot build what it compares never exits 0: a
+skip that passes is a false pass. The interpreter is the first thing a
+release checks, before any tool runs: preflight stops unless `python3`
+is the repository's `.venv/bin/python3` and the gate's modules import.
+
+The failure mode this prevents (ISO 3166, 2026-12-08):
+`scripts/release.sh 1.14.4` ran outside the virtualenv, with no
+`pyarrow`. `export_parquet.py --check` printed a warning and exited 0,
+having compared nothing; `export_aggregated.py --check` failed, and
+preflight printed `FRESHNESS FAIL` and "committed artifact is stale" for
+an artifact that was current. On 2026-12-06 the test suite had run under
+another repository's virtualenv, with 38 failures that were the
+interpreter's, not the tree's.
+
 ### The `[Unreleased]` convention
 
 `[Unreleased]` is permitted at the top of `CHANGELOG.md` at

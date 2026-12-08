@@ -279,3 +279,22 @@ v1.14.4 adds `.github/workflows/scheduled-checks.yml` (daily, advisory),
 `tools/check_list_one_upstream.py` and a preflight line that prints the
 scheduled run's last conclusion without stopping. The push-time audits
 in `validate.yml` are kept.
+
+### Rule B amendment — A check that could not run is not a finding
+
+On 2026-12-08 `scripts/release.sh 1.14.4` was started without the
+repository's virtualenv. The interpreter on `PATH` had no `pyarrow`.
+Preflight printed `FRESHNESS FAIL: python3 tools/export_aggregated.py
+--check` and `committed artifact is stale (...)`; the artifact was
+current, and the cause was the missing module. The same run showed a
+second fault: `export_parquet.py --check` exits 0 without `pyarrow` (a
+documented skip), so its comparison passed without running. On
+2026-12-06 the test suite had run under another repository's virtualenv
+(38 failures). v1.14.5 makes the four `--check` tools that could fail
+without saying why (`export_parquet.py`, `export_aggregated.py`,
+`gen_consistency_fixture.py`, `gen_withdrawn_doc.py`) exit 2 when
+nothing was compared; `release.sh` reports any exit other than 0 and 1
+as `TOOL ERROR`, and preflight checks the interpreter and the gate's
+modules before anything runs Python. The rule is an amendment to
+"Every tool proves its own reachability" in `docs/RELEASE_PATTERN.md`,
+not a new number.

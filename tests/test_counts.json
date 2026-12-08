@@ -1,5 +1,5 @@
 {
-  "total": 573,
+  "total": 593,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -43,13 +43,14 @@
     "tests/test_release_dry_run_banner.py": 4,
     "tests/test_release_evidence_unique.py": 6,
     "tests/test_release_paths.py": 17,
-    "tests/test_release_pattern.py": 8,
+    "tests/test_release_pattern.py": 9,
     "tests/test_release_python_environment.py": 11,
     "tests/test_release_scheduled_line.py": 12,
     "tests/test_revendor_iso4217.py": 10,
     "tests/test_scheduled_workflow.py": 8,
     "tests/test_security_policy.py": 7,
     "tests/test_snapshot_meta.py": 52,
+    "tests/test_tool_error_not_stale.py": 19,
     "tests/test_validate_require_schema.py": 4,
     "tests/test_validate_snapshot_value.py": 9,
     "tests/test_validate_withdrawn_alpha4.py": 20,

@@ -12,7 +12,9 @@ Usage:
     python3 tools/gen_consistency_fixture.py
     python3 tools/gen_consistency_fixture.py --check
 
---check exits 1 if the committed fixture is stale.
+--check exits 1 if the committed fixture is stale. Exit 2 when the registry
+cannot be read or the fixture cannot be built from it (a typed expectation
+disagrees with the data): nothing was compared (v1.14.5).
 """
 from __future__ import annotations
 
@@ -708,8 +710,18 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
 
-    reg = json.loads(args.registry.read_text(encoding="utf-8"))
-    doc = build(reg)
+    try:
+        reg = json.loads(args.registry.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"error: cannot read {args.registry}: {exc}", file=sys.stderr)
+        return 2
+    try:
+        doc = build(reg)
+    except SystemExit as exc:
+        if not isinstance(exc.code, str):
+            raise
+        print(f"error: cannot build the fixture: {exc.code}", file=sys.stderr)
+        return 2
 
     text = json.dumps(doc, indent=2, sort_keys=False, ensure_ascii=False) + "\n"
 

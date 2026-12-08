@@ -19,9 +19,10 @@ Typed columns (via pyarrow):
 Footer metadata carries iso3166.version, iso3166.updated,
 iso3166.schema_version.
 
-Depends on pyarrow. If pyarrow is not installed, the tool prints a
-warning and exits 0 (advisory). Phase 7's CI installs pyarrow, so the
-artifact is regenerated and checked there.
+Depends on pyarrow. If pyarrow is not installed, a write prints a
+warning and exits 0 (advisory). --check exits 2: it cannot build the file
+it would compare, so nothing was compared, and a pass would be false
+(v1.14.5). CI and the release gate install pyarrow.
 
 Deterministic: rows sorted by alpha_2. Parquet files are byte-identical
 across runs when the pyarrow version is pinned (see requirements-dev.txt).
@@ -36,9 +37,9 @@ Usage:
     python3 tools/export_parquet.py --quiet
 
 Exit codes:
-    0  Success (write, --check matched, or pyarrow absent)
+    0  Success (write, --check matched, or a write with pyarrow absent)
     1  --check found a stale artifact
-    2  Usage error
+    2  Usage error, or --check with pyarrow absent (nothing was compared)
 """
 from __future__ import annotations
 
@@ -261,6 +262,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         import pyarrow  # noqa: F401  # type: ignore
     except ImportError:
+        if args.check:
+            print("error: pyarrow is not installed; --check cannot build the Parquet "
+                  "file it compares, so nothing was compared. "
+                  "Install with: pip install -r requirements-dev.txt -c constraints.txt",
+                  file=sys.stderr)
+            return 2
         warn(
             "pyarrow is not installed; skipping Parquet generation. "
             "Install with: pip install pyarrow"
