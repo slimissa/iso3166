@@ -119,12 +119,12 @@
     "introduced_dated": 205,
     "introduced_null": 47,
     "tests": {
-      "root": 540,
+      "root": 547,
       "python_wrapper": 126,
       "javascript": 113,
       "rust": 43,
       "go": 54,
-      "total": 876
+      "total": 883
     },
     "gates": 35,
     "claims": 12

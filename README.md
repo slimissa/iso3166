@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 876 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 883 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.4 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -959,7 +959,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (540 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (547 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -974,12 +974,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 540 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 547 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **876** |
+| **Total** | | **883** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1131,6 +1131,7 @@ iso3166/
   CONTRIBUTING.md                           # Rules, change workflows, CI job list
   LICENSE                                   # Apache 2.0
   README.md                                 # This file (version badge is a version site)
+  SECURITY.md                               # How to report a vulnerability; scope; data-integrity mechanisms and their limits
   VERSION                                   # Registry version, source of truth
   constraints.txt                           # pip constraint: pyarrow==26.0.0 (Parquet bytes depend on it)
   registry_release.json                     # Release manifest: 16 artifacts with sizes and SHA-256 digests (generated; version site 11)
@@ -1225,6 +1226,7 @@ iso3166/
     test_check_consumers_current.py         # check_consumers_current.py reads served metadata, exits 0/1/2
     test_check_list_one_upstream.py         # check_list_one_upstream.py against synthetic XML (file:// and 127.0.0.1), exits 0/1/2, writes nothing
     test_scheduled_workflow.py              # scheduled-checks.yml: schedule and dispatch only, read-only, nine jobs and their commands; release.sh exempts it
+    test_security_policy.py                 # SECURITY.md: advisory URL, every path it names exists; the List One parser refuses external entities and amplification
     test_check_doc_status.py                # check_doc_status.py: past, due-today, missing and malformed recheck dates
     test_check_snapshot_upstream.py         # check_snapshot_freshness.py --check-upstream against a local repository
     test_cross_language_derived_sort.py     # cross_language_derived.py rejects an active_on map whose keys are out of order
@@ -1432,13 +1434,14 @@ iso3166/
 | [`examples/`](./examples) | Which claims in the documentation run as programs, with pinned output? |
 | [`CHANGELOG.md`](./CHANGELOG.md) | What changed in each release? |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How do I correct data, add a code, or change a tool? |
+| [`SECURITY.md`](./SECURITY.md) | How do I report a vulnerability, what is in scope, and how can I check what I hold? |
 | `wrappers/*/README.md` | What is the full API of each wrapper? |
 
 ---
 
 ## 19. Contributing
 
-Open an issue before starting a large change. Data corrections go through an enrichment tool, not a hand edit of `iso3166.json`. [`CONTRIBUTING.md`](./CONTRIBUTING.md) covers data corrections, adding or withdrawing a code, wrapper contributions and release prerequisites. The quick workflow:
+Open an issue before starting a large change; report a vulnerability privately, as [`SECURITY.md`](./SECURITY.md) describes, not in an issue. Data corrections go through an enrichment tool, not a hand edit of `iso3166.json`. [`CONTRIBUTING.md`](./CONTRIBUTING.md) covers data corrections, adding or withdrawing a code, wrapper contributions and release prerequisites. The quick workflow:
 
 1. Set up (once): `python3 -m venv .venv && source .venv/bin/activate && make dev-install` (it runs `pip install -r requirements-dev.txt -c constraints.txt` and `pip install -e wrappers/python`, as CI does)
 2. Change the data through its tool (`tools/enrich_*.py`), or change the tool.

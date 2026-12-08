@@ -8,6 +8,11 @@ For anything more than a data correction, **open an issue first**. The
 registry is small and deliberate; large PRs that arrive unannounced
 are hard to review.
 
+A security vulnerability is not reported in an issue: use GitHub's private
+vulnerability reporting, as [`SECURITY.md`](./SECURITY.md) describes. A
+wrong code, name or date is a data issue: open an ordinary issue, or follow
+"Data corrections" below.
+
 ## Downstream notification
 
 Exchange Calendar vendors a byte-for-byte snapshot of `iso3166.json`
