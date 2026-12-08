@@ -1,5 +1,5 @@
 {
-  "total": 547,
+  "total": 554,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -19,6 +19,7 @@
     "tests/test_cross_language_codes.py": 5,
     "tests/test_cross_language_derived_sort.py": 2,
     "tests/test_currency_codes_in_list_one.py": 11,
+    "tests/test_decision_index.py": 7,
     "tests/test_docs_version_sites.py": 13,
     "tests/test_enrich_field_citations.py": 5,
     "tests/test_enrich_field_values.py": 3,
