@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 895 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 898 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.4 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -76,7 +76,7 @@ Every system that touches international finance, trade, shipping or identity kee
 
 This registry provides all of these as first-class, date-scoped facts in one versioned, schema-validated file. The answers are tri-state (`true`, `false`, `null`) where the source can be silent (`is_active_on`) and binary where the source is a complete range list (the four club queries). The JSON is the contract; the SQL, CSV, Parquet, wrapper and CLI forms are ways to consume it without writing a parser.
 
-Not every field is first-party. Most enrichable fields come from ISO, the UN Statistics Division, IANA, the ITU, ISO 639-3 or the CIA World Factbook, but the four club arrays and 162 of the 176 `introduced` dates rest on a maintainer-supplied 1974 list (161) or Wikipedia (1) under a documented, explicit exception ([`docs/decisions/introduced-field.md`](./docs/decisions/introduced-field.md), [`docs/decisions/club-memberships.md`](./docs/decisions/club-memberships.md)). Fourteen `introduced` dates come from ISO's own documents (ISO 3166-1 newsletters and the Online Browsing Platform), and every code's evidence is a row of [`tools/introduced_evidence.json`](./tools/introduced_evidence.json) ([`docs/decisions/introduced-evidence.md`](./docs/decisions/introduced-evidence.md)). [Section 7](#7-the-temporal-identity-layer) says exactly which, and when each snapshot is next reviewed.
+Not every field is first-party. Most enrichable fields come from ISO, the UN Statistics Division, IANA, the ITU, ISO 639-3 or the CIA World Factbook, but the four club arrays rest on Wikipedia, and 161 of the 205 dated `introduced` values on a maintainer-supplied 1974 list, under a documented, explicit exception ([`docs/decisions/introduced-field.md`](./docs/decisions/introduced-field.md), [`docs/decisions/club-memberships.md`](./docs/decisions/club-memberships.md)). 44 `introduced` dates come from ISO's own documents (ISO 3166 newsletters of 1984 to 2006, and the Online Browsing Platform), and every code's evidence is a row of [`tools/introduced_evidence.json`](./tools/introduced_evidence.json) ([`docs/decisions/introduced-evidence.md`](./docs/decisions/introduced-evidence.md)). [Section 7](#7-the-temporal-identity-layer) says exactly which, and when each snapshot is next reviewed.
 
 ---
 
@@ -527,13 +527,13 @@ Five committed snapshots feed the temporal fields. Each has a sibling `.meta.jso
 
 | Snapshot | Feeds | Source | Vendored | `review_by` |
 |----------|-------|--------|----------|-------------|
-| `introduced_snapshot.json` | `introduced` | 6 codes: ISO Online Browsing Platform change history (harvest of 2026-10-20/21). The rest: Wikipedia, ISO 3166-1 Changes (edition and newsletter table), permalinked `oldid=1258392980`, and a maintainer-supplied 1974 list. Per code: `tools/introduced_evidence.json` | 2026-10-28 | 2027-10-28 |
+| `introduced_snapshot.json` | `introduced` | 44 active codes and the withdrawn `CS`: an ISO document each, 30 by an ISO 3166 newsletter of 1984 to 1997, 8 and `CS` by an ISO 3166-1 newsletter of series V (1999 to 2006), 6 by the ISO Online Browsing Platform's change history (harvest of 2026-10-20/21). 161 codes: a maintainer-supplied 1974 list. Wikipedia, ISO 3166-1 Changes (edition and newsletter table), permalinked `oldid=1258392980`, dates none: its candidates for `NU` and `SH` are refused. Per code: `tools/introduced_evidence.json` | 2026-10-28 | 2027-10-28 |
 | `eu_membership_snapshot.json` | `eu_membership` | Wikipedia: Member state of the European Union | 2026-10-29 | 2027-10-29 |
 | `eea_membership_snapshot.json` | `eea_membership` | Wikipedia: European Economic Area; provisional dates from EFTA and the EEA Legal Texts | 2026-10-29 | 2027-10-29 |
 | `eurozone_membership_snapshot.json` | `eurozone_membership` | Wikipedia: Euro area, cross-checked against the Council of the EU timeline | 2026-10-29 | 2027-10-29 |
 | `customs_union_snapshot.json` | `customs_union` | Wikipedia: European Union Customs Union | 2026-10-29 | 2027-10-29 |
 
-Wikipedia is an explicit, documented exception to the registry's first-party rule. ISO 3166 does not publish club membership, so no first-party source exists for the clubs. For `introduced`, ISO's own documents date 14 active codes and the withdrawn `CS`: the ISO 3166-1 newsletters of series V and VI (1998–2012, read as Internet Archive captures of iso.org) date the codes they assign, and the Online Browsing Platform's change history, which starts in 2007, dates six more. ISO published no newsletters online before 1997, so the 1974–1997 dates need the newsletters of series I–IV or the printed editions, which ISO has been asked for. Until they arrive, the other dated codes stay under the exception, each labelled with its class in `tools/introduced_evidence.json`. The four club snapshots cite the page title URL, not an `oldid` permalink; the ADR records this as a known deviation to fix at the first review.
+Wikipedia is an explicit, documented exception to the registry's first-party rule. ISO 3166 does not publish club membership, so no first-party source exists for the clubs. For `introduced`, ISO's own documents date 44 active codes and the withdrawn `CS`. 30 are dated by the ISO 3166 newsletter that adds them, from No. 26 (1984) to IV-2 (1997), read on the page images of the Maintenance Agency's documents page; 8, and `CS`, by the ISO 3166-1 newsletter of series V that assigns them (1999–2006, read as Internet Archive captures of iso.org); 6 by the Online Browsing Platform's change history, which starts in 2007. The other 161 dated codes rest on the maintainer-supplied 1974 list, labelled `inference` in `tools/introduced_evidence.json`; no date comes from Wikipedia. ISO answered the request for its older documents on 2026-11-30: series III and IV are on the Maintenance Agency's documents page, and old editions are obtained through the national member body. Still awaited: Newsletters No. 1 to 24 (1974–1984), Newsletter III-39, and the text of the 1974 edition through INNORPI ([`docs/introduced-reconnaissance.md`](./docs/introduced-reconnaissance.md)). Until they arrive, those 161 codes stay under the exception. The four club snapshots cite the page title URL, not an `oldid` permalink; the ADR records this as a known deviation to fix at the first review.
 
 ### EEA: provisional application is modeled
 
@@ -1001,7 +1001,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (559 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (562 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1016,12 +1016,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 559 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 562 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **895** |
+| **Total** | | **898** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1290,6 +1290,7 @@ iso3166/
     test_validate_require_schema.py         # validate.py --require-schema exits 2 without jsonschema
     test_validate_snapshot_value.py         # validate.py's snapshot-value layer fails on one wrong value in each of seven fields
     test_verification_report_evidence.py    # The report records every gate command, exit code and the log hash
+    test_readme_introduced_counts.py        # Every README sentence counting `introduced` values carries the numbers of iso3166.json and the evidence ledger
     test_readme_vendored_iso4217.py         # README section 9, the vendored ISO 4217 snapshot: paths exist, commands name real tools and flags, counts are the snapshot's
     test_release_pattern.py                 # Release-pattern properties
     test_cross_language_codes.py            # CI, the release gate and make test probe the same codes (tools/cross_language_codes.txt)
@@ -1500,7 +1501,7 @@ Open an issue before starting a large change; report a vulnerability privately, 
 9. Rehearse the release: `bash scripts/release.sh <version> --dry-run`
 10. Open a pull request. CI runs 23 jobs.
 
-**Source discipline.** Every enrichable field is first-party (ISO, UN, IANA, ITU, ISO 639-3, a documented government statistical service). Wikipedia, countrycode.org and aggregator CSVs are not acceptable as the origin of a field, with one explicit, documented exception: the four club arrays and the `introduced` dates that no ISO document read so far confirms (170 of 176; [Section 7](#7-the-temporal-identity-layer)).
+**Source discipline.** Every enrichable field is first-party (ISO, UN, IANA, ITU, ISO 639-3, a documented government statistical service). Wikipedia, countrycode.org and aggregator CSVs are not acceptable as the origin of a field, with one explicit, documented exception: the four club arrays and the `introduced` dates that no ISO document read so far confirms (161 of 205; [Section 7](#7-the-temporal-identity-layer)).
 
 **Rules for scripts and commits.** No heredocs for patch scripts: write `/tmp/script.py`, run it, check its exit code. No live corruption examples in docs. Commit messages are claims about the diff: run `git diff --cached --stat` first. No tag before CI is green; the release script enforces it.
 
@@ -1515,7 +1516,7 @@ Stated plainly, because a canonical registry is a claim and a claim needs its ed
 - **No historical currencies.** `currency_at` returns the entry's current currency inside its lifetime and `None` outside it. `currency_at("DE", "1990-01-01")` is `["EUR"]`, not the Deutsche Mark. For a withdrawn entry it returns the successor's current currency up to and including `withdrawal_date`.
 - **`introduced` and `is_active_on` have no data before 1974.** ISO 3166-1 starts in 1974; for a withdrawn entry before 1974-01-01 `is_active_on` is `null`.
 - **Club arrays reach back to the EU's 1958 founding.** `eu_membership` starts on 1958-01-01 (for `DE`); the EEA, eurozone and customs-union arrays start when those clubs did (1994, 1999, 1968-07-01). `is_eu_member_at`, `is_eea_member_at`, `is_eurozone_member_at` and `is_in_customs_union_at` answer for any date from 1958-01-01; they are not bounded by the 1974 limit, and before a club existed the answer is `false`. So `is_active_on("DE", "1960-01-01")` is `false` while `is_eu_member_at("DE", "1960-01-01")` is `true`.
-- **The club data and 162 of the 176 `introduced` dates are not first-party.** They rest on Wikipedia or a maintainer-supplied 1974 list under a documented exception; fourteen `introduced` dates come from ISO's Online Browsing Platform. Each snapshot is reviewed yearly (`refresh_cadence` `yearly`, `review_by` 2027-10-28 and 2027-10-29), and the four club snapshots cite a page title URL, not an `oldid` permalink.
+- **The club data and 161 of the 205 `introduced` dates are not first-party.** The club data rests on Wikipedia and those dates on a maintainer-supplied 1974 list, under a documented exception; 44 `introduced` dates come from ISO's own documents (newsletters and the Online Browsing Platform). Each snapshot is reviewed yearly (`refresh_cadence` `yearly`, `review_by` 2027-10-28 and 2027-10-29), and the four club snapshots cite a page title URL, not an `oldid` permalink.
 - **EEA provisional application is dated for 12 countries.** Croatia has formal dates only. The UK's EEA end (2020-12-31) is the page prose's date, and the state table disagrees; it is flagged likely in the snapshot.
 - **Five active entries have no region:** `AQ`, `EU`, `TW`, `UK`, `XK`. In `countries_by_region.parquet` they, and the 30 withdrawn entries, fall into rows with a null `region`.
 - **The aggregated table counts withdrawn entries.** Its 282 sums to the total, not to the 252 active entries, and `AI`, `BQ`, `BY`, `GE` and `SK` are counted twice.
@@ -1541,7 +1542,7 @@ Stated plainly, because a canonical registry is a claim and a claim needs its ed
 The registry stores no currency history. `currency_at` bounds the answer to the entry's lifetime (`introduced` to `withdrawal_date`) and returns the *current* currencies inside it. It returns `None` before `introduced`, so `currency_at("DE", "1960-01-01")` is `None`.
 
 **What does a null in `introduced` mean?**
-No source gave a date the registry can defend. 27 are quarantined with a recorded reason, 46 are source-silent, 3 (`EU`, `UK`, `XK`) are not in ISO 3166-1. `is_active_on` returns `null` for them, never `false`. See [`docs/decisions/introduced-field.md`](./docs/decisions/introduced-field.md) and, per code, [`tools/introduced_evidence.json`](./tools/introduced_evidence.json).
+No source gave a date the registry can defend. 10 are quarantined with a recorded reason, 34 are source-silent, 3 (`EU`, `UK`, `XK`) are not in ISO 3166-1. `is_active_on` returns `null` for them, never `false`. See [`docs/decisions/introduced-field.md`](./docs/decisions/introduced-field.md) and, per code, [`tools/introduced_evidence.json`](./tools/introduced_evidence.json).
 
 **Why are the club arrays strings in CSV, SQL and Parquet?**
 So the cell is identical across all nine files (`1973-01-01:2020-01-31`, ranges joined with `|`). The JSON and the wrappers hold real `{from, to}` ranges.
