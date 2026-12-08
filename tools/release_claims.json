@@ -2575,6 +2575,35 @@
     {
       "file": "tests/test_tool_error_not_stale.py",
       "contains": "def test_the_2026_12_08_run_is_a_tool_error(tmp_path):"
+    },
+    {
+      "file": "SECURITY.md",
+      "contains": "https://github.com/slimissa/iso3166/security/advisories/new"
+    },
+    {
+      "file": "docs/decisions/README.md",
+      "contains": "One row per file in this directory: 10 decisions, 3 records and 1 draft."
+    },
+    {
+      "file": "README.md",
+      "contains": "### The vendored ISO 4217 snapshot"
+    },
+    {
+      "file": "README.md",
+      "contains": "(161 of 205; [Section 7](#7-the-temporal-identity-layer))",
+      "absent": "of the 176"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "# BEGIN python-environment"
+    },
+    {
+      "file": "tests/test_release_force.sh",
+      "contains": "13c. a gate module that does not import stops preflight, naming it"
+    },
+    {
+      "file": "README.md",
+      "contains": "| Root (Python) | `python3 -m pytest tests/ -q` | 593 |"
     }
   ]
 }
