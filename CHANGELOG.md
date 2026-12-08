@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.5] — 2026-12-08
+
 Security policy, decision index, documentation of the vendored ISO 4217 snapshot, the `introduced` counts brought to the tree, and a release that checks its interpreter and never reports a check that could not run as a stale artifact.
 
 Consumer impact: none. No data, generated output or wrapper changes.
