@@ -1235,6 +1235,7 @@ iso3166/
       v1.5.0-scope.md                       # v1.5.0 scope: reconnaissance of the remaining fields
       v1.9.2-amendments.md                  # Where the tree no longer matches the v1.0.0 decisions
       v1.9.3-version-policy.md              # Version strings in PROVENANCE.md and CONTRIBUTING.md
+      withdrawal-date.md                    # ADR: withdrawal_date is the printed date of the ISO document that deletes the code
       withdrawn-alpha4.md                   # ADR: ISO 3166-3 alpha-4, reservation, CSHH deferred to v2.0.0
       withdrawn-codes.md                    # ADR: withdrawn codes and successors
   examples/
@@ -1473,7 +1474,7 @@ iso3166/
 | [`docs/AUDIT.md`](./docs/AUDIT.md) | Which tools exist, and does each run in CI and in the release gate? |
 | [`docs/RELEASE_PATTERN.md`](./docs/RELEASE_PATTERN.md) | What invariants does every release refuse on? |
 | [`docs/README-AUDIT-NOTES.md`](./docs/README-AUDIT-NOTES.md) | What failure is behind each release rule? |
-| [`docs/decisions/`](./docs/decisions) | Why was each design choice made? 13 decision records (10 decisions, 3 records) and one unfiled issue draft (`gs-issue-draft.md`), from [`v1.0.0-decisions.md`](./docs/decisions/v1.0.0-decisions.md) to [`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md). The [index](./docs/decisions/README.md) gives each one's kind, status, date and what it decides. |
+| [`docs/decisions/`](./docs/decisions) | Why was each design choice made? 14 decision records (11 decisions, 3 records) and one unfiled issue draft (`gs-issue-draft.md`), from [`v1.0.0-decisions.md`](./docs/decisions/v1.0.0-decisions.md) to [`withdrawal-date.md`](./docs/decisions/withdrawal-date.md). The [index](./docs/decisions/README.md) gives each one's kind, status, date and what it decides. |
 | [`docs/introduced-reconnaissance.md`](./docs/introduced-reconnaissance.md) | What stands behind each `introduced` value or null, what did the OBP harvest prove, and what would replace each lead or inference? |
 | [`docs/sanctions-reconnaissance.md`](./docs/sanctions-reconnaissance.md) | Which sanctions sources exist, why is there no sanctions data, and what would reopen that? |
 | [`docs/SCOPE.md`](./docs/SCOPE.md) | What did we not build, and what would start each item? |

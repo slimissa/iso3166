@@ -1,6 +1,6 @@
 # Decision index
 
-One row per file in this directory: 10 decisions, 3 records and 1 draft.
+One row per file in this directory: 11 decisions, 3 records and 1 draft.
 A **decision** chooses something and binds later work. A **record** writes
 down what was found or where the tree has moved, and decides nothing new. A
 **draft** is text prepared for somewhere else and not yet used.
@@ -27,5 +27,6 @@ list, the titles, the kinds and the dates.
 | [`v1.5.0-scope.md`](./v1.5.0-scope.md) | v1.5.0 scope | decision | locked | 2026-09-23 | stated | What v1.5.0 does and defers after a reconnaissance of the remaining fields |
 | [`v1.9.2-amendments.md`](./v1.9.2-amendments.md) | v1.9.2 — Amendments to the v1.0.0 decisions | record | none stated | 2026-10-25 | first commit | Where the tree no longer matches D2, D3, D5 and D7 of v1.0.0; no decision changes |
 | [`v1.9.3-version-policy.md`](./v1.9.3-version-policy.md) | v1.9.3 — Version strings in PROVENANCE.md and CONTRIBUTING.md | decision | accepted | 2026-10-26 | first commit | The version strings in `docs/PROVENANCE.md` and `CONTRIBUTING.md` change per minor release |
+| [`withdrawal-date.md`](./withdrawal-date.md) | Withdrawal date: the printed date of the ISO document that deletes the code | decision | accepted | 2026-12-14 | stated | `withdrawal_date` is the printed issue date of the ISO document that deletes the code; decision and event dates are recorded, never adopted; supersedes the v1.0.0 line, complements Decision 3 of `withdrawn-alpha4.md` |
 | [`withdrawn-alpha4.md`](./withdrawn-alpha4.md) | Withdrawn entries: ISO 3166-3 alpha-4 and ISO's reservation of the alpha-2 | decision | accepted | 2026-11-26 | stated | Withdrawn entries carry their ISO 3166-3 alpha-4 and whether ISO still reserves the alpha-2; `CSHH` is deferred to v2.0.0 |
 | [`withdrawn-codes.md`](./withdrawn-codes.md) | Withdrawn codes and successors | decision | accepted | 2026-09-22 | stated | Withdrawn codes live in their own array, and `replaced_by` may point to any code, active or withdrawn |
