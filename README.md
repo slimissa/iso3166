@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 966 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 971 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -337,7 +337,7 @@ The release script regenerates in layer order: SQL, CSV, Parquet, aggregated, wr
 
 ### A withdrawn entry
 
-`DD`, the German Democratic Republic, withdrawn 1990-10-03 and replaced by `DE`. A withdrawn entry has 21 fields, among them `alpha_4`, its ISO 3166-3 code; most enrichable fields are `null`:
+`DD`, the German Democratic Republic, withdrawn 1990-10-30 (Newsletter III-13) and replaced by `DE`. A withdrawn entry has 21 fields, among them `alpha_4`, its ISO 3166-3 code; most enrichable fields are `null`:
 
 ```json
 {
@@ -358,10 +358,10 @@ The release script regenerates in layer order: SQL, CSV, Parquet, aggregated, wr
   "languages": null,
   "borders": null,
   "introduced": null,
-  "withdrawal_date": "1990-10-03",
+  "withdrawal_date": "1990-10-30",
   "replaced_by": ["DE"],
   "last_verified": "2026-09-23",
-  "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: East Germany"
+  "note": "source: https://unstats.un.org/unsd/methodology/m49/\nname before v1.14.0: East Germany\nwithdrawal_date before v1.15.0: 1990-10-03"
 }
 ```
 
@@ -397,7 +397,7 @@ Every active entry carries twenty-four fields; every withdrawn entry carries twe
 | `eea_membership` | list of ranges | 0 | 221 | 31 entries |
 | `eurozone_membership` | list of ranges | 0 | 231 | 21 entries |
 | `customs_union` | list of ranges | 0 | 220 | 32 entries |
-| `withdrawal_date` | date or null | 252 | | Null on every active entry; set on withdrawn entries |
+| `withdrawal_date` | date or null | 252 | | Null on every active entry. On a withdrawn entry, the printed date of the ISO document that deletes the code where one is read, else a kept second-hand date or null ([Section 7](#7-the-temporal-identity-layer)) |
 | `replaced_by` | list or null | 252 | | Null on every active entry; set on withdrawn entries |
 | `last_verified` | date | 0 | | Last date a human or tool verified the entry |
 | `note` | string | 0 | | One `<field> source:` line per populated field |
@@ -412,7 +412,7 @@ The 47 nulls of `introduced` (10 quarantined, 34 source-silent, 3 not officially
 | `officially-assigned` | 249 | |
 | `exceptionally-reserved` | 2 | `EU`, `UK` |
 | `user-assigned` | 1 | `XK` |
-| Withdrawn | 30 | Every ISO 3166-3 entry but `CSHH`. 25 carry `withdrawal_date` (the five added in v1.14.0 have none on their ISO page); one has `introduced` (`CS`); all have `status` `withdrawn`; `reservation` is `exceptionally-reserved` on 2 (`FX`, `SU`), `transitionally-reserved` on 7, null on 21 |
+| Withdrawn | 30 | Every ISO 3166-3 entry but `CSHH`. 26 carry `withdrawal_date`, 14 of them dated by the ISO document that deletes the code; 4 are null (`BQ`, `BY`, `FX`, `GE`); one has `introduced` (`CS`); all have `status` `withdrawn`; `reservation` is `exceptionally-reserved` on 2 (`FX`, `SU`), `transitionally-reserved` on 7, null on 21 |
 | Europe / Asia / Americas / Africa / Oceania | 51 / 50 / 57 / 60 / 29 | Active entries by `region`; 5 have none |
 | `currency_codes` populated | 248 of 252 | Missing `AQ`, `EU`, `UK`, `XK` |
 | `calling_codes` populated | 249 of 252 | Missing `EU`, `UK`, `XK` |
@@ -476,6 +476,10 @@ Each of the 277 snapshot keys has a row in [`tools/introduced_evidence.json`](./
 | Post-Soviet state; cannot be in the 1974 edition [likely] | 3 | `BY`, `UA` (both "already in ISO 3166-1988" per the 1993-03-19 User Memo, which contradicts the reason), `KG` (its newsletter III-32 was cancelled and replaced) |
 | The source date is a change newsletter | 2 | `SH` [likely], `NU` [confirmed] |
 
+### `withdrawal_date`: when the code stopped
+
+Since v1.15.0 `withdrawal_date` is the printed issue date of the ISO document that deletes the code, by the rule `introduced` follows ([`docs/decisions/withdrawal-date.md`](./docs/decisions/withdrawal-date.md)). A decision date printed beside an issue date (the 1986 sheets: "Date 1986-05-05", "issued 1986-07-14") is recorded as `decided`, and the date of the event (an independence, a merger, mostly from UN M49) as `event`; neither is adopted. Each of the 30 withdrawn entries has a row in [`tools/withdrawal_evidence.json`](./tools/withdrawal_evidence.json): 14 are dated by the deleting document (ISO 3166 and ISO 3166-1 newsletters from No. 26 of 1984 to VI-8 of 2010); 12 keep a second-hand date, labelled `inference` (`YD`'s newsletter prints two different months on its two sides, `SU`'s month digit is written over, and the rest have no deleting document in the archive or one that gives a year or a month only); 4 are null. When one newsletter deletes a code and adds its successor, the two dates are equal (checked by `tools/check_withdrawal_evidence.py`); the boundaries that are not so dated are listed, generated, in [`docs/withdrawn-completeness.md`](./docs/withdrawn-completeness.md).
+
 ### `is_active_on(code, date)`: tri-state
 
 Was `code` an assigned ISO 3166-1 code on `date`? The answer is `true`, `false` or `null`, and `null` means "the source is silent", never "no".
@@ -489,8 +493,8 @@ Was `code` an assigned ISO 3166-1 code on `date`? The answer is `true`, `false` 
 is_active_on("DE", "1990-01-01")  -> true     introduced 1974-09-15
 is_active_on("DE", "1960-01-01")  -> false    before introduced
 is_active_on("BJ", "2000-01-01")  -> null     quarantined
-is_active_on("DD", "1990-10-03")  -> true     the withdrawal date is inclusive
-is_active_on("DD", "1990-10-04")  -> false    after withdrawal_date
+is_active_on("DD", "1990-10-30")  -> true     the withdrawal date is inclusive
+is_active_on("DD", "1990-10-31")  -> false    after withdrawal_date
 ```
 
 On the CLI the three answers are exit 0 (`true`), 1 (`false`) and 4 (`unknown`).
@@ -549,7 +553,7 @@ Twelve countries applied the EEA Agreement provisionally before it formally ente
 ### Known gaps
 
 - No historical currencies; `currency_at` returns the current currency for the lifetime-bounded answer.
-- `introduced` is null for 47 active entries and 29 of the 30 withdrawn ones; `is_active_on` answers `null` for the active ones, and for the five withdrawn entries without a `withdrawal_date`.
+- `introduced` is null for 47 active entries and 29 of the 30 withdrawn ones; `is_active_on` answers `null` for the active ones, and for the four withdrawn entries without a `withdrawal_date`.
 - Nothing before 1974 can be dated for the identity layer. The club arrays reach back to 1958.
 - The club ranges come from Wikipedia and are reviewed once a year.
 
@@ -1002,7 +1006,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (630 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (635 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1017,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 630 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 635 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **966** |
+| **Total** | | **971** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1299,6 +1303,7 @@ iso3166/
     test_validate_snapshot_value.py         # validate.py's snapshot-value layer fails on one wrong value in each of seven fields
     test_verification_report_evidence.py    # The report records every gate command, exit code and the log hash
     test_readme_introduced_counts.py        # Every README sentence counting `introduced` values carries the numbers of iso3166.json and the evidence ledger
+    test_readme_withdrawal_counts.py        # README and PROVENANCE withdrawal_date counts follow the ledger; the DD sample and examples are the registry's DD
     test_readme_vendored_iso4217.py         # README section 9, the vendored ISO 4217 snapshot: paths exist, commands name real tools and flags, counts are the snapshot's
     test_release_pattern.py                 # Release-pattern properties
     test_cross_language_codes.py            # CI, the release gate and make test probe the same codes (tools/cross_language_codes.txt)

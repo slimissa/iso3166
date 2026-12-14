@@ -17,7 +17,8 @@ of the first release; the present state of the registry is in
 |----------|--------|-----|
 | `alpha_2`, `alpha_3`, `numeric`, `name`, `independent` | ISO 3166-1:2020 | https://www.iso.org/iso-3166-country-codes.html |
 | `region`, `subregion`, `intermediate_region` | UN M49 | https://unstats.un.org/unsd/methodology/m49/ |
-| `withdrawal_date`, `replaced_by` | ISO 3166-3:2013 | https://www.iso.org/standard/63545.html |
+| `withdrawal_date` | Per entry, in `tools/withdrawal_evidence.json` ([withdrawal-date](decisions/withdrawal-date.md)): 14 from the printed date of the ISO document that deletes the code (ISO 3166 and ISO 3166-1 newsletters, 1984 to 2010); 12 kept from UN M49 or the year of the ISO 3166-3 validity period (`inference`); 4 null | https://www.iso.org/committee/48750.html ; https://unstats.un.org/unsd/methodology/m49/ |
+| `replaced_by` | ISO 3166-3:2013 | https://www.iso.org/standard/63545.html |
 | `currency_codes` | ISO 4217, via committed snapshot | https://github.com/slimissa/iso4217 |
 | `tools/iso4217_snapshot.json` | ISO 4217, regenerated from the sibling registry | https://github.com/slimissa/iso4217 |
 | `tlds` | IANA ccTLD registry | https://www.iana.org/domains/root/db |
