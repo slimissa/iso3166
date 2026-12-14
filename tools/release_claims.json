@@ -2659,5 +2659,31 @@
       "file": "iso3166.json",
       "contains": "withdrawal_date before v1.15.0: 1990-10-03"
     }
+  ],
+  "1.15.1": [
+    {
+      "file": "docs/PROVENANCE.md",
+      "contains": "44 active codes and withdrawn `CS` from ISO documents"
+    },
+    {
+      "file": "docs/PROVENANCE.md",
+      "absent": "14 active codes and withdrawn `CS` from ISO 3166-1 newsletters"
+    },
+    {
+      "file": "docs/AUDIT.md",
+      "contains": "| `check_introduced_evidence.py` | yes | yes |"
+    },
+    {
+      "file": "tools/build_introduced_snapshot.py",
+      "contains": "successor of BU, withdrawn 1989-12-15 (tree; Newsletter III-1)"
+    },
+    {
+      "file": "wrappers/rust/Cargo.lock",
+      "contains": "name = \"serde\"\nversion = \"1.0.230\""
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.1]"
+    }
   ]
 }
