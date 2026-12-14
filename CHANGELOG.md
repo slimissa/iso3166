@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `tools/build_introduced_snapshot.py`: the `MM` quarantine reason quoted BU's withdrawal date as 1989-12-05; since v1.15.0 it is 1989-12-15 (Newsletter III-1). Text only: the reason is not written to any output, and `--check` reproduces the snapshot unchanged.
   - `docs/AUDIT.md`, Category B: no row for `check_introduced_evidence.py`, which runs in CI and in the gate.
 
+### Changed
+
+- Rust wrapper: `serde`, `serde_core` and `serde_derive` 1.0.229 → 1.0.230 in `wrappers/rust/Cargo.lock`. 1.0.229 is yanked (reported by the Exchange Calendar builder, 2026-12-14; `cargo audit` lists a yanked crate as a warning, so neither CI nor the scheduled audit failed). Lock-only, 6 lines; `Cargo.toml` unchanged; the Rust tests pass.
+
 ## [1.15.0] — 2026-12-14
 
 `withdrawal_date` follows the rule `introduced` follows: the printed date of the ISO document that deletes the code, read on the page image, with decision and event dates recorded beside it and never adopted. Ten withdrawn entries change; a ledger, a checker, a builder and a succession invariant come with them. `released_at` is now null in every tagged tree.
