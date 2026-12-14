@@ -1,0 +1,634 @@
+{
+  "_comment": "Evidence ledger for withdrawal_date (docs/decisions/withdrawal-date.md). One row per withdrawn entry, keyed by alpha_4. current: the value in iso3166.json. candidate: the full date the document prints as its issue date, or null. class: iso_primary (the value is the printed date of the ISO document that deletes the code), inference (a kept value that rests on another source: UN M49, an OBP validity year), lead_only (a null; no adoptable date). verdict: adopted (iso_primary only; candidate = current), unconfirmed (no adoptable date), conflict (a document gives a date that differs from the value and is not adopted). decided: a decision date the document prints beside its issue date, never adopted. event: an event date (M49), never adopted. inference: a second-hand value kept or replaced. ISO documents are not committed: document records number, printed date, title, file name, sha256 and locator. Checked by tools/check_withdrawal_evidence.py.",
+  "rows": [
+    {
+      "alpha_4": "AIDJ",
+      "alpha_2": "AI",
+      "current": "1977-06-27",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": null,
+      "inference": {
+        "date": "1977-06-27",
+        "source": "not recorded (v1.0.0 data; the entry's note names no source for the date)"
+      },
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "ANHH",
+      "alpha_2": "AN",
+      "current": "2010-12-15",
+      "candidate": "2010-12-15",
+      "class": "iso_primary",
+      "document": {
+        "number": "VI-8",
+        "printed_date": "2010-12-15",
+        "title": "ISO 3166-1 Newsletter VI-8, Code elements for Bonaire, Saint Eustatius and Saba, Curacao and Sint Maarten (Dutch part)",
+        "file": "ISO-TC 46_nl_vi-8en_split_of_the_Dutch_Antilles_fina.pdf",
+        "sha256": "b00899ab3ad73c05614996cf6d97b9da0d5de2c51daec0b96a41d15853d7f4e9",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER VI-8 Date: 2010-12-15\"; table row \"AN NETHERLANDS ANTILLES / ANTILLES NEERLANDAISES\", \"Delete entry\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "adopted",
+      "reading": "VI-8 deletes AN (\"Delete entry\"), dated 2010-12-15; the tree already holds it"
+    },
+    {
+      "alpha_4": "BQAQ",
+      "alpha_2": "BQ",
+      "current": null,
+      "candidate": null,
+      "class": "lead_only",
+      "document": null,
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays null"
+    },
+    {
+      "alpha_4": "BUMM",
+      "alpha_2": "BU",
+      "current": "1989-12-05",
+      "candidate": "1989-12-15",
+      "class": "inference",
+      "document": {
+        "number": "III-1",
+        "printed_date": "1989-12-15",
+        "title": "ISO 3166 Newsletter III-1, Change of short name, official name and alpha-coding (Burma -> Myanmar)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_III-1_1989-12-15.pdf",
+        "sha256": "4a27447f3c7a2c244545887a6c86e10fefffa54fec4607fb451b26178456f6d8",
+        "locator": "page 1, header \"Date 1989-12-15 No. III-1\"; column 2 \"Alpha-2 code\": present entry \"BU\", new entry \"---\"; page 3 adds MM",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1989-12-05",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "III-1 deletes BU and adds MM on one sheet dated 1989-12-15; the tree's 1989-12-05 is the M49 date"
+    },
+    {
+      "alpha_4": "BYAA",
+      "alpha_2": "BY",
+      "current": null,
+      "candidate": null,
+      "class": "lead_only",
+      "document": {
+        "number": "III-19",
+        "printed_date": "1992-06-15",
+        "title": "ISO 3166 Newsletter III-19, Change of short and official name and of alpha-3 code element (Byelorussian SSR -> Belarus)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_III-19_1992-06-15.pdf",
+        "sha256": "d0f37ce48e3d1b2f4c9c00c327cf05798db38a98f5f41583f1693b08baa3c03e",
+        "locator": "page 1, header \"Date 1992-06-15 No. III-19\"; column 2 \"Alpha-2 code\": present entry \"BY\", new entry \"BY ((unchanged))\"; column 3: \"BYS\" -> \"BLR\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "III-19 renames the Byelorussian SSR to Belarus and keeps the alpha-2 BY (unchanged); only the alpha-3 BYS becomes BLR; no document deletes BY; the value stays null"
+    },
+    {
+      "alpha_4": "CSXX",
+      "alpha_2": "CS",
+      "current": "2006-09-26",
+      "candidate": "2006-09-26",
+      "class": "iso_primary",
+      "document": {
+        "number": "V-12",
+        "printed_date": "2006-09-26",
+        "title": "ISO 3166-1 Newsletter V-12, Inclusion of the new entries for \"Serbia\" and \"Montenegro\"",
+        "file": "ISO-TC 46_nl_v-12en_serbia_montenegro.pdf",
+        "sha256": "fc39502d2030627a21e3dcc3a02e9430122be2118ab1cce82db17e5c395e3975",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER No. V-12 Date: 2006-09-26\"; \"Alpha-2 code\": present entry \"CS\", new entry \"RS\" (page 1) and \"ME\" (page 2); \"Description of change: Delete the old entry for \"SERBIA AND MONTENEGRO\"\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "adopted",
+      "reading": "V-12 deletes Serbia and Montenegro (CS replaced by RS and ME), dated 2006-09-26; the tree already holds it"
+    },
+    {
+      "alpha_4": "CTKI",
+      "alpha_2": "CT",
+      "current": "1984-01-01",
+      "candidate": null,
+      "class": "inference",
+      "document": {
+        "number": "ISO 3166/MA 201",
+        "printed_date": null,
+        "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+        "file": "ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf",
+        "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+        "locator": "page 2, \"DELETIONS FROM ISO 3166\": rows with a newsletter \"No./Yr.\" only (CT \"23/84\", NQ \"07/83\"); no day",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": {
+        "date": "1984-01-01",
+        "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
+      },
+      "verdict": "unconfirmed",
+      "reading": "ISO 3166/MA 201 lists the deletion under newsletter \"23/84\"; No. 23 is not in the archive; the year agrees, no day"
+    },
+    {
+      "alpha_4": "DDDE",
+      "alpha_2": "DD",
+      "current": "1990-10-03",
+      "candidate": "1990-10-30",
+      "class": "inference",
+      "document": {
+        "number": "III-13",
+        "printed_date": "1990-10-30",
+        "title": "ISO 3166 Newsletter III-13, Deletion of entry (German Democratic Republic)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_III-13_1990-10-30.pdf",
+        "sha256": "f677e15efe6bfb3e2ed6e7b143bc28088680b6aeb2474dd70d14bff3854c43f4",
+        "locator": "page 3, header \"Date 1990-10-30 No. III-13\"; column 2 \"Alpha-2 code\": present entry \"DD\", new entry \"---\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1990-10-03",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "III-13 deletes DD on a sheet dated 1990-10-30; 1990-10-03 is the date of reunification (M49)"
+    },
+    {
+      "alpha_4": "DYBJ",
+      "alpha_2": "DY",
+      "current": "1977-02-01",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": {
+        "date": "1977-02-01",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "FQHH",
+      "alpha_2": "FQ",
+      "current": "1979-01-01",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": null,
+      "inference": {
+        "date": "1979-01-01",
+        "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
+      },
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "FXFR",
+      "alpha_2": "FX",
+      "current": null,
+      "candidate": null,
+      "class": "lead_only",
+      "document": {
+        "number": "ISO 3166-3 I-2",
+        "printed_date": "2002-11-22",
+        "title": "ISO 3166-3 Info-Service No. I-2 (French), Inclusion du nom de pays FRANCE METROPOLITAINE",
+        "file": "ISO-TC 46_iso_3166-3_nl_i-2fr.pdf",
+        "sha256": "067bc6bfe89b2e92ac8e84dd66732907321ca18731287b3a17925854e51f2d0b",
+        "locator": "page 1, header \"ISO 3166-3 INFO-SERVICE No. I-2 Date: 2002-11-22\"; row FX FXX 249, \"Periode de validite\" \"1993/1997\", alpha-4 FXFR; a correction adding the entry to ISO 3166-3, not a deletion from ISO 3166-1",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "ISO 3166-3 Info-Service I-2 adds FXFR to ISO 3166-3 with the validity period 1993/1997 (years); no deleting document in the archive; the value stays null"
+    },
+    {
+      "alpha_4": "GEHH",
+      "alpha_2": "GE",
+      "current": null,
+      "candidate": null,
+      "class": "lead_only",
+      "document": {
+        "number": "ISO Bulletin, April 1980",
+        "printed_date": null,
+        "title": "ISO Bulletin, April 1980, p. 5, \"ISO 3166-1974: Country codes - under revision\"",
+        "file": "ISO-TC 46_ISO 3166_1974_ISO_Bulletin_April_1980.pdf",
+        "sha256": "fbe48d45954ac1748759cb042fff0b7518408e5381ce7fd806dc7036421f2653",
+        "locator": "page 5: changes approved at a Maintenance Agency meeting \"held in November 1979\", official with the second edition; \"Change of codes\": GE GEL -> KI KIR, PZ PCZ \"deleted\"; no day",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "the ISO Bulletin of April 1980 changes GE to KI, approved in November 1979 and official with the second edition; a month, no day; the value stays null"
+    },
+    {
+      "alpha_4": "HVBF",
+      "alpha_2": "HV",
+      "current": "1984-08-04",
+      "candidate": "1984-11-30",
+      "class": "inference",
+      "document": {
+        "number": "No. 26",
+        "printed_date": "1984-11-30",
+        "title": "ISO 3166 Country Code Newsletter No. 26, Upper Volta -> Burkina Faso",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_N°26_1984-11-30.pdf",
+        "sha256": "dd51c078e42b49cdb628de7772d503d8751178853ccdffa2aada1a3213ace957",
+        "locator": "page 2 (English), header \"No. 26 Date 1984-11-30\"; column 2 \"ALPHA-2 Code\": present entry \"HV\", new entry \"BF\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1984-08-04",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "No. 26 changes HV to BF on a sheet dated 1984-11-30; 1984-08-04 is the date of the renaming (M49)"
+    },
+    {
+      "alpha_4": "JTUM",
+      "alpha_2": "JT",
+      "current": "1986-01-01",
+      "candidate": "1986-07-14",
+      "class": "inference",
+      "document": {
+        "number": "No. 38",
+        "printed_date": "1986-07-14",
+        "title": "ISO 3166 Country Code Newsletter No. 38, Deletion of entry (Johnston Island)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_N°38_1986-05-05.pdf",
+        "sha256": "c4fc443476cd535f80fe87cd9c18411c9a217d79cd3aca4b1f11b28579396f37",
+        "locator": "page 1, header \"No. 38 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"JT\", new entry \"--- ((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": "1986-05-05",
+      "event": null,
+      "inference": {
+        "date": "1986-01-01",
+        "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
+      },
+      "verdict": "conflict",
+      "reading": "No. 38 deletes JT; it prints Date 1986-05-05 (decided) and issued 1986-07-14"
+    },
+    {
+      "alpha_4": "MIUM",
+      "alpha_2": "MI",
+      "current": "1986-01-01",
+      "candidate": "1986-07-14",
+      "class": "inference",
+      "document": {
+        "number": "No. 39",
+        "printed_date": "1986-07-14",
+        "title": "ISO 3166 Country Code Newsletter No. 39, Deletion of entry (Midway Islands)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_N°39_1986-05-05.pdf",
+        "sha256": "904f23749807423c21f641817bd00dfaee7324a79b79fc08a30c861ec011c9eb",
+        "locator": "page 1, header \"No. 39 Date 1986-05-05 published 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"MI\", new entry \"--- ((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": "1986-05-05",
+      "event": null,
+      "inference": {
+        "date": "1986-01-01",
+        "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
+      },
+      "verdict": "conflict",
+      "reading": "No. 39 deletes MI; it prints Date 1986-05-05 (decided) and published 1986-07-14"
+    },
+    {
+      "alpha_4": "NHVU",
+      "alpha_2": "NH",
+      "current": "1980-07-30",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": {
+        "date": "1980-07-30",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "NQAQ",
+      "alpha_2": "NQ",
+      "current": "1983-01-01",
+      "candidate": null,
+      "class": "inference",
+      "document": {
+        "number": "ISO 3166/MA 201",
+        "printed_date": null,
+        "title": "ISO 3166/MA 201 (ISO/TC 46/WG 2 N 189), \"Changes in country codes and names\", August 1987",
+        "file": "ISO-TC 46_ISO 3166_MA 201_ August 1987.pdf",
+        "sha256": "7d3f48c4cbc10b123008a7ca531bc5417e38b30bd46927b963cba78593f27c65",
+        "locator": "page 2, \"DELETIONS FROM ISO 3166\": rows with a newsletter \"No./Yr.\" only (CT \"23/84\", NQ \"07/83\"); no day",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": {
+        "date": "1983-01-01",
+        "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
+      },
+      "verdict": "unconfirmed",
+      "reading": "ISO 3166/MA 201 lists the deletion under newsletter \"07/83\"; No. 7 is not in the archive; the year agrees, no day"
+    },
+    {
+      "alpha_4": "NTHH",
+      "alpha_2": "NT",
+      "current": "1993-07-01",
+      "candidate": "1993-07-12",
+      "class": "inference",
+      "document": {
+        "number": "III-46",
+        "printed_date": "1993-07-12",
+        "title": "ISO 3166 Newsletter III-46, Deletion of entry (Neutral Zone)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_III-46_1993-07-12.pdf",
+        "sha256": "ed70eb08325098f37e9c73872ec54041dfa04a9190b637e42f7ef6011b54b96b",
+        "locator": "page 1, header \"Date 1993-07-12 No. III-46 Deletion of entry\"; column 2 \"Alpha-2 code\": present entry \"NT\", new entry \"- - - ((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1993-07-01",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "III-46 deletes NT on a sheet dated 1993-07-12"
+    },
+    {
+      "alpha_4": "PCHH",
+      "alpha_2": "PC",
+      "current": "1986-11-03",
+      "candidate": "1986-07-14",
+      "class": "inference",
+      "document": {
+        "number": "No. 36",
+        "printed_date": "1986-07-14",
+        "title": "ISO 3166 Country Code Newsletter No. 36, Deletion of entry (Pacific Islands, trust territory)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_N°36_1986-05-05.pdf",
+        "sha256": "b8da9136142c5f4beddaf4bb7eb6e0b72585d345ee20ba8f06a55a25ea3e427d",
+        "locator": "page 1, header \"No. 36 Date 1986-05-05 issued 1986-07-14\" (\"Changes and replaces Newsletter No. 22\"); column 2 \"ALPHA-2 Code\": present entry \"PC\", new entry \"--- ((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": "1986-05-05",
+      "event": {
+        "date": "1986-11-03",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "No. 36 deletes PC; it prints Date 1986-05-05 (decided) and issued 1986-07-14; 1986-11-03 is the M49 event date"
+    },
+    {
+      "alpha_4": "PUUM",
+      "alpha_2": "PU",
+      "current": null,
+      "candidate": "1986-05-05",
+      "class": "lead_only",
+      "document": {
+        "number": "No. 41",
+        "printed_date": "1986-05-05",
+        "title": "ISO 3166 Country Code Newsletter No. 41, Deletion of entry (United States Miscellaneous Pacific Islands)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_N°41_1986-05-05.pdf",
+        "sha256": "0c7297de2efc4d9a71f5fcbcc41ee9a4c4a4ede187033b59edbd5ad7695e0368",
+        "locator": "page 1 (English), header \"No. 41 Date 1986-05-05\", no \"issued\" or \"published\" line; page 2 (French) the same; column 2 \"ALPHA-2 Code\": present entry \"PU\", new entry \"--- ((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "No. 41 deletes PU and prints one date, 1986-05-05, with no issued line on either side; a sheet with one date is dated by it (sheets No. 36 to 40 of the same series print issued 1986-07-14)"
+    },
+    {
+      "alpha_4": "PZPA",
+      "alpha_2": "PZ",
+      "current": "1980-01-01",
+      "candidate": null,
+      "class": "inference",
+      "document": {
+        "number": "ISO Bulletin, April 1980",
+        "printed_date": null,
+        "title": "ISO Bulletin, April 1980, p. 5, \"ISO 3166-1974: Country codes - under revision\"",
+        "file": "ISO-TC 46_ISO 3166_1974_ISO_Bulletin_April_1980.pdf",
+        "sha256": "fbe48d45954ac1748759cb042fff0b7518408e5381ce7fd806dc7036421f2653",
+        "locator": "page 5: changes approved at a Maintenance Agency meeting \"held in November 1979\", official with the second edition; \"Change of codes\": GE GEL -> KI KIR, PZ PCZ \"deleted\"; no day",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1980-01-01",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "the ISO Bulletin of April 1980 deletes PZ, approved in November 1979 and official with the second edition; a month, no day"
+    },
+    {
+      "alpha_4": "RHZW",
+      "alpha_2": "RH",
+      "current": "1980-04-18",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": {
+        "date": "1980-04-18",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "SKIN",
+      "alpha_2": "SK",
+      "current": "1975-05-16",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": null,
+      "inference": {
+        "date": "1975-05-16",
+        "source": "not recorded (v1.0.0 data; the entry's note names no source for the date)"
+      },
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "SUHH",
+      "alpha_2": "SU",
+      "current": "1992-08-30",
+      "candidate": null,
+      "class": "inference",
+      "document": {
+        "number": "III-37",
+        "printed_date": null,
+        "title": "ISO 3166 Newsletter III-37, Deletion of entry (USSR)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_III-37_1992-08-30.pdf",
+        "sha256": "cf98f4bef5d9336f96a86399ebf366d9864070587885d0a50e53e4811616f9ce",
+        "locator": "page 1 (English), header \"Date 1992-0?-30 No. III-37\", the month digit written over (03 or 08) and the number written III-37 over III-27; page 2 (French) the same; column 2 \"Alpha-2 code\": present entry \"SU\", new entry \"--- ((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": {
+        "date": "1992-08-30",
+        "source": "not recorded (v1.0.0 data; the entry's note names no source for the date)"
+      },
+      "verdict": "unconfirmed",
+      "reading": "III-37 deletes SU; its month digit is written over and reads 03 or 08 on both sides, so the date is 1992-03-30 or 1992-08-30 and nothing is adopted; the tree's 1992-08-30 is one of the two"
+    },
+    {
+      "alpha_4": "TPTL",
+      "alpha_2": "TP",
+      "current": "2002-05-20",
+      "candidate": "2002-05-20",
+      "class": "iso_primary",
+      "document": {
+        "number": "V-5",
+        "printed_date": "2002-05-20",
+        "title": "ISO 3166-1 Newsletter V-5, Change of names and alphabetical code elements of East Timor",
+        "file": "ISO-TC 46_nl_v-5en_east_timor.pdf",
+        "sha256": "4150bb39e043dc054a2de6b9e8ecd0151e814e589bdf8e6cf1047d6a9e39c1b2",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER No. V-5 Date: 2002-05-20\"; \"Alpha-2 code\": present entry \"TP\", new entry \"TL\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "adopted",
+      "reading": "V-5 changes TP to TL, dated 2002-05-20; the tree already holds it"
+    },
+    {
+      "alpha_4": "VDVN",
+      "alpha_2": "VD",
+      "current": "1976-07-02",
+      "candidate": null,
+      "class": "inference",
+      "document": null,
+      "decided": null,
+      "event": {
+        "date": "1976-07-02",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "unconfirmed",
+      "reading": "no deleting document in the archive (Newsletters No. 1 to 24 are absent); the value stays"
+    },
+    {
+      "alpha_4": "WKUM",
+      "alpha_2": "WK",
+      "current": "1986-01-01",
+      "candidate": "1986-07-14",
+      "class": "inference",
+      "document": {
+        "number": "No. 40",
+        "printed_date": "1986-07-14",
+        "title": "ISO 3166 Country Code Newsletter No. 40, Deletion of entry (Wake Island)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_N°40_1986-05-05.pdf",
+        "sha256": "60db183e557f794c9aa373f546dc6e9d71f17f6ee05cc1f45a20d3590d608c89",
+        "locator": "page 1, header \"No. 40 Date 1986-05-05 issued 1986-07-14\"; column 2 \"ALPHA-2 Code\": present entry \"WK\", new entry \"---((deleted))\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": "1986-05-05",
+      "event": null,
+      "inference": {
+        "date": "1986-01-01",
+        "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
+      },
+      "verdict": "conflict",
+      "reading": "No. 40 deletes WK; it prints Date 1986-05-05 (decided) and issued 1986-07-14"
+    },
+    {
+      "alpha_4": "YDYE",
+      "alpha_2": "YD",
+      "current": "1990-05-22",
+      "candidate": null,
+      "class": "inference",
+      "document": {
+        "number": "III-7 c",
+        "printed_date": null,
+        "title": "ISO 3166 Newsletter III-7, continuation sheet \"III-7 c\" (Yemen, Democratic -> Yemen, Republic of)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_III-7_1990-08-14.pdf",
+        "sha256": "43b1c32fd03d8932909a8797a3d01f18095a5bd0db95e21766f6e4d9231449d6",
+        "locator": "page 3 (English), header \"Date 1990-03-14 No. III-7 c\"; page 4 (French), header \"Date 1990-08-14 n° III-7 cor.\"; column 2 \"Alpha-2 code\": present entry \"YD\", new entry \"YE\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1990-05-22",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "III-7 c changes YD to YE; its English side reads 1990-03-14 and its French side 1990-08-14: the two printings disagree, so nothing is adopted and the M49 date stays"
+    },
+    {
+      "alpha_4": "YUCS",
+      "alpha_2": "YU",
+      "current": "2003-07-23",
+      "candidate": "2003-07-23",
+      "class": "iso_primary",
+      "document": {
+        "number": "V-8",
+        "printed_date": "2003-07-23",
+        "title": "ISO 3166-1 Newsletter V-8, Deletion of \"Yugoslavia\"; inclusion of \"Serbia and Montenegro\"",
+        "file": "ISO-TC 46_nl_v-8en_serbia_and_montenegro.pdf",
+        "sha256": "65e7199e3bf5987629d3c0e5541c2b7153be74daa42c7109b4825f345bf3adbd",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER No. V-8 Date: 2003-07-23\"; \"Alpha-2 code\": present entry \"YU\", new entry \"CS\"; \"Description of change: Delete the old entry for \"Yugoslavia\" (p. 21)\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": null,
+      "inference": null,
+      "verdict": "adopted",
+      "reading": "V-8 deletes Yugoslavia (YU replaced by CS), dated 2003-07-23; the tree already holds it"
+    },
+    {
+      "alpha_4": "ZRCD",
+      "alpha_2": "ZR",
+      "current": "1997-05-17",
+      "candidate": "1997-07-14",
+      "class": "inference",
+      "document": {
+        "number": "IV-2",
+        "printed_date": "1997-07-14",
+        "title": "ISO 3166 Newsletter IV-2, Change of short name, official name, alpha-2 code, alpha-3 code (Zaire)",
+        "file": "ISO-TC 46_ISO 3166_Newsletter_IV-2_1997-07-14 (2).pdf",
+        "sha256": "dba453b0a20a4417c82157890d6ca45dd2b40ffce53358e50e2bf867b4064696",
+        "locator": "page 1, header \"Date 1997-07-14 No. IV-2\"; column 2 \"Alpha-2 code\": present entry \"ZR\", new entry \"CD\"; other remarks \"Delete previous entry ZAIRE from the code list\"",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz (SHA256SUMS verified)"
+      },
+      "decided": null,
+      "event": {
+        "date": "1997-05-17",
+        "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
+      },
+      "inference": null,
+      "verdict": "conflict",
+      "reading": "IV-2 changes ZR to CD and deletes ZAIRE on a sheet dated 1997-07-14; 1997-05-17 is the M49 event date"
+    }
+  ]
+}

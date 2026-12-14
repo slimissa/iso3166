@@ -2622,6 +2622,18 @@
     {
       "file": "tests/test_registry_release_tagged_null.py",
       "contains": "def test_regression_95b020a(tmp_path):"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "gate python3 tools/check_withdrawal_evidence.py"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "contains": "run: python3 tools/check_withdrawal_evidence.py"
+    },
+    {
+      "file": "docs/decisions/withdrawal-date.md",
+      "contains": "**`withdrawal_date` is the printed issue date of the ISO document that\n   deletes the code**"
     }
   ]
 }

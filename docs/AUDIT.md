@@ -51,6 +51,7 @@ Tools that verify data.
 | `check_list_one_upstream.py` | no | no (advisory, network) |
 | `check_introduced.py` | via `validate.py` | yes |
 | `check_introduced_meta.py` | yes | yes |
+| `check_withdrawal_evidence.py` | yes | yes |
 | `check_release_claims.py` | no | yes |
 | `check_cross_language.sh` | yes | yes |
 | `parse_source.py --verify` | yes | yes |

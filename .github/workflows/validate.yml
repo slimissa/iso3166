@@ -493,6 +493,9 @@ jobs:
       - name: Introduced evidence ledger agrees with the tree
         run: python3 tools/check_introduced_evidence.py
 
+      - name: Withdrawal evidence ledger agrees with the tree
+        run: python3 tools/check_withdrawal_evidence.py
+
   # =================================================================
   # 10c. release.sh --force. tests/test_release_force.sh runs the
   #      resume mode and the gate's fail-closed behavior in a throwaway

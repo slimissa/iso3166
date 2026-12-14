@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 937 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 956 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -968,7 +968,7 @@ Without `jsonschema` installed, layer 1 reports SKIP and `validate.py` can still
 
 Exit codes: 0 pass, 1 data error, 2 usage, 3 schema violation. A clean run prints `Summary: 7 OK, 0 WARN, 0 FAIL, 0 SKIP`.
 
-### The release gate: 35 checks
+### The release gate: 36 checks
 
 Everything below runs in the release gate, in this order, inside one `set -e` subshell. The first failure stops the release.
 
@@ -986,29 +986,30 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 10 | `check_introduced.py` | An active entry whose `introduced` differs from `tools/introduced_snapshot.json` |
 | 11 | `check_introduced_meta.py` | `introduced_snapshot.meta.json` missing `review_by`, `source` or `vendored_at`, or disagreeing with the snapshot's own `meta` |
 | 12 | `check_introduced_evidence.py` | `tools/introduced_evidence.json` not one row per snapshot code, a malformed row, an `adopted` row that is not `iso_primary` or lacks a document hash, or an adopted date that differs from `iso3166.json` |
-| 13 | `check_state_doc.py --strict` | A number in `docs/STATE.md` that differs from the tree |
-| 14 | `check_docs_match_tree.py` | A count, version or list stated in README, ENRICHMENT, PROVENANCE, CONTRIBUTING or LAYERS that the tree contradicts (18 checks) |
-| 15 | `check_doc_status.py` | A status line (`Status as of vX.Y.Z`) in README, CONTRIBUTING or `docs/` with no `(recheck YYYY-MM-DD)`, a recheck date that has passed, or a version later than `VERSION` |
-| 16 | `enrich_official_name.py --check` | `official_name` differing from its source |
-| 17 | `enrich_withdrawn.py --check` | The withdrawn array differing from its source |
-| 18 | `enrich_field.py --field currency_codes --check` | A `currency_codes` value missing on an entry, or not in the ISO 4217 snapshot |
-| 19 | `enrich_field.py --field calling_codes --check` | A `calling_codes` value missing on an entry, or not in the ITU snapshot |
-| 20 | `enrich_field.py --field tlds --check` | A `tlds` value missing on an entry, or not in the IANA snapshot |
-| 21 | `enrich_field.py --field languages --check` | A `languages` value missing on an entry, or not in the ISO 639-3 snapshot |
-| 22 | `enrich_field.py --field borders --check` | A `borders` value missing on an entry, or not an active alpha-2 code |
-| 23 | `enrich_field.py --field subregion --check` | A `subregion` value missing on an entry, or not in the M49 snapshot |
-| 24 | `enrich_field.py --field intermediate_region --check` | An `intermediate_region` value missing where M49 defines one, or not in the M49 snapshot |
-| 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
-| 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
-| 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (601 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
-| 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
-| 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
-| 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
-| 32 | `bash tests/test_release_force.sh` | A regression in `release.sh --force` resume mode or in the gate's fail-closed behavior: 9 scenarios in a throwaway repository, two of them mutations that must be caught, two that refuse a commit on top of the release commit and an uncommitted regeneration |
-| 33 | `check_cross_language.sh --probe-list` | A wrapper that disagrees on a lookup of a code in `tools/cross_language_codes.txt` (US GB JP TW XK UK, the list CI probes) |
-| 34 | `cargo clippy --all-targets -- -D warnings` | A clippy warning in the Rust crate |
-| 35 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; or a `released_at` that is not `null` in the tree about to be tagged |
+| 13 | `check_withdrawal_evidence.py` | `tools/withdrawal_evidence.json` not one row per withdrawn entry, a malformed row, an `adopted` row that is not `iso_primary` or lacks a document hash, or a value that differs from `iso3166.json` |
+| 14 | `check_state_doc.py --strict` | A number in `docs/STATE.md` that differs from the tree |
+| 15 | `check_docs_match_tree.py` | A count, version or list stated in README, ENRICHMENT, PROVENANCE, CONTRIBUTING or LAYERS that the tree contradicts (18 checks) |
+| 16 | `check_doc_status.py` | A status line (`Status as of vX.Y.Z`) in README, CONTRIBUTING or `docs/` with no `(recheck YYYY-MM-DD)`, a recheck date that has passed, or a version later than `VERSION` |
+| 17 | `enrich_official_name.py --check` | `official_name` differing from its source |
+| 18 | `enrich_withdrawn.py --check` | The withdrawn array differing from its source |
+| 19 | `enrich_field.py --field currency_codes --check` | A `currency_codes` value missing on an entry, or not in the ISO 4217 snapshot |
+| 20 | `enrich_field.py --field calling_codes --check` | A `calling_codes` value missing on an entry, or not in the ITU snapshot |
+| 21 | `enrich_field.py --field tlds --check` | A `tlds` value missing on an entry, or not in the IANA snapshot |
+| 22 | `enrich_field.py --field languages --check` | A `languages` value missing on an entry, or not in the ISO 639-3 snapshot |
+| 23 | `enrich_field.py --field borders --check` | A `borders` value missing on an entry, or not an active alpha-2 code |
+| 24 | `enrich_field.py --field subregion --check` | A `subregion` value missing on an entry, or not in the M49 snapshot |
+| 25 | `enrich_field.py --field intermediate_region --check` | An `intermediate_region` value missing where M49 defines one, or not in the M49 snapshot |
+| 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
+| 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
+| 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (620 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
+| 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
+| 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
+| 33 | `bash tests/test_release_force.sh` | A regression in `release.sh --force` resume mode or in the gate's fail-closed behavior: 9 scenarios in a throwaway repository, two of them mutations that must be caught, two that refuse a commit on top of the release commit and an uncommitted regeneration |
+| 34 | `check_cross_language.sh --probe-list` | A wrapper that disagrees on a lookup of a code in `tools/cross_language_codes.txt` (US GB JP TW XK UK, the list CI probes) |
+| 35 | `cargo clippy --all-targets -- -D warnings` | A clippy warning in the Rust crate |
+| 36 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; or a `released_at` that is not `null` in the tree about to be tagged |
 
 The gate is not the whole test surface. The JavaScript suite (`npm test`), the Go suite (`go test`) and the Rust suite (`cargo test`) run in CI only, in `wrapper-javascript`, `wrapper-go` and `wrapper-rust`. The full wrapper surface is gated by the CI check the release script waits for before tagging.
 
@@ -1016,18 +1017,18 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 601 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 620 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **937** |
+| **Total** | | **956** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
 ### Additional checks
 
-Beyond the seven-layer validator, the repo carries fifteen auxiliary checks, listed with where each one runs. Cross-language agreement is checked separately by `tools/check_cross_language.sh`.
+Beyond the seven-layer validator, the repo carries sixteen auxiliary checks, listed with where each one runs. Cross-language agreement is checked separately by `tools/check_cross_language.sh`.
 
 | Tool | Purpose | Runs in |
 |------|---------|---------|
@@ -1046,6 +1047,7 @@ Beyond the seven-layer validator, the repo carries fifteen auxiliary checks, lis
 | `tools/check_introduced.py` | Every active entry's `introduced` equals `tools/introduced_snapshot.json`; a null needs a `meta.null_reasons` entry; no `introduced` date, in the entry or the snapshot, is later than today. The same comparison runs in the validator's integrity layer. | release gate; CI through `validate.py` |
 | `tools/check_introduced_evidence.py` | `tools/introduced_evidence.json` has one row per key of `tools/introduced_snapshot.json`; only an `iso_primary` row with a document hash may be `adopted`, and an adopted date must equal `iso3166.json` ([`introduced-evidence.md`](./docs/decisions/introduced-evidence.md)). | CI (`check-snapshots`) and release gate |
 | `tools/check_introduced_meta.py` | `tools/introduced_snapshot.meta.json` has `review_by`, `source` and `vendored_at` (valid dates, `review_by` not before `vendored_at`) and agrees with the snapshot's own `meta` (`review_by`, `source`, `source_permalink`, `source_accessed`). The generator never reads this hand-written file. | release gate and CI (`check-snapshots`) |
+| `tools/check_withdrawal_evidence.py` | `tools/withdrawal_evidence.json` has one row per withdrawn entry, keyed by `alpha_4`; only an `iso_primary` row with a document hash may be `adopted`, an adopted date is the document's printed date, and every value equals `iso3166.json`. | CI (`check-snapshots`) and release gate |
 
 ### Build and test with make
 
@@ -1090,7 +1092,7 @@ There is no sanctions workflow. `sanctions-freshness.yml` does not exist: v1.15.
 | `check-docs-match-tree` | `check_docs_match_tree.py`, `check_doc_status.py` |
 | `check-mojibake` | `check_mojibake.py` |
 | `check-snapshot-freshness` | `check_snapshot_freshness.py` |
-| `check-snapshots` | `build_introduced_snapshot.py --check`, `build_club_snapshots.py --check`, `check_introduced_meta.py`, `check_introduced_evidence.py` |
+| `check-snapshots` | `build_introduced_snapshot.py --check`, `build_club_snapshots.py --check`, `check_introduced_meta.py`, `check_introduced_evidence.py`, `check_withdrawal_evidence.py` |
 | `check-force-test` | `bash tests/test_release_force.sh` |
 | `cross-language` | `check_cross_language.sh --probe-list` (the codes in `tools/cross_language_codes.txt`); needs `check-wrapper-sync` |
 | `wrapper-python` | Wrapper tests on Python 3.11 and 3.12; `pip-audit` |
@@ -1116,7 +1118,7 @@ It requires bash 4+, git, `gh`, python3 and cargo, runs on Linux only (it uses G
 
 0. **Preflight.** Before anything runs Python (only the `CURRENCY_SOURCE` refusal below comes earlier), the interpreter: `python3` on `PATH` must be the repository's `.venv/bin/python3` (its directory and `sys.prefix`, symlinks resolved; `ISO3166_ALLOW_SYSTEM_PYTHON=1` accepts another one with a `WARN:`), and `pyarrow`, `pandas`, `jsonschema` and `yaml` must import; otherwise the run stops, naming the interpreter or the module. Then: inside a git repository, tree clean, branch `main`, `HEAD` equal to `origin/main`, CI on `HEAD` complete and green (then one line, never a stop: the conclusion of the latest `scheduled-checks.yml` run on `main`, `WARN:` on a failure, `unavailable` when there is none; Rule 35), a `## [<version>]` section in `CHANGELOG.md`, the tag free locally and on `origin`, `VERSION` different from the target, the heading dated with the release date, today (Rule 34; a `--dry-run` only warns), `CURRENCY_SOURCE` unset (retired: gate line 7 fetches the ISO 4217 source at the vendored tag), and the committed artifacts equal to what the tree generates: every export `--check` runs first (exit 1 is a stale artifact; any other non-zero exit stops the run as `TOOL ERROR: <cmd> (exit N): could not run; nothing was compared`), then the generators run, then `git diff --exit-code` compares the regenerated files with `HEAD` (in `--force` mode this runs at the start of step 2, where `HEAD` is the release commit). The release's entry in `tools/release_claims.json` is checked at gate line 2 (`check_release_claims.py`), not in preflight: that check exits 2 when the entry is missing. A `--check` after regeneration would compare a file with itself, so the gate has none; `tools/check_release_diff.py` checks the bumped, regenerated tree against `HEAD` instead.
 1. **Bump the version sites** (below).
-2. **Regenerate and gate.** Regenerates SQL, CSV, Parquet, aggregated, wrapper copies, the fixture, `WITHDRAWN.md` and `STATE.md`, then runs the gate: 35 checks run in sequence, listed in [Section 13](#13-validation). The first failure stops the release.
+2. **Regenerate and gate.** Regenerates SQL, CSV, Parquet, aggregated, wrapper copies, the fixture, `WITHDRAWN.md` and `STATE.md`, then runs the gate: 36 checks run in sequence, listed in [Section 13](#13-validation). The first failure stops the release.
 3. **Commit** `chore: release v<version>`, after checking that staged paths are not all ignored by the workflow's `paths-ignore`.
 4. **Push and wait for CI.** Every workflow run for the release SHA must complete with `success`. `release.sh` polls at a 20s interval for at most 90 iterations (30 minutes), and waits at most 180s for a run to start (`CI_POLL_INTERVAL`, `CI_POLL_MAX` and `CI_START_TIMEOUT` in `scripts/release.sh`). A run that does not start within the 180s start timeout, a failed run, or a poll timeout stops the release before the tag exists.
 5. **Tag** `v<version>` only on green. The tag message is read from the changelog section, checked for a header and body, written with `git tag -a -F ... --cleanup=verbatim`, read back with git and compared with the file; a mismatch or a wrong target deletes the local tag and pushes nothing. Then `git push origin v<version>`.
@@ -1262,6 +1264,7 @@ iso3166/
     test_python_datetime_conversion.py      # Python-only: date, datetime and pandas.Timestamp are converted, the rest raise
     test_check_introduced_future.py         # check_introduced.py rejects an introduced date in the future
     test_check_introduced_evidence.py       # The ledger rules, one negative case each; the 161 LIST_1974 dates are inference
+    test_check_withdrawal_evidence.py       # The withdrawal ledger rules, one negative case each; YD and SU are not adopted
     test_changelog_dates.py                 # A released CHANGELOG heading reads '## [x.y.z] — YYYY-MM-DD' with a real date
     test_check_release_diff.py              # check_release_diff.py allows only version and date changes after a bump
     test_club_ranges.py                     # validate.py rejects overlapping, touching and misordered club ranges
@@ -1327,6 +1330,7 @@ iso3166/
     check_docs_match_tree.py                # Prose claims (README, ENRICHMENT, ...) vs the tree
     check_introduced.py                     # Every active entry's `introduced` equals introduced_snapshot.json
     check_introduced_evidence.py            # The evidence ledger: one row per code, only iso_primary adopted, adopted = iso3166.json
+    check_withdrawal_evidence.py            # The withdrawal_date ledger: one row per withdrawn entry, only iso_primary adopted, adopted = printed date = iso3166.json
     check_introduced_meta.py                # introduced_snapshot.meta.json is complete and agrees with the snapshot
     check_iso4217_snapshot.py               # Well-formedness of iso4217_snapshot.json
     check_mojibake.py                       # UTF-8 / Latin-1 round-trip corruption detector
@@ -1386,6 +1390,7 @@ iso3166/
     validate.py                             # Seven-layer validator (--require-schema fails when the schema layer cannot run)
     version_axes.json                       # The one list of version sites: read by check_version_consistency.py (check, and --bump/--expect for release.sh)
     wikipedia_dates.json                    # Input to build_introduced_snapshot.py
+    withdrawal_evidence.json                # Evidence ledger for `withdrawal_date`: class, document, verdict per withdrawn entry (ADR withdrawal-date.md)
     write_verification_report.py            # Write docs/vX-verification.md with the gate evidence and its .sha256
   wrappers/
     go/
