@@ -93,7 +93,14 @@ def test_the_five_new_rows_are_as_their_iso_pages_give_them():
         e = WITHDRAWN[a2]
         assert (e["alpha_3"], e["numeric"], e["name"], e["status"], e["replaced_by"]) == \
             (a3, num, name, status, repl), a2
-        assert e["withdrawal_date"] is None and e["introduced"] is None, a2
+        assert e["introduced"] is None, a2
+        # v1.15.0: PU is dated by Newsletter No. 41 (docs/decisions/
+        # withdrawal-date.md); the other four still have no adoptable ISO date.
+        if a2 == "PU":
+            assert e["withdrawal_date"] == "1986-05-05"
+            assert "withdrawal_date before v1.15.0: null" in e["note"].splitlines()
+        else:
+            assert e["withdrawal_date"] is None, a2
         assert "ISO 3166-3: " in e["note"], a2
         # ISO gives no "Independent" value; the schema requires a boolean, so
         # the note says where false comes from.
@@ -142,6 +149,10 @@ def test_the_corrections_hold_and_the_old_value_is_in_the_note():
         assert f"{field} before v1.14.0: {old}" in e["note"].splitlines(), (a2, field)
 
 
-def test_zr_keeps_its_date_because_iso_gives_only_a_month():
-    # ISO: "Reserved from 1997-07". Not an exact date, so no correction.
-    assert WITHDRAWN["ZR"]["withdrawal_date"] == "1997-05-17"
+def test_zr_is_dated_by_the_newsletter_that_deletes_it():
+    # The OBP page gives a month ("Reserved from 1997-07"), which corrects
+    # nothing. Since v1.15.0 the value is the printed date of Newsletter IV-2,
+    # which changes ZR to CD (docs/decisions/withdrawal-date.md); the M49
+    # date it replaced is kept in the note.
+    assert WITHDRAWN["ZR"]["withdrawal_date"] == "1997-07-14"
+    assert "withdrawal_date before v1.15.0: 1997-05-17" in WITHDRAWN["ZR"]["note"].splitlines()

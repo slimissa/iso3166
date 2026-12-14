@@ -1451,7 +1451,7 @@
           "PU",
           "1980-01-01"
         ],
-        "expected": null
+        "expected": true
       },
       {
         "query": "is_active_on",
@@ -1708,7 +1708,7 @@
         "query": "currency_at",
         "args": [
           "DD",
-          "1990-10-03"
+          "1990-10-30"
         ],
         "expected": [
           "EUR"
@@ -1718,7 +1718,7 @@
         "query": "currency_at",
         "args": [
           "DD",
-          "1990-10-04"
+          "1990-10-31"
         ],
         "expected": null
       },
@@ -1895,7 +1895,7 @@
         "query": "is_active_on",
         "args": [
           "DD",
-          "1990-10-04"
+          "1990-10-31"
         ],
         "expected": false
       },
@@ -2181,13 +2181,13 @@
       }
     ],
     "active_on": {
-      "_comment": "active_on (v1.12.5, Query 11): is_active_on for every code. 277 keys = 252 active + the 25 withdrawn codes that are not also active (AI, BQ, BY, GE and SK: the active entry wins). null is unknown, not false: 47 active entries have no introduced date, and PU and FX no withdrawal date, on 1990-01-01. Every surface must return the same object.",
+      "_comment": "active_on (v1.12.5, Query 11): is_active_on for every code. 277 keys = 252 active + the 25 withdrawn codes that are not also active (AI, BQ, BY, GE and SK: the active entry wins). null is unknown, not false: 47 active entries have no introduced date, and FX no withdrawal date, on 1990-01-01. Every surface must return the same object.",
       "date": "1990-01-01",
       "keys": 277,
       "counts": {
         "true": 177,
-        "false": 51,
-        "null": 49
+        "false": 52,
+        "null": 48
       },
       "active_counts": {
         "true": 169,
@@ -2210,7 +2210,7 @@
         "XK": null,
         "AI": null,
         "SK": false,
-        "PU": null,
+        "PU": false,
         "FX": null,
         "GE": false,
         "BQ": false,

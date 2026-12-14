@@ -100,7 +100,7 @@ field and array the answer is read from.
 | E69 | `predecessors` | `["BQ"]` | `["AN"]` | exact | `replaced_by` (withdrawn) |
 | E70 | `succession_path` | `["AN", "BQ"]` | `["AN", "BQ"]` | exact | `replaced_by` (withdrawn) |
 | E71 | `succession_path` | `["AN", "AQ"]` | `null` | exact (AN's BQ is the active BQ: an active code ends a walk) | `replaced_by` (withdrawn) |
-| E72 | `is_active_on` | `["PU", "1980-01-01"]` | `null` | unknown (no withdrawal date on the ISO page) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E72 | `is_active_on` | `["PU", "1980-01-01"]` | `true` | exact (withdrawn 1986-05-05 by Newsletter No. 41; start before 1974) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E73 | `is_active_on` | `["FX", "1995-01-01"]` | `null` | unknown (no withdrawal date on the ISO page) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E74 | `is_active_on` | `["FX", "2025-01-01"]` | `null` | unknown (no withdrawal date on the ISO page) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E75 | `predecessors` | `["UM"]` | `["PU"]` | exact | `replaced_by` (withdrawn) |
@@ -123,8 +123,8 @@ field and array the answer is read from.
 | E92 | `currency_at` | `["AQ", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E93 | `currency_at` | `["EU", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E94 | `currency_at` | `["DD", "1990-01-01"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E95 | `currency_at` | `["DD", "1990-10-03"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E96 | `currency_at` | `["DD", "1990-10-04"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E95 | `currency_at` | `["DD", "1990-10-30"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E96 | `currency_at` | `["DD", "1990-10-31"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E97 | `currency_at` | `["DD", "1991-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E98 | `currency_at` | `["YU", "2003-07-23"]` | `["EUR", "RSD"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
 | E99 | `currency_at` | `["YU", "2004-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
@@ -142,7 +142,7 @@ field and array the answer is read from.
 | E111 | `is_active_on` | `["DE", "1970-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E112 | `is_active_on` | `["BJ", "2000-01-01"]` | `null` | unknown (source silent) | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E113 | `is_active_on` | `["DD", "1990-01-01"]` | `true` | exact (withdrawn: end date only) | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E114 | `is_active_on` | `["DD", "1990-10-04"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E114 | `is_active_on` | `["DD", "1990-10-31"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E115 | `is_active_on` | `["YU", "2010-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E116 | `is_active_on` | `["ZZ", "2000-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
 | E117 | `is_active_on` | `["EU", "2000-01-01"]` | `null` | unknown (not officially assigned) | `introduced` (active); `withdrawal_date` (withdrawn) |
@@ -718,11 +718,14 @@ a separate release.
   date, 1974-09-15.
 - `currency_at("DE", "1990-01-01")` → `["EUR"]`: current currency, not `DEM`.
 - `currency_at("DD", "1990-01-01")` → `["EUR"]` (successor's currency; approximation
-  documented). East Germany (`DD`) was withdrawn on 1990-10-03 and its own
+  documented). East Germany (`DD`) was withdrawn on 1990-10-30 (Newsletter III-13;
+  the date of reunification, 1990-10-03, is its `event` in the ledger) and its own
   currency, the East German mark, is not in the tree. `DE` is its successor and
   the euro did not exist in 1990.
-- `currency_at("DD", "1990-10-03")` → `["EUR"]`: the withdrawal date itself counts.
-- `currency_at("DD", "1990-10-04")` → `null` (exact): after `withdrawal_date`.
+- `currency_at("DD", "1990-10-30")` → `["EUR"]`: the withdrawal date itself counts.
+- `currency_at("DD", "1990-10-31")` → `null` (exact): after `withdrawal_date`.
+  (Before v1.15.0 these two examples were 1990-10-03 and 1990-10-04: the date
+  moved from the M49 event to the newsletter that deletes `DD`.)
 - `currency_at("YU", "2003-07-23")` → `["EUR", "RSD"]` (successor's currency):
   `YU` → `CS` → `RS` (`RSD`) and `ME` (`EUR`); `currency_at("YU", "2004-01-01")`
   → `null` (after withdrawal).
@@ -844,9 +847,9 @@ not turn "the source is silent" into a confident answer. In order:
 2. Code in neither array → `false`.
 3. The code is **active** (an active entry wins when a code is in both arrays,
    AI, BQ, BY, GE and SK): `introduced` null → `null`; else `date >= introduced`.
-4. The code is **withdrawn**. If its `withdrawal_date` is null (v1.14.0: GE,
-   BQ, BY, PU and FX, whose ISO pages give no date; only PU and FX are reached,
-   the other three having an active entry): `date < introduced` → `false`,
+4. The code is **withdrawn**. If its `withdrawal_date` is null (GE, BQ, BY and
+   FX, with no adoptable ISO date; only FX is reached, the other three having
+   an active entry; PU has one since v1.15.0, Newsletter No. 41): `date < introduced` → `false`,
    otherwise `null`, since the end is unknown. Else `date > withdrawal_date`
    → `false`. Otherwise,
    `introduced` is set → `introduced <= date`. If `introduced` is null (29 of
@@ -868,10 +871,10 @@ the date a country became independent or adopted a currency.
 - `is_active_on("DE", "1970-01-01")` → `false`: before `introduced`.
 - `is_active_on("BJ", "2000-01-01")` → `null`: `BJ` is quarantined, so its
   `introduced` is null.
-- `is_active_on("DD", "1990-01-01")` → `true`: withdrawn 1990-10-03, start unknown.
+- `is_active_on("DD", "1990-01-01")` → `true`: withdrawn 1990-10-30, start unknown.
 - `is_active_on("DD", "1800-01-01")` → `null`: before 1974, the floor for ISO 3166.
-- `is_active_on("DD", "1990-10-04")` → `false`: after `withdrawal_date`. The
-  withdrawal date itself is inclusive (`DD` on 1990-10-03 is `true`).
+- `is_active_on("DD", "1990-10-31")` → `false`: after `withdrawal_date`. The
+  withdrawal date itself is inclusive (`DD` on 1990-10-30 is `true`).
 - `is_active_on("YU", "2010-01-01")` → `false`: `YU` was withdrawn 2003-07-23.
 - `is_active_on("ZZ", "2000-01-01")` → `false`: unknown code.
 - `is_active_on("EU", "2000-01-01")` → `null`: not officially assigned.
@@ -1034,10 +1037,12 @@ the 252 active entries and the 25 withdrawn codes that are not also active:
 277 keys, sorted. `AI`, `BQ`, `BY`, `GE` and `SK` are in both lists; the active entry wins, as in
 `is_active_on`, so `active_on(d)[c] == is_active_on(c, d)` for every key.
 
-**`null` is not `false`.** On 1990-01-01 the answer is 177 `true`, 51 `false`
-and 49 `null` (169, 36 and 47 over the 252 active entries alone). 47 of the 49
+**`null` is not `false`.** On 1990-01-01 the answer is 177 `true`, 52 `false`
+and 48 `null` (169, 36 and 47 over the 252 active entries alone). 47 of the 48
 are active entries whose `introduced` is null (see "Known Nulls"), among them
-`UA`, `KG`, `BJ`; the other two are `PU` and `FX`, withdrawn without a date. Filtering on truthiness drops them without saying so.
+`UA`, `KG`, `BJ`; the other one is `FX`, withdrawn without a date. (Before
+v1.15.0 `PU` was a second; Newsletter No. 41 now dates it 1986-05-05, so it
+is `false` in 1990.) Filtering on truthiness drops them without saying so.
 
 **Errors.** A malformed date raises, as in Query 9 (the CLI exits 2). A `date` is
 accepted in Python as in Query 9.
@@ -1046,8 +1051,8 @@ accepted in Python as in Query 9.
 check pins it under `derived_queries.active_on` in the fixture).
 
 - `active_on("1990-01-01")["DE"]` → `true`; `["DD"]` → `true`; `["BU"]` → `false`
-  (Burma, withdrawn 1989-12-05); `["BJ"]` → `null`.
-- `active_on("1990-01-01")` has 277 keys: 177 `true`, 51 `false`, 49 `null`. `["CS"]` is `false`: the
+  (Burma, withdrawn 1989-12-15 by Newsletter III-1); `["BJ"]` → `null`.
+- `active_on("1990-01-01")` has 277 keys: 177 `true`, 52 `false`, 48 `null`. `["CS"]` is `false`: the
   registry's `CS` is Serbia and Montenegro, dated 2003-07-23 by Newsletter V-8.
 
 **CLI.** `active-on DATE` prints one `CODE<TAB>true|false|unknown` line per code;

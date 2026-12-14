@@ -430,7 +430,7 @@ class DerivedQueries:
         True
         >>> reg.currency_at("DD", "1990-01-01")  # successor's currency
         ['EUR']
-        >>> reg.currency_at("DD", "1990-10-04") is None  # after withdrawal
+        >>> reg.currency_at("DD", "1990-10-31") is None  # after withdrawal
         True
         >>> reg.currency_at("BJ", "2000-01-01") is None  # introduced is null
         True

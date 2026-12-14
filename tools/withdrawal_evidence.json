@@ -54,9 +54,9 @@
     {
       "alpha_4": "BUMM",
       "alpha_2": "BU",
-      "current": "1989-12-05",
+      "current": "1989-12-15",
       "candidate": "1989-12-15",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "III-1",
         "printed_date": "1989-12-15",
@@ -72,7 +72,7 @@
         "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
       },
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "III-1 deletes BU and adds MM on one sheet dated 1989-12-15; the tree's 1989-12-05 is the M49 date"
     },
     {
@@ -144,9 +144,9 @@
     {
       "alpha_4": "DDDE",
       "alpha_2": "DD",
-      "current": "1990-10-03",
+      "current": "1990-10-30",
       "candidate": "1990-10-30",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "III-13",
         "printed_date": "1990-10-30",
@@ -162,7 +162,7 @@
         "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
       },
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "III-13 deletes DD on a sheet dated 1990-10-30; 1990-10-03 is the date of reunification (M49)"
     },
     {
@@ -242,9 +242,9 @@
     {
       "alpha_4": "HVBF",
       "alpha_2": "HV",
-      "current": "1984-08-04",
+      "current": "1984-11-30",
       "candidate": "1984-11-30",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "No. 26",
         "printed_date": "1984-11-30",
@@ -260,15 +260,15 @@
         "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
       },
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "No. 26 changes HV to BF on a sheet dated 1984-11-30; 1984-08-04 is the date of the renaming (M49)"
     },
     {
       "alpha_4": "JTUM",
       "alpha_2": "JT",
-      "current": "1986-01-01",
+      "current": "1986-07-14",
       "candidate": "1986-07-14",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "No. 38",
         "printed_date": "1986-07-14",
@@ -284,15 +284,15 @@
         "date": "1986-01-01",
         "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
       },
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "No. 38 deletes JT; it prints Date 1986-05-05 (decided) and issued 1986-07-14"
     },
     {
       "alpha_4": "MIUM",
       "alpha_2": "MI",
-      "current": "1986-01-01",
+      "current": "1986-07-14",
       "candidate": "1986-07-14",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "No. 39",
         "printed_date": "1986-07-14",
@@ -308,7 +308,7 @@
         "date": "1986-01-01",
         "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
       },
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "No. 39 deletes MI; it prints Date 1986-05-05 (decided) and published 1986-07-14"
     },
     {
@@ -354,9 +354,9 @@
     {
       "alpha_4": "NTHH",
       "alpha_2": "NT",
-      "current": "1993-07-01",
+      "current": "1993-07-12",
       "candidate": "1993-07-12",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "III-46",
         "printed_date": "1993-07-12",
@@ -372,15 +372,15 @@
         "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
       },
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "III-46 deletes NT on a sheet dated 1993-07-12"
     },
     {
       "alpha_4": "PCHH",
       "alpha_2": "PC",
-      "current": "1986-11-03",
+      "current": "1986-07-14",
       "candidate": "1986-07-14",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "No. 36",
         "printed_date": "1986-07-14",
@@ -396,15 +396,15 @@
         "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
       },
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "No. 36 deletes PC; it prints Date 1986-05-05 (decided) and issued 1986-07-14; 1986-11-03 is the M49 event date"
     },
     {
       "alpha_4": "PUUM",
       "alpha_2": "PU",
-      "current": null,
+      "current": "1986-05-05",
       "candidate": "1986-05-05",
-      "class": "lead_only",
+      "class": "iso_primary",
       "document": {
         "number": "No. 41",
         "printed_date": "1986-05-05",
@@ -417,7 +417,7 @@
       "decided": null,
       "event": null,
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "No. 41 deletes PU and prints one date, 1986-05-05, with no issued line on either side; a sheet with one date is dated by it (sheets No. 36 to 40 of the same series print issued 1986-07-14)"
     },
     {
@@ -540,9 +540,9 @@
     {
       "alpha_4": "WKUM",
       "alpha_2": "WK",
-      "current": "1986-01-01",
+      "current": "1986-07-14",
       "candidate": "1986-07-14",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "No. 40",
         "printed_date": "1986-07-14",
@@ -558,7 +558,7 @@
         "date": "1986-01-01",
         "source": "the year of the ISO 3166-3 validity period on the entry's OBP page, written as 1 January"
       },
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "No. 40 deletes WK; it prints Date 1986-05-05 (decided) and issued 1986-07-14"
     },
     {
@@ -609,9 +609,9 @@
     {
       "alpha_4": "ZRCD",
       "alpha_2": "ZR",
-      "current": "1997-05-17",
+      "current": "1997-07-14",
       "candidate": "1997-07-14",
-      "class": "inference",
+      "class": "iso_primary",
       "document": {
         "number": "IV-2",
         "printed_date": "1997-07-14",
@@ -627,7 +627,7 @@
         "source": "UN M49 (the entry's note: source unstats.un.org/unsd/methodology/m49)"
       },
       "inference": null,
-      "verdict": "conflict",
+      "verdict": "adopted",
       "reading": "IV-2 changes ZR to CD and deletes ZAIRE on a sheet dated 1997-07-14; 1997-05-17 is the M49 event date"
     }
   ]

@@ -77,9 +77,10 @@ test("activeOn('1990-01-01'): 277 keys, 177 true, 51 false, 49 null", () => {
   const n = (v) => vals.filter((x) => x === v).length;
   // CS (withdrawn) is dated 2003-07-23 by Newsletter V-8: false on 1990-01-01.
   // NU is quarantined (Newsletter V-4 renames Niue in 2002): null, not false.
-  // PU and FX (v1.14.0) have no withdrawal date: null.
+  // FX (v1.14.0) has no withdrawal date: null. PU is withdrawn 1986-05-05 by
+  // Newsletter No. 41 (v1.15.0): false.
   // RU, CZ and SK are dated by series III newsletters (1992, 1993): false.
-  assert.deepEqual([n(true), n(false), n(null)], [177, 51, 49]);
+  assert.deepEqual([n(true), n(false), n(null)], [177, 52, 48]);
   for (const [code, v] of Object.entries(r)) {
     assert.equal(v, reg.isActiveOn(code, "1990-01-01"), code);
   }

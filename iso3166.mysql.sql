@@ -342,7 +342,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('BU', 'BUR', '104', 'Burma', 'withdrawn', 1, NULL, NULL, 'South-eastern Asia', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/
-ISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)', '2026-09-23', '1989-12-05', 'MM', NULL, NULL, NULL, NULL, NULL, 'BUMM', 'transitionally-reserved');
+ISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)
+withdrawal_date before v1.15.0: 1989-12-05', '2026-09-23', '1989-12-15', 'MM', NULL, NULL, NULL, NULL, NULL, 'BUMM', 'transitionally-reserved');
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('BV', 'BVT', '074', 'Bouvet Island', 'officially-assigned', 0, 'Bouvet Island', 'Americas', 'Latin America and the Caribbean', 'South America', '47', '.bv', 'nor', NULL, 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:BV
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:BV
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -550,7 +551,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1993-06-15', '2004-05-01:', '2004-05-01:', NULL, '2004-05-01:', NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('DD', 'DDR', '278', 'German Democratic Republic', 'withdrawn', 1, NULL, NULL, 'Western Europe', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/
-name before v1.14.0: East Germany', '2026-09-23', '1990-10-03', 'DE', NULL, NULL, NULL, NULL, NULL, 'DDDE', NULL);
+name before v1.14.0: East Germany
+withdrawal_date before v1.15.0: 1990-10-03', '2026-09-23', '1990-10-30', 'DE', NULL, NULL, NULL, NULL, NULL, 'DDDE', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('DE', 'DEU', '276', 'Germany', 'officially-assigned', 1, 'Federal Republic of Germany', 'Europe', 'Western Europe', NULL, '49', '.de', 'deu', 'AT|BE|CH|CZ|DK|FR|LU|NL|PL', 'currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:DE
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
 borders source: https://www.cia.gov/the-world-factbook/countries/DE/
@@ -934,7 +936,8 @@ languages source: https://www.cia.gov/the-world-factbook/countries/HU/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', '2004-05-01:', '2004-05-01:', NULL, '2004-05-01:', NULL, NULL);
-INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('HV', 'HVO', '854', 'Upper Volta', 'withdrawn', 1, NULL, NULL, 'Western Africa', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/', '2026-09-23', '1984-08-04', 'BF', NULL, NULL, NULL, NULL, NULL, 'HVBF', NULL);
+INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('HV', 'HVO', '854', 'Upper Volta', 'withdrawn', 1, NULL, NULL, 'Western Africa', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/
+withdrawal_date before v1.15.0: 1984-08-04', '2026-09-23', '1984-11-30', 'BF', NULL, NULL, NULL, NULL, NULL, 'HVBF', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('ID', 'IDN', '360', 'Indonesia', 'officially-assigned', 1, 'Indonesia', 'Asia', 'South-eastern Asia', NULL, '62', '.id', 'ind', 'MY|PG|TL', 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ID
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ID
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1050,7 +1053,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source
 official_name source: https://www.iso.org/obp/ui/#iso:code:3166:JP', '2026-10-21', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('JT', 'JTN', '396', 'Johnston Island', 'withdrawn', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'source: https://www.iso.org/obp/ui/#iso:code:3166:JT
-numeric before v1.14.0: 000', '2026-09-23', '1986-01-01', NULL, NULL, NULL, NULL, NULL, NULL, 'JTUM', NULL);
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-01-01', '2026-09-23', '1986-07-14', NULL, NULL, NULL, NULL, NULL, NULL, 'JTUM', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('KE', 'KEN', '404', 'Kenya', 'officially-assigned', 1, 'Republic of Kenya', 'Africa', 'Sub-Saharan Africa', 'Eastern Africa', '254', '.ke', 'eng|swa', 'ET|SO|SS|TZ|UG', 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:KE
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:KE
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1293,7 +1297,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1986-07-14', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('MI', 'MID', '488', 'Midway Islands', 'withdrawn', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'source: https://www.iso.org/obp/ui/#iso:code:3166:MI
-numeric before v1.14.0: 000', '2026-09-23', '1986-01-01', NULL, NULL, NULL, NULL, NULL, NULL, 'MIUM', NULL);
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-01-01', '2026-09-23', '1986-07-14', NULL, NULL, NULL, NULL, NULL, NULL, 'MIUM', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('MK', 'MKD', '807', 'North Macedonia', 'officially-assigned', 1, 'Republic of North Macedonia', 'Europe', 'Southern Europe', NULL, '389', '.mk', 'mkd', 'AL|BG|GR|RS|XK', 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:MK
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:MK
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1519,7 +1524,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('NT', 'NTZ', '536', 'Neutral Zone', 'withdrawn', 0, NULL, NULL, 'Western Asia', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/
 ISO 3166-1 status: Transitionally reserved. Reserved from 1993-07 to 2043-07. (https://www.iso.org/obp/ui/#iso:code:3166:NT)
-numeric before v1.14.0: 000', '2026-09-23', '1993-07-01', NULL, NULL, NULL, NULL, NULL, NULL, 'NTHH', 'transitionally-reserved');
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1993-07-01', '2026-09-23', '1993-07-12', NULL, NULL, NULL, NULL, NULL, NULL, 'NTHH', 'transitionally-reserved');
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('NU', 'NIU', '570', 'Niue', 'officially-assigned', 0, 'Niue', 'Oceania', 'Polynesia', NULL, '683', '.nu', 'eng|niu', NULL, 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:NU
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:NU
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1554,7 +1560,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('PC', 'PCI', '582', 'Pacific Islands (Trust Territory)', 'withdrawn', 0, NULL, NULL, 'Micronesia', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/
-numeric before v1.14.0: 000', '2026-09-23', '1986-11-03', 'FM|MH|MP|PW', NULL, NULL, NULL, NULL, NULL, 'PCHH', NULL);
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-11-03', '2026-09-23', '1986-07-14', 'FM|MH|MP|PW', NULL, NULL, NULL, NULL, NULL, 'PCHH', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('PE', 'PER', '604', 'Peru', 'officially-assigned', 1, 'Republic of Peru', 'Americas', 'Latin America and the Caribbean', 'South America', '51', '.pe', 'aym|que|spa', 'BO|BR|CL|CO|EC', 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:PE
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:PE
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1647,7 +1654,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', '1986-01-01:', '1994-01-01:', '1999-01-01:', '1986-01-01:', NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('PU', 'PUS', '849', 'United States Miscellaneous Pacific Islands', 'withdrawn', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'source: ISO Online Browsing Platform, ISO 3166-3 entry PUUM (formerly used)
 ISO 3166-3: United States Miscellaneous Pacific Islands are now part of the entry for US Minor Outlying Islands (UM, UMI, 581).
-independent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories', '2026-11-25', NULL, 'UM', NULL, NULL, NULL, NULL, NULL, 'PUUM', NULL);
+independent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories
+withdrawal_date before v1.15.0: null', '2026-11-25', '1986-05-05', 'UM', NULL, NULL, NULL, NULL, NULL, 'PUUM', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('PW', 'PLW', '585', 'Palau', 'officially-assigned', 1, 'Republic of Palau', 'Oceania', 'Micronesia', NULL, '680', '.pw', 'eng|pau', NULL, 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:PW
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:PW
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -2157,7 +2165,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('WK', 'WAK', '872', 'Wake Island', 'withdrawn', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'source: https://www.iso.org/obp/ui/#iso:code:3166:WK
-numeric before v1.14.0: 000', '2026-09-23', '1986-01-01', NULL, NULL, NULL, NULL, NULL, NULL, 'WKUM', NULL);
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-01-01', '2026-09-23', '1986-07-14', NULL, NULL, NULL, NULL, NULL, NULL, 'WKUM', NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('WS', 'WSM', '882', 'Samoa', 'officially-assigned', 1, 'Independent State of Samoa', 'Oceania', 'Polynesia', NULL, '685', '.ws', 'eng|smo', NULL, 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:WS
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:WS
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -2209,7 +2218,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source', '2026-09-23', NULL, NULL, '1974-09-15', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('ZR', 'ZAR', '180', 'Zaire', 'withdrawn', 1, NULL, NULL, 'Middle Africa', NULL, NULL, NULL, NULL, NULL, 'source: https://unstats.un.org/unsd/methodology/m49/
-ISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)', '2026-09-23', '1997-05-17', 'CD', NULL, NULL, NULL, NULL, NULL, 'ZRCD', 'transitionally-reserved');
+ISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)
+withdrawal_date before v1.15.0: 1997-05-17', '2026-09-23', '1997-07-14', 'CD', NULL, NULL, NULL, NULL, NULL, 'ZRCD', 'transitionally-reserved');
 INSERT INTO countries (alpha_2, alpha_3, numeric_code, name, status, independent, official_name, region, subregion, intermediate_region, calling_codes, tlds, languages, borders, note, last_verified, withdrawal_date, replaced_by, introduced, eu_membership, eea_membership, eurozone_membership, customs_union, alpha_4, reservation) VALUES ('ZW', 'ZWE', '716', 'Zimbabwe', 'officially-assigned', 1, 'Republic of Zimbabwe', 'Africa', 'Sub-Saharan Africa', 'Eastern Africa', '263', '.zw', 'eng|nde|sna', 'BW|MZ|ZA|ZM', 'official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ZW
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ZW
 calling_codes source: https://www.itu.int/oth/T02020000E8/en

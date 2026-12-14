@@ -293,7 +293,7 @@ const DerivedQueries = {
    *   currencyAt("DE", "2000-01-01") // ["EUR"]
    *   currencyAt("DE", "1970-01-01") // null (before introduced)
    *   currencyAt("DD", "1990-01-01") // ["EUR"] (successor's currency)
-   *   currencyAt("DD", "1990-10-04") // null (after withdrawal)
+   *   currencyAt("DD", "1990-10-31") // null (after withdrawal)
    *   currencyAt("BJ", "2000-01-01") // null (introduced is null)
    *
    * See docs/QUERIES.md, "Query 7".

@@ -61,8 +61,8 @@ func TestDerivedQueriesWorkedExamples(t *testing.T) {
 	} else {
 		eq("CurrencyAt(DD,1990)", c, []string{"EUR"})
 	}
-	if _, ok := r.CurrencyAt("DD", "1990-10-04"); ok {
-		t.Error("CurrencyAt(DD,1990-10-04) must be unknown (after withdrawal)")
+	if _, ok := r.CurrencyAt("DD", "1990-10-31"); ok {
+		t.Error("CurrencyAt(DD,1990-10-31) must be unknown (after withdrawal)")
 	}
 	if _, ok := r.CurrencyAt("BJ", "2000-01-01"); ok {
 		t.Error("CurrencyAt(BJ) must be unknown (introduced is null)")
@@ -102,10 +102,11 @@ func TestActiveOn1990(t *testing.T) {
 	}
 	// CS (withdrawn) is dated 2003-07-23 by Newsletter V-8: false on 1990-01-01.
 	// NU is quarantined (Newsletter V-4 renames Niue in 2002): unknown, not false.
-	// PU and FX (v1.14.0) have no withdrawal date: unknown.
+	// FX (v1.14.0) has no withdrawal date: unknown. PU is withdrawn 1986-05-05
+	// by Newsletter No. 41 (v1.15.0): false.
 	// RU, CZ and SK are dated by series III newsletters (1992, 1993): false.
-	if yes != 177 || no != 51 || unknown != 49 {
-		t.Errorf("true/false/unknown = %d/%d/%d, want 177/51/49", yes, no, unknown)
+	if yes != 177 || no != 52 || unknown != 48 {
+		t.Errorf("true/false/unknown = %d/%d/%d, want 177/52/48", yes, no, unknown)
 	}
 	if _, err := r.ActiveOn("1990-13-01"); err == nil {
 		t.Error("malformed date must return an error")

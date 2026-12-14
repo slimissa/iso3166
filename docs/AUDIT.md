@@ -66,6 +66,7 @@ Tools that modify the registry.
 | `enrich_official_name.py` | yes | yes | yes |
 | `enrich_withdrawn.py` | yes | yes | yes |
 | `enrich_independent.py` | yes | yes | no |
+| `build_withdrawal_dates.py` | no (`check_withdrawal_evidence.py` checks the result) | via the checker | via the checker |
 
 ## Category D — Release helpers
 

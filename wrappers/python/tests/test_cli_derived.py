@@ -62,7 +62,7 @@ def test_calling_code_for_and_currency_at():
     assert _run("calling-code-for", "+44 20 7946 0958").stdout.split() == ["GB", "GG", "IM", "JE"]
     assert _run("calling-code-for", "+999 123").returncode == 1
     assert _run("currency-at", "DE", "2000-01-01").stdout == "EUR\n"   # current currency
-    dd = _run("currency-at", "DD", "1990-10-04")
+    dd = _run("currency-at", "DD", "1990-10-31")
     assert dd.returncode == 4 and dd.stdout == ""   # after withdrawal: unknown
     assert _run("currency-at", "BJ", "2000-01-01").returncode == 4   # introduced is null
     assert _run("currency-at", "ZZ", "2000-01-01").returncode == 1   # not found

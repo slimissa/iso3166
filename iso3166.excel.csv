@@ -286,7 +286,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1974-09-15,,,,,,
 BU,BUR,104,Burma,withdrawn,true,,,South-eastern Asia,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
-ISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)",2026-09-23,1989-12-05,MM,,,,,,BUMM,transitionally-reserved
+ISO 3166-1 status: Transitionally reserved. Reserved from 1989-12 to 2039-12. (https://www.iso.org/obp/ui/#iso:code:3166:BU)
+withdrawal_date before v1.15.0: 1989-12-05",2026-09-23,1989-12-15,MM,,,,,,BUMM,transitionally-reserved
 BV,BVT,074,Bouvet Island,officially-assigned,false,Bouvet Island,Americas,Latin America and the Caribbean,South America,NOK,47,.bv,nor,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:BV
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:BV
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -494,7 +495,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1993-06-15,2004-05-01:,2004-05-01:,,2004-05-01:,,
 DD,DDR,278,German Democratic Republic,withdrawn,true,,,Western Europe,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
-name before v1.14.0: East Germany",2026-09-23,1990-10-03,DE,,,,,,DDDE,
+name before v1.14.0: East Germany
+withdrawal_date before v1.15.0: 1990-10-03",2026-09-23,1990-10-30,DE,,,,,,DDDE,
 DE,DEU,276,Germany,officially-assigned,true,Federal Republic of Germany,Europe,Western Europe,,EUR,49,.de,deu,AT|BE|CH|CZ|DK|FR|LU|NL|PL,"currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:DE
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
 borders source: https://www.cia.gov/the-world-factbook/countries/DE/
@@ -878,7 +880,8 @@ languages source: https://www.cia.gov/the-world-factbook/countries/HU/
 tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1974-09-15,2004-05-01:,2004-05-01:,,2004-05-01:,,
-HV,HVO,854,Upper Volta,withdrawn,true,,,Western Africa,,,,,,,source: https://unstats.un.org/unsd/methodology/m49/,2026-09-23,1984-08-04,BF,,,,,,HVBF,
+HV,HVO,854,Upper Volta,withdrawn,true,,,Western Africa,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
+withdrawal_date before v1.15.0: 1984-08-04",2026-09-23,1984-11-30,BF,,,,,,HVBF,
 ID,IDN,360,Indonesia,officially-assigned,true,Indonesia,Asia,South-eastern Asia,,IDR,62,.id,ind,MY|PG|TL,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ID
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ID
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -994,7 +997,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source
 official_name source: https://www.iso.org/obp/ui/#iso:code:3166:JP",2026-10-21,,,1974-09-15,,,,,,
 JT,JTN,396,Johnston Island,withdrawn,false,,,,,,,,,,"source: https://www.iso.org/obp/ui/#iso:code:3166:JT
-numeric before v1.14.0: 000",2026-09-23,1986-01-01,,,,,,,JTUM,
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-01-01",2026-09-23,1986-07-14,,,,,,,JTUM,
 KE,KEN,404,Kenya,officially-assigned,true,Republic of Kenya,Africa,Sub-Saharan Africa,Eastern Africa,KES,254,.ke,eng|swa,ET|SO|SS|TZ|UG,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:KE
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:KE
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1237,7 +1241,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1986-07-14,,,,,,
 MI,MID,488,Midway Islands,withdrawn,false,,,,,,,,,,"source: https://www.iso.org/obp/ui/#iso:code:3166:MI
-numeric before v1.14.0: 000",2026-09-23,1986-01-01,,,,,,,MIUM,
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-01-01",2026-09-23,1986-07-14,,,,,,,MIUM,
 MK,MKD,807,North Macedonia,officially-assigned,true,Republic of North Macedonia,Europe,Southern Europe,,MKD,389,.mk,mkd,AL|BG|GR|RS|XK,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:MK
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:MK
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1463,7 +1468,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1974-09-15,,,,,,
 NT,NTZ,536,Neutral Zone,withdrawn,false,,,Western Asia,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
 ISO 3166-1 status: Transitionally reserved. Reserved from 1993-07 to 2043-07. (https://www.iso.org/obp/ui/#iso:code:3166:NT)
-numeric before v1.14.0: 000",2026-09-23,1993-07-01,,,,,,,NTHH,transitionally-reserved
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1993-07-01",2026-09-23,1993-07-12,,,,,,,NTHH,transitionally-reserved
 NU,NIU,570,Niue,officially-assigned,false,Niue,Oceania,Polynesia,,NZD,683,.nu,eng|niu,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:NU
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:NU
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1498,7 +1504,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1974-09-15,,,,,,
 PC,PCI,582,Pacific Islands (Trust Territory),withdrawn,false,,,Micronesia,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
-numeric before v1.14.0: 000",2026-09-23,1986-11-03,FM|MH|MP|PW,,,,,,PCHH,
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-11-03",2026-09-23,1986-07-14,FM|MH|MP|PW,,,,,,PCHH,
 PE,PER,604,Peru,officially-assigned,true,Republic of Peru,Americas,Latin America and the Caribbean,South America,PEN,51,.pe,aym|que|spa,BO|BR|CL|CO|EC,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:PE
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:PE
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -1591,7 +1598,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1974-09-15,1986-01-01:,1994-01-01:,1999-01-01:,1986-01-01:,,
 PU,PUS,849,United States Miscellaneous Pacific Islands,withdrawn,false,,,,,,,,,,"source: ISO Online Browsing Platform, ISO 3166-3 entry PUUM (formerly used)
 ISO 3166-3: United States Miscellaneous Pacific Islands are now part of the entry for US Minor Outlying Islands (UM, UMI, 581).
-independent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories",2026-11-25,,UM,,,,,,PUUM,
+independent: not stated by ISO; false because the United States Miscellaneous Pacific Islands are United States territories
+withdrawal_date before v1.15.0: null",2026-11-25,1986-05-05,UM,,,,,,PUUM,
 PW,PLW,585,Palau,officially-assigned,true,Republic of Palau,Oceania,Micronesia,,USD,680,.pw,eng|pau,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:PW
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:PW
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -2101,7 +2109,8 @@ tlds source: https://www.iana.org/domains/root/db
 subregion source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,,,,,,,
 WK,WAK,872,Wake Island,withdrawn,false,,,,,,,,,,"source: https://www.iso.org/obp/ui/#iso:code:3166:WK
-numeric before v1.14.0: 000",2026-09-23,1986-01-01,,,,,,,WKUM,
+numeric before v1.14.0: 000
+withdrawal_date before v1.15.0: 1986-01-01",2026-09-23,1986-07-14,,,,,,,WKUM,
 WS,WSM,882,Samoa,officially-assigned,true,Independent State of Samoa,Oceania,Polynesia,,WST,685,.ws,eng|smo,,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:WS
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:WS
 calling_codes source: https://www.itu.int/oth/T02020000E8/en
@@ -2153,7 +2162,8 @@ subregion source: https://unstats.un.org/unsd/methodology/m49/
 intermediate_region source: https://unstats.un.org/unsd/methodology/m49/
 # per-field sources reconstructed from enrich_field.py templates on 2026-10-20; pre-v1.7.2 notes kept only the last source",2026-09-23,,,1974-09-15,,,,,,
 ZR,ZAR,180,Zaire,withdrawn,true,,,Middle Africa,,,,,,,"source: https://unstats.un.org/unsd/methodology/m49/
-ISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)",2026-09-23,1997-05-17,CD,,,,,,ZRCD,transitionally-reserved
+ISO 3166-1 status: Transitionally reserved. Reserved from 1997-07 to 2047-07. (https://www.iso.org/obp/ui/#iso:code:3166:ZR)
+withdrawal_date before v1.15.0: 1997-05-17",2026-09-23,1997-07-14,CD,,,,,,ZRCD,transitionally-reserved
 ZW,ZWE,716,Zimbabwe,officially-assigned,true,Republic of Zimbabwe,Africa,Sub-Saharan Africa,Eastern Africa,ZWG,263,.zw,eng|nde|sna,BW|MZ|ZA|ZM,"official_name source: https://www.iso.org/obp/ui/#iso:code:3166:ZW
 currency_codes source: https://www.iso.org/obp/ui/#iso:code:3166:ZW
 calling_codes source: https://www.itu.int/oth/T02020000E8/en

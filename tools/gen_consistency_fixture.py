@@ -281,14 +281,15 @@ def active_on_case(reg: dict[str, Any]) -> dict[str, Any]:
         return w["introduced"] <= date
 
     codes = sorted(set(act) | set(wd))
-    allc = {"true": 177, "false": 51, "null": 49}
+    allc = {"true": 177, "false": 52, "null": 48}
     actc = {"true": 169, "false": 36, "null": 47}
     spot = {"DE": True, "US": True, "DD": True, "SU": True, "YU": True,
             "CS": False, "AN": True, "BU": False, "BJ": None, "CZ": False,
             "RU": False, "NU": None, "XK": None, "AI": None, "SK": False,
-            # v1.14.0: PU and FX have no withdrawal date (unknown); GE, BQ
-            # and BY resolve to their active entry.
-            "PU": None, "FX": None, "GE": False, "BQ": False, "BY": None}
+            # v1.14.0: FX has no withdrawal date (unknown); GE, BQ and BY
+            # resolve to their active entry. v1.15.0: PU is withdrawn
+            # 1986-05-05 (Newsletter No. 41), so false in 1990.
+            "PU": False, "FX": None, "GE": False, "BQ": False, "BY": None}
 
     def tally(cs):
         t = {"true": 0, "false": 0, "null": 0}
@@ -307,7 +308,7 @@ def active_on_case(reg: dict[str, Any]) -> dict[str, Any]:
             "277 keys = 252 active + the 25 withdrawn codes that are not "
             "also active (AI, BQ, BY, GE and SK: the active entry wins). "
             "null is unknown, not false: 47 active entries have no "
-            "introduced date, and PU and FX no withdrawal date, on "
+            "introduced date, and FX no withdrawal date, on "
             "1990-01-01. Every surface must return the same object."
         ),
         "date": date,
@@ -418,8 +419,9 @@ def derived_queries_case(reg: dict[str, Any]) -> dict[str, Any]:
         ('predecessors', ['BQ'], ['AN']),
         ('succession_path', ['AN', 'BQ'], ['AN', 'BQ']),
         ('succession_path', ['AN', 'AQ'], None),
-        # PU and FX: no withdrawal date on their ISO pages, so unknown.
-        ('is_active_on', ['PU', '1980-01-01'], None),
+        # FX: no withdrawal date on its ISO page, so unknown. v1.15.0: PU is
+        # withdrawn 1986-05-05 by Newsletter No. 41, so 1980 is inside it.
+        ('is_active_on', ['PU', '1980-01-01'], True),
         ('is_active_on', ['FX', '1995-01-01'], None),
         ('is_active_on', ['FX', '2025-01-01'], None),
         ('predecessors', ['UM'], ['PU']),
@@ -443,8 +445,10 @@ def derived_queries_case(reg: dict[str, Any]) -> dict[str, Any]:
         ('currency_at', ['AQ', '2000-01-01'], None),
         ('currency_at', ['EU', '2000-01-01'], None),
         ('currency_at', ['DD', '1990-01-01'], ['EUR']),
-        ('currency_at', ['DD', '1990-10-03'], ['EUR']),
-        ('currency_at', ['DD', '1990-10-04'], None),
+        # v1.15.0: DD is withdrawn 1990-10-30 (Newsletter III-13), not
+        # 1990-10-03: the withdrawal date itself counts, the next day not.
+        ('currency_at', ['DD', '1990-10-30'], ['EUR']),
+        ('currency_at', ['DD', '1990-10-31'], None),
         ('currency_at', ['DD', '1991-01-01'], None),
         ('currency_at', ['YU', '2003-07-23'], ['EUR', 'RSD']),
         ('currency_at', ['YU', '2004-01-01'], None),
@@ -463,7 +467,7 @@ def derived_queries_case(reg: dict[str, Any]) -> dict[str, Any]:
         ('is_active_on', ['DE', '1970-01-01'], False),
         ('is_active_on', ['BJ', '2000-01-01'], None),
         ('is_active_on', ['DD', '1990-01-01'], True),
-        ('is_active_on', ['DD', '1990-10-04'], False),
+        ('is_active_on', ['DD', '1990-10-31'], False),
         ('is_active_on', ['YU', '2010-01-01'], False),
         ('is_active_on', ['ZZ', '2000-01-01'], False),
         ('is_active_on', ['EU', '2000-01-01'], None),

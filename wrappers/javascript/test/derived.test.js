@@ -35,7 +35,7 @@ test("callingCodeFor, currencyAt, regionCountries", () => {
   assert.deepEqual([...reg.currencyAt("DE", "2000-01-01")], ["EUR"]);
   assert.equal(reg.currencyAt("DE", "1970-01-01"), null);
   assert.deepEqual([...reg.currencyAt("DD", "1990-01-01")], ["EUR"]);
-  assert.equal(reg.currencyAt("DD", "1990-10-04"), null);
+  assert.equal(reg.currencyAt("DD", "1990-10-31"), null);
   assert.equal(reg.currencyAt("BJ", "2000-01-01"), null);
   assert.deepEqual(
     [...reg.regionCountries("Europe", "Western Europe")],

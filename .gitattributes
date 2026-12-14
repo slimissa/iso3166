@@ -7,7 +7,9 @@
 *.py    text eol=lf
 *.sql   text eol=lf
 *.csv   text eol=lf
-*.tsv   text eol=lf
+# A TSV row whose last field is empty ends in a tab: data, not a whitespace
+# error, so `git diff --check` does not flag it.
+*.tsv   text eol=lf whitespace=-blank-at-eol
 *.toml  text eol=lf
 *.sh    text eol=lf
 *.go    text eol=lf

@@ -1207,7 +1207,8 @@ mod tests {
         let count = |v: Option<bool>| m.values().filter(|x| **x == v).count();
         // CS (withdrawn) is dated 2003-07-23 by Newsletter V-8: false on 1990-01-01.
         // NU is quarantined (Newsletter V-4 renames Niue in 2002): None, not Some(false).
-        assert_eq!((count(Some(true)), count(Some(false)), count(None)), (177, 51, 49));
+        // PU is withdrawn 1986-05-05 by Newsletter No. 41 (v1.15.0): Some(false).
+        assert_eq!((count(Some(true)), count(Some(false)), count(None)), (177, 52, 48));
         for (code, v) in &m {
             assert_eq!(*v, r.is_active_on(code, "1990-01-01").unwrap(), "{}", code);
         }
@@ -1310,7 +1311,7 @@ mod tests {
         assert_eq!(r.currency_at("DE", "2000-01-01").unwrap(), ["EUR"]);
         assert!(r.currency_at("DE", "1970-01-01").is_none());
         assert_eq!(r.currency_at("DD", "1990-01-01").unwrap(), ["EUR"]);
-        assert!(r.currency_at("DD", "1990-10-04").is_none());
+        assert!(r.currency_at("DD", "1990-10-31").is_none());
         assert!(r.currency_at("BJ", "2000-01-01").is_none());
         assert!(r.currency_at("DE", "2000-13-01").is_none());
         assert_eq!(

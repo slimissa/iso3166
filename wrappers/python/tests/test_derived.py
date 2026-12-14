@@ -56,7 +56,7 @@ def test_currency_at(reg):
     assert reg.currency_at("DE", "2000-01-01") == ["EUR"]   # current currency
     assert reg.currency_at("DE", "1970-01-01") is None      # before introduced
     assert reg.currency_at("DD", "1990-01-01") == ["EUR"]   # successor's currency
-    assert reg.currency_at("DD", "1990-10-04") is None      # after withdrawal
+    assert reg.currency_at("DD", "1990-10-31") is None      # after withdrawal (1990-10-30)
     assert reg.currency_at("BJ", "2000-01-01") is None      # introduced is null
     assert reg.currency_at("DE", "2000-13-01") is None
 
@@ -85,7 +85,8 @@ def test_active_on_1990_counts_and_the_none_trap(reg):
     n = lambda v: sum(1 for x in r.values() if x is v)  # noqa: E731
     # CS (withdrawn) is dated 2003-07-23 by Newsletter V-8, so it is False on 1990-01-01.
     # NU is quarantined (Newsletter V-4 renames Niue in 2002), so it is None, not False.
-    assert (n(True), n(False), n(None)) == (177, 51, 49)
+    # PU is withdrawn 1986-05-05 by Newsletter No. 41 (v1.15.0), so it is False.
+    assert (n(True), n(False), n(None)) == (177, 52, 48)
     act = {e.alpha_2 for e in reg.all_active()}
     a = {c: v for c, v in r.items() if c in act}
     assert len(a) == 252
