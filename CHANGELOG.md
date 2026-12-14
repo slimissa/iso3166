@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Three statements the v1.15.0 tree still made from before v1.14.2 or v1.15.0, found by the v1.15.0 session and left out of its scope:
+  - `docs/PROVENANCE.md`, the `introduced` rows of the Sources and Current sources tables: they said 14 active codes and `CS` came from ISO documents and 1 code from Wikipedia. Since v1.14.2 ISO documents date 44 active codes and `CS` (30 newsletters of 1984 to 1997, 8 and `CS` of series V, 6 from the Online Browsing Platform), and Wikipedia dates none. The ISO/TC 46 documents page joins the source column.
+  - `tools/build_introduced_snapshot.py`: the `MM` quarantine reason quoted BU's withdrawal date as 1989-12-05; since v1.15.0 it is 1989-12-15 (Newsletter III-1). Text only: the reason is not written to any output, and `--check` reproduces the snapshot unchanged.
+  - `docs/AUDIT.md`, Category B: no row for `check_introduced_evidence.py`, which runs in CI and in the gate.
+
 ## [1.15.0] — 2026-12-14
 
 `withdrawal_date` follows the rule `introduced` follows: the printed date of the ISO document that deletes the code, read on the page image, with decision and event dates recorded beside it and never adopted. Ten withdrawn entries change; a ledger, a checker, a builder and a succession invariant come with them. `released_at` is now null in every tagged tree.

@@ -88,7 +88,7 @@ QUARANTINE = {
     "LT": ("likely", "post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition"),
     "LV": ("likely", "post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition"),
     "MD": ("likely", "2008-03-31 is a change newsletter; Moldova added ~1992"),
-    "MM": ("confirmed", "successor of BU, withdrawn 1989-12-05 (tree)"),
+    "MM": ("confirmed", "successor of BU, withdrawn 1989-12-15 (tree; Newsletter III-1)"),
     "NU": ("confirmed", "2002-05-20 is a change newsletter: ISO 3166-1 Newsletter V-4 (2002-05-20) renames Niue, so NU predates it"),
     "RU": ("likely", "post-Soviet state; SU withdrawn 1992-08-30 (tree); code cannot be in 1974 edition"),
     "SH": ("likely", "2010-02-22 is a change newsletter; Saint Helena predates it"),
