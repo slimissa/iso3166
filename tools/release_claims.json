@@ -2646,6 +2646,18 @@
     {
       "file": "tests/test_succession_invariant.py",
       "contains": "def test_every_same_document_boundary_coincides():"
+    },
+    {
+      "file": "tools/build_withdrawal_dates.py",
+      "contains": "NOTE_PREFIX = \"withdrawal_date before v1.15.0: \""
+    },
+    {
+      "file": "tests/test_readme_withdrawal_counts.py",
+      "contains": "def test_the_section_7_paragraph():"
+    },
+    {
+      "file": "iso3166.json",
+      "contains": "withdrawal_date before v1.15.0: 1990-10-03"
     }
   ]
 }

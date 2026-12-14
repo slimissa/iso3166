@@ -8,6 +8,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+`withdrawal_date` follows the rule `introduced` follows: the printed date of the ISO document that deletes the code, read on the page image, with decision and event dates recorded beside it and never adopted. Ten withdrawn entries change; a ledger, a checker, a builder and a succession invariant come with them. `released_at` is now null in every tagged tree.
+
+Consumer impact: data change for withdrawn entries only. Ten `withdrawal_date` values change (one was null), so `is_active_on`, `active_on` and `currency_at` answer differently for those codes around the old and new dates (for example `DD` on 1990-10-15 is now active; `PU` in 1990 is now `false`, not unknown). No consumer reads `withdrawal_date`, measured at each consumer's `origin/main` (Rule 30): ISO 4217 at `f125a81` reads only the withdrawn rows' `alpha_2`, ISO 10383 at `db454bc` and Exchange Calendar at `dafefdf` do not read the withdrawn list.
+
+### Changed
+
+- **`withdrawal_date` is the printed issue date of the ISO document that deletes the code** ([`docs/decisions/withdrawal-date.md`](docs/decisions/withdrawal-date.md), superseding the v1.0.0 "ISO 3166-3 date" line and complementing Decision 3 of `withdrawn-alpha4.md`). A "Date" printed beside an "issued" or "published" line is recorded as `decided`; an event date (UN M49) as `event`; a month, a year or an unreadable digit sets nothing. Ten values change, through `tools/build_withdrawal_dates.py --apply`, the old value kept in the entry's `note` ("withdrawal_date before v1.15.0: …") and in the ledger:
+  - `BU` 1989-12-05 → 1989-12-15 (Newsletter III-1)
+  - `DD` 1990-10-03 → 1990-10-30 (Newsletter III-13)
+  - `HV` 1984-08-04 → 1984-11-30 (Newsletter No. 26)
+  - `JT` 1986-01-01 → 1986-07-14 (Newsletter No. 38, issued; Date 1986-05-05 is `decided`)
+  - `MI` 1986-01-01 → 1986-07-14 (Newsletter No. 39, published; Date 1986-05-05 is `decided`)
+  - `NT` 1993-07-01 → 1993-07-12 (Newsletter III-46)
+  - `PC` 1986-11-03 → 1986-07-14 (Newsletter No. 36, issued; Date 1986-05-05 is `decided`)
+  - `PU` null → 1986-05-05 (Newsletter No. 41, which prints one date and no issued line on either side; a sheet with one date is dated by it)
+  - `WK` 1986-01-01 → 1986-07-14 (Newsletter No. 40, issued; Date 1986-05-05 is `decided`)
+  - `ZR` 1997-05-17 → 1997-07-14 (Newsletter IV-2)
+- Unchanged and why: `AN`, `CS`, `TP`, `YU` already equal their newsletter (VI-8, V-12, V-5, V-8); `YD` (III-7 c prints 1990-03-14 on its English side and 1990-08-14 on its French side) and `SU` (III-37's month digit is written over, 03 or 08) are not adopted; `CT`, `NQ` (a year in ISO 3166/MA 201), `GE`, `PZ` (a month in the ISO Bulletin of April 1980) and `FX` (a validity period of years in ISO 3166-3 Info-Service I-2) give no full date; `BY` was renamed, not deleted (III-19); `AI`, `BQ`, `DY`, `FQ`, `NH`, `RH`, `SK` and `VD` have no deleting document in the archive.
+- The consistency fixture, `docs/QUERIES.md` (E72, E95, E96, E114 and the prose), the wrapper tests and the historical-entity-resolution example follow the new dates: `active_on("1990-01-01")` is 177 true, 52 false, 48 null (was 51 and 49; `PU` is now `false`), and the `DD` examples move to 1990-10-30 (inclusive) and 1990-10-31.
+- `.gitattributes`: a TSV row whose last field is empty ends in a tab, which is data; `git diff --check` no longer flags it.
+- README (the `DD` sample, the field reference, coverage, Section 7 and its known gaps), `docs/PROVENANCE.md` (`withdrawal_date` source line), `docs/WITHDRAWN.md` (regenerated), `docs/AUDIT.md`, the decision index (11 decisions, 3 records, 1 draft) and the test counts (root 635, total 971) follow; `registry_release.json` is regenerated.
+
+### Added
+
+- `tools/withdrawal_evidence.json`: one row per withdrawn entry, keyed by `alpha_4`, with the value, the candidate, the `class` (`iso_primary` 14, `inference` 12, `lead_only` 4), the `document` (number, printed date, title, file name, sha256, locator), `decided`, `event`, the `verdict` (adopted 14, unconfirmed 15, conflict 1) and a one-line `reading` of the page. The documents are cited by their file in the maintainer's archive of 2026-11-30 and its sha256; none is committed.
+- `tools/check_withdrawal_evidence.py` in CI (`check-snapshots`) and in the release gate (36 checks): one row per withdrawn entry, `adopted` only with `iso_primary` and a document hash, the adopted date equal to the printed date and to `iso3166.json`, a decision date never adopted, and the succession invariant: when one ISO document dates a withdrawn entry and its successor, `withdrawal_date` equals the successor's `introduced` (7 such boundaries: `BU`/`MM`, `CS`/`RS`, `CS`/`ME`, `HV`/`BF`, `TP`/`TL`, `YU`/`CS`, `ZR`/`CD`).
+- `tools/build_withdrawal_dates.py`: the one way a `withdrawal_date` changes (`--apply`); it reproduces the committed registry byte for byte.
+- A generated section "Succession boundaries" in `docs/withdrawn-completeness.md` (written by `tools/gen_withdrawn_doc.py`, checked by its `--check`): every boundary not dated by one document. One gap remains between two ISO-dated ends: `PU` 1986-05-05 (No. 41) → `UM` 1986-07-14 (No. 37), 70 days.
+- Tests (root suite 635, was 593): `tests/test_registry_release_tagged_null.py`, `tests/test_check_withdrawal_evidence.py`, `tests/test_build_withdrawal_dates.py`, `tests/test_succession_invariant.py`, `tests/test_readme_withdrawal_counts.py`, and the pin of the Rule 26 amendment.
+
+### Fixed
+
+- `released_at` is null in every tagged tree. `tools/gen_registry_release.py`'s write mode kept any stamped value, so each release's step 2 carried the previous release's tag date into the tree it tagged. It now keeps a stamp only for the version it was made for, and the step-2 gate runs `--check --release`, which requires null. `docs/RELEASE_PATTERN.md` amends Rule 26 ("A stamp belongs to the release it was made for"), with its receipt in `docs/README-AUDIT-NOTES.md`. The tags are not moved; each tagged tree below holds the wrong date in `released_at` (it should be null), and the right date, the tag's own, is the one the verification-report commit after it stamps:
+
+  | Tag | Tagged tree | `released_at` there (wrong) | Tag date (right) |
+  |-----|-------------|-----------------------------|------------------|
+  | v1.12.8 | `71488a4` | 2026-11-16 | 2026-11-20 |
+  | v1.12.9 | `ec1cf17` | 2026-11-20 | 2026-11-21 |
+  | v1.12.10 | `01bea0d` | 2026-11-21 | 2026-11-22 |
+  | v1.12.11 | `8217fb1` | 2026-11-22 | 2026-11-22 |
+  | v1.12.12 | `907ab4d` | 2026-11-22 | 2026-11-23 |
+  | v1.12.13 | `1c171de` | 2026-11-23 | 2026-11-23 |
+  | v1.12.14 | `15c55d0` | 2026-11-23 | 2026-11-24 |
+  | v1.13.0 | `19e0fb2` | 2026-11-24 | 2026-11-26 |
+  | v1.14.0 | `6292b58` | 2026-11-26 | 2026-11-27 |
+  | v1.14.1 | `8b031ff` | 2026-11-27 | 2026-11-29 |
+  | v1.14.2 | `49be06a` | 2026-11-29 | 2026-12-06 |
+  | v1.14.3 | `63da2ed` | 2026-12-06 | 2026-12-07 |
+  | v1.14.4 | `9f37401` | 2026-12-07 | 2026-12-08 |
+  | v1.14.5 | `95b020a` | 2026-12-08 | 2026-12-08 |
+
 ## [1.14.5] — 2026-12-08
 
 Security policy, decision index, documentation of the vendored ISO 4217 snapshot, the `introduced` counts brought to the tree, and a release that checks its interpreter and never reports a check that could not run as a stale artifact.
