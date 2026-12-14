@@ -1,12 +1,12 @@
 {
   "registry": "iso3166",
-  "version": "1.14.5",
+  "version": "1.15.0",
   "format_version": "1.0.0",
   "schema_version": "1.1.0",
-  "released": "2026-12-08",
-  "released_at": "2026-12-08",
+  "released": "2026-12-14",
+  "released_at": null,
   "commit": null,
-  "tag": "v1.14.5",
+  "tag": "v1.15.0",
   "tag_object": null,
   "distribution": "source-only",
   "source": {
@@ -19,7 +19,7 @@
       "path": "iso3166.json",
       "layer": "curated",
       "bytes": 418243,
-      "sha256": "a868447a86e526db17dcd7c32fbc7e20f035cdf3eb1f11793d5142e99a599bdc"
+      "sha256": "e85f2d26cb9c34b8152070c520b0396c03ecddd1877c45551fbc6bbfd50c5105"
     },
     {
       "path": "schema.json",
@@ -31,25 +31,25 @@
       "path": "iso3166.sql",
       "layer": "raw",
       "bytes": 342671,
-      "sha256": "9df7d42d9786c83e58b410999cf884bbc27ac88a7eeec4896524440ce93d3eaf"
+      "sha256": "3447dd4892ef31effc4e510cb8ab5cb53ca37e71e449bfbf15f9d51fd355afd9"
     },
     {
       "path": "iso3166.postgresql.sql",
       "layer": "raw",
       "bytes": 342674,
-      "sha256": "4ab4df6db94663ced41522405857f2b5f70cb614cdb02713597baae7dee077fd"
+      "sha256": "25646ca9276190eb39eb0d1ecfbbd377df085ec894bedbe731102feee2f213e5"
     },
     {
       "path": "iso3166.mysql.sql",
       "layer": "raw",
       "bytes": 341890,
-      "sha256": "69c75cfad7bf8ecaf47f5f97a8db0e20e4fef271b4cf049efe37ffab9d5d2b9a"
+      "sha256": "6d1e55fc781728f2d2c9920b28eb57345e723a7d2dcddcbe9d1d467646de97b0"
     },
     {
       "path": "iso3166.sqlite.sql",
       "layer": "raw",
       "bytes": 341538,
-      "sha256": "d351ade879427f89c8be86abf7c3095719f70a0fae81bea67aac4bfe0f08a3f1"
+      "sha256": "f90e24408b7cd257925eab3da626d2ab6087055d9efab031ab13ea24c04ed4cd"
     },
     {
       "path": "iso3166.csv",
@@ -79,37 +79,37 @@
       "path": "iso3166.parquet",
       "layer": "raw",
       "bytes": 44754,
-      "sha256": "ef9132127bc5e3adefd5d4655e47b6e91ac48594185a7642b186a5ea486a82b6"
+      "sha256": "e55309f231ec91eb53ddb89c0e229b6338043a2243059c31780e73e989b172e3"
     },
     {
       "path": "countries_by_region.parquet",
       "layer": "aggregated",
       "bytes": 3450,
-      "sha256": "76543b7b69f884c299cf873dbb46142b8c5d8c9f6af44b70039de2167f6cd983"
+      "sha256": "9d272731221bb9309aa0bb8cb3a2b6bc3f87234d88cf107ef8013e3750559395"
     },
     {
       "path": "wrappers/python/iso3166/iso3166.json",
       "layer": "bundled",
       "bytes": 418243,
-      "sha256": "a868447a86e526db17dcd7c32fbc7e20f035cdf3eb1f11793d5142e99a599bdc"
+      "sha256": "e85f2d26cb9c34b8152070c520b0396c03ecddd1877c45551fbc6bbfd50c5105"
     },
     {
       "path": "wrappers/javascript/iso3166.json",
       "layer": "bundled",
       "bytes": 418243,
-      "sha256": "a868447a86e526db17dcd7c32fbc7e20f035cdf3eb1f11793d5142e99a599bdc"
+      "sha256": "e85f2d26cb9c34b8152070c520b0396c03ecddd1877c45551fbc6bbfd50c5105"
     },
     {
       "path": "wrappers/go/iso3166.json",
       "layer": "bundled",
       "bytes": 418243,
-      "sha256": "a868447a86e526db17dcd7c32fbc7e20f035cdf3eb1f11793d5142e99a599bdc"
+      "sha256": "e85f2d26cb9c34b8152070c520b0396c03ecddd1877c45551fbc6bbfd50c5105"
     },
     {
       "path": "wrappers/rust/iso3166.json",
       "layer": "bundled",
       "bytes": 418243,
-      "sha256": "a868447a86e526db17dcd7c32fbc7e20f035cdf3eb1f11793d5142e99a599bdc"
+      "sha256": "e85f2d26cb9c34b8152070c520b0396c03ecddd1877c45551fbc6bbfd50c5105"
     }
   ],
   "counts": {
@@ -127,7 +127,7 @@
       "total": 971
     },
     "gates": 36,
-    "claims": 14
+    "claims": 13
   },
   "vendors": [
     {
