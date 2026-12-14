@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] — 2026-12-14
+
 `withdrawal_date` follows the rule `introduced` follows: the printed date of the ISO document that deletes the code, read on the page image, with decision and event dates recorded beside it and never adopted. Ten withdrawn entries change; a ledger, a checker, a builder and a succession invariant come with them. `released_at` is now null in every tagged tree.
 
 Consumer impact: data change for withdrawn entries only. Ten `withdrawal_date` values change (one was null), so `is_active_on`, `active_on` and `currency_at` answer differently for those codes around the old and new dates (for example `DD` on 1990-10-15 is now active; `PU` in 1990 is now `false`, not unknown). No consumer reads `withdrawal_date`, measured at each consumer's `origin/main` (Rule 30): ISO 4217 at `f125a81` reads only the withdrawn rows' `alpha_2`, ISO 10383 at `db454bc` and Exchange Calendar at `dafefdf` do not read the withdrawn list.

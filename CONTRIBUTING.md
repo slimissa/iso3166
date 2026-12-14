@@ -216,7 +216,7 @@ local package; without it the wrapper tests fail.
 
 ## CI
 
-As of v1.14, every push to `main` runs 23 jobs:
+As of v1.15, every push to `main` runs 23 jobs:
 
 - `validate-json` — seven-layer validator + ground-truth verify, on a
   matrix of Ubuntu × Python versions.
