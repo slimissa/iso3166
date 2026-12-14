@@ -36,6 +36,9 @@ NOT_CHANGED_BY_A_BUMP = {
     "iso3166.european.csv": "the CSV exports carry no version",
     "iso3166.tsv": "the CSV exports carry no version",
     "tests/cross_language_consistency.json": "the fixture carries no version",
+    "docs/withdrawn-completeness.md": (
+        "gen_withdrawn_doc.py writes only its generated succession section, "
+        "which carries no version"),
     "wrappers/rust/Cargo.lock": (
         "written by `cargo build` in step 1, which this test does not run (no "
         "Rust toolchain or network needed); test_cargo_lock_holds_the_crate_version "

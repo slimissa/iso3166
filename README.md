@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 961 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 966 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1002,7 +1002,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (625 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (630 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1017,12 +1017,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 625 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 630 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **961** |
+| **Total** | | **966** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1266,6 +1266,7 @@ iso3166/
     test_check_introduced_evidence.py       # The ledger rules, one negative case each; the 161 LIST_1974 dates are inference
     test_check_withdrawal_evidence.py       # The withdrawal ledger rules, one negative case each; YD and SU are not adopted
     test_build_withdrawal_dates.py          # The builder reproduces the committed registry byte for byte; only adopted rows change; old value in the note
+    test_succession_invariant.py            # One ISO document dates both ends of a succession: withdrawal_date = successor introduced; the generated boundary table
     test_changelog_dates.py                 # A released CHANGELOG heading reads '## [x.y.z] — YYYY-MM-DD' with a real date
     test_check_release_diff.py              # check_release_diff.py allows only version and date changes after a bump
     test_club_ranges.py                     # validate.py rejects overlapping, touching and misordered club ranges
@@ -1369,7 +1370,7 @@ iso3166/
     gen_iso4217_list_one.py                 # Generate tests/iso4217_list_one.json from SIX's ISO 4217 List One XML (--check)
     gen_iso4217_snapshot.py                 # Generate iso4217_snapshot.json from an ISO 4217 registry file (--check --source PATH, or --check --at-tag: fetch the vendored tag; --check --at-latest: content drift at the latest tag, advisory)
     gen_state_doc.py                        # Generate docs/STATE.md
-    gen_withdrawn_doc.py                    # Generate docs/WITHDRAWN.md (--check)
+    gen_withdrawn_doc.py                    # Generate docs/WITHDRAWN.md and the succession section of docs/withdrawn-completeness.md (--check)
     iana_tld_snapshot.json                  # Snapshot: IANA ccTLDs (248)
     independent_snapshot.json               # Snapshot: ISO OBP `independent` extract
     introduced_snapshot.json                # Snapshot: `introduced` dates and null_reasons

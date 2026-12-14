@@ -2,13 +2,16 @@
 """
 tools/gen_withdrawn_doc.py
 
-Generate docs/WITHDRAWN.md from iso3166.json.
+Generate docs/WITHDRAWN.md from iso3166.json, and the section "Succession
+boundaries" of docs/withdrawn-completeness.md (between its two markers; the
+rest of that dated report is hand-written) from iso3166.json and the two
+evidence ledgers (v1.15.0).
 
 Usage:
     python3 tools/gen_withdrawn_doc.py
     python3 tools/gen_withdrawn_doc.py --check
 
---check exits 1 if the committed doc differs from a fresh generation, and
+--check exits 1 if either committed text differs from a fresh generation, and
 2 when the registry cannot be read: nothing was compared (v1.14.5).
 """
 from __future__ import annotations
@@ -31,6 +34,15 @@ if not (PROJECT_ROOT / "iso3166.json").is_file():
 
 REGISTRY = PROJECT_ROOT / "iso3166.json"
 OUTPUT = PROJECT_ROOT / "docs/WITHDRAWN.md"
+# v1.15.0: the generated section "Succession boundaries" of the dated report
+# docs/withdrawn-completeness.md, between the two markers below. Everything
+# outside the markers is hand-written and never touched.
+COMPLETENESS = PROJECT_ROOT / "docs/withdrawn-completeness.md"
+TARGETS = (OUTPUT, COMPLETENESS)
+WITHDRAWAL_LEDGER = PROJECT_ROOT / "tools/withdrawal_evidence.json"
+INTRODUCED_LEDGER = PROJECT_ROOT / "tools/introduced_evidence.json"
+BEGIN = "<!-- BEGIN generated: succession boundaries (tools/gen_withdrawn_doc.py) -->"
+END = "<!-- END generated: succession boundaries -->"
 
 
 class FatalError(SystemExit):
@@ -120,6 +132,83 @@ def build(reg: dict) -> str:
     return "\n".join(lines)
 
 
+def _evidence(row: dict | None, number_key: str) -> str:
+    """'adopted, No. 26' / 'inference' / 'lead_only': what a date rests on."""
+    if not row:
+        return "no ledger row"
+    doc = row.get(number_key)
+    if row.get("verdict") == "adopted" and isinstance(doc, dict):
+        return f"adopted, {doc.get('number') or doc.get('title', 'ISO document')[:40]}"
+    return row.get("class") or "?"
+
+
+def succession_section(reg: dict, withdrawal_rows: list, introduced_rows: list) -> str:
+    """The generated body of "Succession boundaries" in withdrawn-completeness.md."""
+    from datetime import date
+
+    active = {e["alpha_2"]: e for e in reg["countries"]["active"]}
+    withdrawn = reg["countries"]["withdrawn"]
+    by_a2 = {e["alpha_2"]: e for e in withdrawn}
+    wled = {r["alpha_4"]: r for r in withdrawal_rows}
+    iled = {r["code"]: r for r in introduced_rows}
+    rows, same, coincide, unknown = [], 0, 0, []
+    for e in sorted(withdrawn, key=lambda x: x["alpha_2"]):
+        for s in e.get("replaced_by") or []:
+            succ = active.get(s) or by_a2.get(s) or {}
+            end, start = e.get("withdrawal_date"), succ.get("introduced")
+            wrow, irow = wled.get(e.get("alpha_4")), iled.get(s)
+            if not end or not start:
+                unknown.append(f"{e['alpha_2']} → {s}")
+                continue
+            days = (date.fromisoformat(start) - date.fromisoformat(end)).days
+            wnum = ((wrow or {}).get("document") or {}).get("number")
+            inum = ((irow or {}).get("doc") or {}).get("number")
+            if days == 0:
+                if (wrow or {}).get("verdict") == "adopted" and (irow or {}).get("verdict") == "adopted" \
+                        and wnum and wnum == inum:
+                    same += 1
+                else:
+                    coincide += 1
+                continue
+            what = f"gap of {days} days" if days > 0 else f"overlap of {-days} days"
+            rows.append(f"| `{e['alpha_2']}` → `{s}` | {end} ({_evidence(wrow, 'document')}) | "
+                        f"{start} ({_evidence(irow, 'doc')}) | {what} |")
+    lines = [
+        BEGIN,
+        "",
+        "Generated from `iso3166.json`, `tools/withdrawal_evidence.json` and",
+        "`tools/introduced_evidence.json`; regenerate with",
+        "`python3 tools/gen_withdrawn_doc.py`. For each withdrawn entry and each",
+        "`replaced_by` successor, the withdrawn code's last day (`withdrawal_date`)",
+        "against the successor's first (`introduced`). A gap is days with neither",
+        "code active, an overlap days with both. Each date says what it rests on:",
+        "`adopted` and the ISO document, or the ledger class of a kept value.",
+        "",
+        f"{same} boundaries coincide because one ISO document dates both ends (the",
+        "succession invariant, checked by `tools/check_withdrawal_evidence.py`);",
+        f"{coincide} coincide on dates from different documents. The rest:",
+        "",
+        "| Withdrawn → successor | `withdrawal_date` | Successor `introduced` | Boundary |",
+        "|-----------------------|-------------------|------------------------|----------|",
+        *rows,
+        "",
+        "An overlap whose successor rests on the 1974 list is an existing code that",
+        "took the withdrawn entry in (a merger), not an error. The boundary is",
+        f"unknown, because one end is null, for: {', '.join(unknown)}.",
+        "",
+        END,
+    ]
+    return "\n".join(lines)
+
+
+def completeness_text(current: str, section: str) -> str:
+    if current.count(BEGIN) != 1 or current.count(END) != 1:
+        raise FatalError(f"{COMPLETENESS}: the succession markers are missing or repeated")
+    head, rest = current.split(BEGIN, 1)
+    _, tail = rest.split(END, 1)
+    return head + section + tail
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--registry", type=Path, default=REGISTRY)
@@ -132,12 +221,27 @@ def main() -> int:
         print(f"error: cannot read {args.registry}: {exc}", file=sys.stderr)
         return 2
     text = build(reg)
+    try:
+        wrows = json.loads(WITHDRAWAL_LEDGER.read_text(encoding="utf-8"))["rows"]
+        irows = json.loads(INTRODUCED_LEDGER.read_text(encoding="utf-8"))["rows"]
+        current = COMPLETENESS.read_text(encoding="utf-8")
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"error: cannot read the ledgers or {COMPLETENESS}: {exc}", file=sys.stderr)
+        return 2
+    completeness = completeness_text(current, succession_section(reg, wrows, irows))
 
     if args.check:
-        if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == text:
+        stale = []
+        if not (OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == text):
+            stale.append(OUTPUT)
+        if current != completeness:
+            stale.append(COMPLETENESS)
+        if not stale:
             print(f"{OUTPUT}: OK")
+            print(f"{COMPLETENESS} (succession boundaries): OK")
             return 0
-        print(f"{OUTPUT}: STALE", file=sys.stderr)
+        for path in stale:
+            print(f"{path}: STALE", file=sys.stderr)
         print("Regenerate with: python3 tools/gen_withdrawn_doc.py",
               file=sys.stderr)
         return 1
@@ -145,6 +249,9 @@ def main() -> int:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(text, encoding="utf-8")
     print(f"wrote {OUTPUT} ({len(text):,} chars, {text.count(chr(10))} lines)")
+    if completeness != current:
+        COMPLETENESS.write_text(completeness, encoding="utf-8")
+        print(f"wrote {COMPLETENESS} (succession boundaries)")
     return 0
 
 

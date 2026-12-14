@@ -310,3 +310,39 @@ withdrawal dates too, this table is the list to work from.
 | obp-3166-3/YDYE.html | `238621d66366b5a955482aeb3a9282f4c16cf1045bdea665abcf73c0d9ee1574` | verified |
 | obp-reserved/YU.html | `a48225f5f2c765351288d4e38f587a340bf4ff6d5ffd7e277ed2515f0fe1bd18` | verified |
 | obp-reserved/ZR.html | `5ff9cfe1780912c21c5ad464e7cd5816c6536e0ab864b7dee76e1273bd7b68bf` | verified |
+
+## Succession boundaries
+
+Since v1.15.0 `withdrawal_date` is the printed date of the ISO document
+that deletes the code ([`decisions/withdrawal-date.md`](decisions/withdrawal-date.md)).
+The section above is the report that led there and is kept as written on
+2026-11-30; this one is generated from the tree.
+
+<!-- BEGIN generated: succession boundaries (tools/gen_withdrawn_doc.py) -->
+
+Generated from `iso3166.json`, `tools/withdrawal_evidence.json` and
+`tools/introduced_evidence.json`; regenerate with
+`python3 tools/gen_withdrawn_doc.py`. For each withdrawn entry and each
+`replaced_by` successor, the withdrawn code's last day (`withdrawal_date`)
+against the successor's first (`introduced`). A gap is days with neither
+code active, an overlap days with both. Each date says what it rests on:
+`adopted` and the ISO document, or the ledger class of a kept value.
+
+7 boundaries coincide because one ISO document dates both ends (the
+succession invariant, checked by `tools/check_withdrawal_evidence.py`);
+7 coincide on dates from different documents. The rest:
+
+| Withdrawn → successor | `withdrawal_date` | Successor `introduced` | Boundary |
+|-----------------------|-------------------|------------------------|----------|
+| `DD` → `DE` | 1990-10-30 (adopted, III-13) | 1974-09-15 (inference) | overlap of 5889 days |
+| `PU` → `UM` | 1986-05-05 (adopted, No. 41) | 1986-07-14 (adopted, No. 37) | gap of 70 days |
+| `PZ` → `PA` | 1980-01-01 (inference) | 1974-09-15 (inference) | overlap of 1934 days |
+| `SK` → `IN` | 1975-05-16 (inference) | 1974-09-15 (inference) | overlap of 243 days |
+| `VD` → `VN` | 1976-07-02 (inference) | 1974-09-15 (inference) | overlap of 656 days |
+| `YD` → `YE` | 1990-05-22 (inference) | 1974-09-15 (inference) | overlap of 5728 days |
+
+An overlap whose successor rests on the 1974 list is an existing code that
+took the withdrawn entry in (a merger), not an error. The boundary is
+unknown, because one end is null, for: AI → DJ, BQ → AQ, CT → KI, DY → BJ, FQ → TF, FX → FR, GE → KI, GE → TV, NH → VU, NQ → AQ, RH → ZW.
+
+<!-- END generated: succession boundaries -->

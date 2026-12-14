@@ -22,6 +22,10 @@ Rules:
     `current`.
  6. Every date is YYYY-MM-DD or null; an adopted value is never the row's
     `decided` date.
+ 7. Succession: when a withdrawn row and a `replaced_by` successor are dated
+    by the same ISO document (the same document number in this ledger and
+    in tools/introduced_evidence.json, both adopted), `withdrawal_date`
+    equals the successor's `introduced`.
 
 ISO documents are not committed; the ledger cites them by number, printed
 date, file name and sha256.
@@ -77,6 +81,11 @@ def load(root: Path, rel: str) -> Any:
         raise InputError(f"{rel}: cannot read: {exc}") from exc
     except json.JSONDecodeError as exc:
         raise InputError(f"{rel}: invalid JSON: {exc}") from exc
+
+
+def doc_number(row: dict[str, Any]) -> str | None:
+    doc = row.get("doc") or row.get("document")
+    return doc.get("number") if isinstance(doc, dict) else None
 
 
 def document_problems(tag: str, doc: Any) -> list[str]:
@@ -156,11 +165,39 @@ def row_problems(row: Any, entry: dict[str, Any] | None) -> list[str]:
     return out
 
 
+def succession_problems(rows: list[dict[str, Any]], entries: dict[str, dict[str, Any]],
+                        introduced_rows: dict[str, dict[str, Any]],
+                        active: dict[str, dict[str, Any]]) -> list[str]:
+    """Rule 7: one document dates both ends of a succession."""
+    out = []
+    for row in rows:
+        if row.get("verdict") != "adopted":
+            continue
+        entry = entries.get(row.get("alpha_4"))
+        if entry is None:
+            continue
+        number = doc_number(row)
+        for succ in entry.get("replaced_by") or []:
+            irow = introduced_rows.get(succ)
+            if not irow or irow.get("verdict") != "adopted" or doc_number(irow) != number:
+                continue
+            introduced = (active.get(succ) or {}).get("introduced", irow.get("current"))
+            if introduced != row["current"]:
+                out.append(f"{row['alpha_4']}: withdrawn {row['current']} by {number}, but the "
+                           f"successor {succ} is introduced {introduced} by the same document")
+    return out
+
+
 def check(root: Path) -> list[str]:
     reg = load(root, "iso3166.json")
     ledger = load(root, LEDGER)
+    introduced = load(root, "tools/introduced_evidence.json")
     withdrawn = reg["countries"]["withdrawn"]
     entries = {e["alpha_4"]: e for e in withdrawn}
+    active = {e["alpha_2"]: e for e in reg["countries"]["active"]}
+    # A withdrawn successor (CS for YU) is dated by its own `introduced`.
+    for e in withdrawn:
+        active.setdefault(e["alpha_2"], e)
     rows = ledger.get("rows") if isinstance(ledger, dict) else None
     if not isinstance(rows, list):
         return [f"{LEDGER}: no 'rows' list"]
@@ -175,6 +212,9 @@ def check(root: Path) -> list[str]:
         problems.append(f"{LEDGER}: no row for {missing}")
     for row in rows:
         problems += row_problems(row, entries.get(row.get("alpha_4")) if isinstance(row, dict) else None)
+    if not problems:
+        irows = {r["code"]: r for r in introduced.get("rows", [])}
+        problems += succession_problems(rows, entries, irows, active)
     return problems
 
 
@@ -200,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     for r in rows:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     shown = ", ".join(f"{v} {counts.get(v, 0)}" for v in VERDICTS)
-    print(f"OK: {LEDGER}: {len(rows)} rows ({shown})")
+    print(f"OK: {LEDGER}: {len(rows)} rows ({shown}); succession invariant holds")
     return 0
 
 

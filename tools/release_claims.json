@@ -2634,6 +2634,18 @@
     {
       "file": "docs/decisions/withdrawal-date.md",
       "contains": "**`withdrawal_date` is the printed issue date of the ISO document that\n   deletes the code**"
+    },
+    {
+      "file": "tools/check_withdrawal_evidence.py",
+      "contains": "def succession_problems("
+    },
+    {
+      "file": "docs/withdrawn-completeness.md",
+      "contains": "<!-- BEGIN generated: succession boundaries (tools/gen_withdrawn_doc.py) -->"
+    },
+    {
+      "file": "tests/test_succession_invariant.py",
+      "contains": "def test_every_same_document_boundary_coincides():"
     }
   ]
 }
