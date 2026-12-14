@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 929 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 35 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 937 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.14.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1001,14 +1001,14 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 25 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 26 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 27 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 28 | `python3 -m pytest tests/ -v` | The root suite (593 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 28 | `python3 -m pytest tests/ -v` | The root suite (601 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 29 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 30 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 31 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
 | 32 | `bash tests/test_release_force.sh` | A regression in `release.sh --force` resume mode or in the gate's fail-closed behavior: 9 scenarios in a throwaway repository, two of them mutations that must be caught, two that refuse a commit on top of the release commit and an uncommitted regeneration |
 | 33 | `check_cross_language.sh --probe-list` | A wrapper that disagrees on a lookup of a code in `tools/cross_language_codes.txt` (US GB JP TW XK UK, the list CI probes) |
 | 34 | `cargo clippy --all-targets -- -D warnings` | A clippy warning in the Rust crate |
-| 35 | `gen_registry_release.py --check --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version |
+| 35 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; or a `released_at` that is not `null` in the tree about to be tagged |
 
 The gate is not the whole test surface. The JavaScript suite (`npm test`), the Go suite (`go test`) and the Rust suite (`cargo test`) run in CI only, in `wrapper-javascript`, `wrapper-go` and `wrapper-rust`. The full wrapper surface is gated by the CI check the release script waits for before tagging.
 
@@ -1016,12 +1016,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 593 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 601 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **929** |
+| **Total** | | **937** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1147,7 +1147,7 @@ One version number, held by eleven files. `tools/version_axes.json` lists them, 
 | 10 | `parquet-footer` | `iso3166.parquet` footer `iso3166.version` | A consumer holding only the Parquet can tell |
 | 11 | `registry-release-json` | `registry_release.json` `version` | The release manifest names the version it describes |
 
-`registry_release.json` carries two dates. `released` is the data update date (`meta.updated` of `iso3166.json`, set at the bump). `released_at` is the tag date: it is `null` in the tagged tree and `release.sh` stamps it in the verification-report commit after the tag, so `gen_registry_release.py --check` ignores its value (it must be `null` or a real date).
+`registry_release.json` carries two dates. `released` is the data update date (`meta.updated` of `iso3166.json`, set at the bump). `released_at` is the tag date: it is `null` in the tagged tree and `release.sh` stamps it in the verification-report commit after the tag, so `gen_registry_release.py --check` ignores its value (it must be `null` or a real date). The write mode keeps a stamp only for the version it was made for, and the step-2 gate (`--check --release`) requires `null`. Before v1.15.0 the write mode kept any stamp, so every tagged tree from v1.12.8 to v1.14.5 carries the previous tag's date; tags are not moved, and the date to trust is the one in the verification-report commit that follows each tag.
 
 Each site in `version_axes.json` carries `bumped` and, when it is true, the `bumper` that writes it. `release.sh` runs `check_version_consistency.py --bump VERSION`, which writes the seven sites with `bumped: true` (1, 2, 4 to 8), and then `--expect VERSION`, which asserts every site except those with `generated_by`. The other four are not bumped by hand: the changelog heading (3) is written before the release, the lockfile (9) is regenerated by `cargo build`, and the Parquet footer (10) and the manifest (11) follow from regeneration (`generated_by`). Add a site by adding it to `version_axes.json`: `tests/test_version_axes.py` fails if the README table, the checker output or the bump step disagree with it.
 
@@ -1287,6 +1287,7 @@ iso3166/
     test_version_axes.py                    # version_axes.json is the one list: checker, release.sh bump and README table follow it
     test_changelog_unreleased.py           # A CHANGELOG with [Unreleased] above the version heading passes both version checks
     test_registry_release_released_at.py    # released is the data date, released_at the tag date (stamped after the tag, ignored by --check)
+    test_registry_release_tagged_null.py    # released_at is null in every tagged tree: releases on different days and the same day; the 95b020a regression
     test_gen_registry_release.py            # registry_release.json matches the tree, validates, and lists 16 artifacts with matching SHA-256
     test_validate_require_schema.py         # validate.py --require-schema exits 2 without jsonschema
     test_validate_snapshot_value.py         # validate.py's snapshot-value layer fails on one wrong value in each of seven fields
@@ -1318,7 +1319,7 @@ iso3166/
     build_club_snapshots.py                 # Generate the four club snapshots and their meta files
     build_introduced_snapshot.py            # Generate introduced_snapshot.json: adopted ISO rows of the ledger, then the 1974 list and wikipedia_dates.json
     cadence.py                              # review_by = vendored_at + 1 cadence period (monthly, quarterly, yearly)
-    gen_registry_release.py                 # Writes registry_release.json; --check --version X.Y.Z compares it byte for byte
+    gen_registry_release.py                 # Writes registry_release.json; --check --version X.Y.Z compares it byte for byte; --release also requires released_at null
     check_cli_agreement.sh                  # The repo CLI and the packaged CLI print the same bytes for --raw
     check_cross_language.sh                 # Run a lookup through all four wrappers and diff the output
     check_doc_status.py                     # Status lines carry a recheck date that has not passed

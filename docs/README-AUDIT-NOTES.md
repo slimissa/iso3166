@@ -298,3 +298,18 @@ as `TOOL ERROR`, and preflight checks the interpreter and the gate's
 modules before anything runs Python. The rule is an amendment to
 "Every tool proves its own reachability" in `docs/RELEASE_PATTERN.md`,
 not a new number.
+
+### Rule 26 amendment — A stamp belongs to the release it was made for
+
+`tools/gen_registry_release.py`'s docstring said `released_at` is null in
+the tagged tree, and its write mode kept any stamped value. The
+verification-report commit of each release stamps the tag date; the next
+release's step 2 regenerated the manifest and kept it. The tagged trees
+show it: `49be06a` (v1.14.2) holds 2026-11-29, the date of v1.14.1;
+`63da2ed` (v1.14.3) 2026-12-06; `9f37401` (v1.14.4) 2026-12-07; `95b020a`
+(v1.14.5) 2026-12-08, the date of v1.14.4, which is also its own tag date,
+so v1.14.5's report commit changed nothing in the file and touched two
+files instead of three. The first stamped tree is v1.12.7's report commit;
+every tag from v1.12.8 to v1.14.5 carries the previous release's date. The
+tags are not moved. v1.15.0 keeps a stamp only for the same version, and
+the step-2 gate runs `--check --release`, which requires null.

@@ -2605,5 +2605,23 @@
       "file": "README.md",
       "contains": "| Root (Python) | `python3 -m pytest tests/ -q` | 593 |"
     }
+  ],
+  "1.15.0": [
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "**A stamp belongs to the release it was made for** (v1.15.0 amendment)."
+    },
+    {
+      "file": "docs/README-AUDIT-NOTES.md",
+      "contains": "### Rule 26 amendment \u2014 A stamp belongs to the release it was made for"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "gate python3 tools/gen_registry_release.py --check --release --version \"$VERSION\""
+    },
+    {
+      "file": "tests/test_registry_release_tagged_null.py",
+      "contains": "def test_regression_95b020a(tmp_path):"
+    }
   ]
 }

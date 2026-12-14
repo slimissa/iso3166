@@ -19,8 +19,15 @@ Fields (registry_release.schema.json is the contract):
                      midnight)
     released_at      the TAG date. null in the tagged tree. release.sh stamps
                      it (--stamp-released-at) in the verification-report
-                     commit, after the tag. Write mode keeps a stamped value;
-                     --check ignores it (it must be null or a valid date)
+                     commit, after the tag. Write mode keeps a stamped value
+                     only when the committed manifest is for the version being
+                     written; a manifest for another version (the previous
+                     release's stamp) gives null, so the next tagged tree
+                     cannot inherit it (v1.15.0; every tagged tree from
+                     v1.12.8 to v1.14.5 carried the previous tag's date).
+                     --check ignores the value (it must be null or a valid
+                     date); --check --release, the gate of release.sh step 2,
+                     requires null
     commit           null, by design: the file ships in the release commit
                      and cannot contain that commit's SHA
     tag              "v<version>"
@@ -38,10 +45,13 @@ Fields (registry_release.schema.json is the contract):
 Usage:
     python3 tools/gen_registry_release.py                       # write
     python3 tools/gen_registry_release.py --check --version X.Y.Z
+    python3 tools/gen_registry_release.py --check --release --version X.Y.Z
     python3 tools/gen_registry_release.py --stamp-released-at YYYY-MM-DD
 
 --check regenerates in memory and compares byte for byte with the committed
-file. --version X.Y.Z must equal VERSION.
+file. --version X.Y.Z must equal VERSION. --release (with --check) also
+requires released_at to be null: the tree about to be tagged carries no
+stamp.
 
 Exit codes:
     0  written / the committed file matches.
@@ -225,12 +235,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--stamp-released-at", metavar="YYYY-MM-DD",
                     help="Set released_at (the tag date) in the committed file. "
                          "Used by release.sh after the tag.")
+    ap.add_argument("--release", action="store_true",
+                    help="With --check: released_at must be null (the tree about to be "
+                         "tagged). Used by release.sh step 2.")
     ap.add_argument("--version", metavar="X.Y.Z",
                     help="The version the manifest is for; must equal VERSION.")
     ap.add_argument("--root", type=Path, default=PROJECT_ROOT, help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
     root = args.root.resolve()
     out = root / OUT_NAME
+    if args.release and not args.check:
+        print("error: --release needs --check", file=sys.stderr)
+        return 2
 
     if args.stamp_released_at is not None:
         if args.check:
@@ -265,8 +281,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     # released_at is the one field that is not a function of the tree: it is
-    # stamped after the tag. Write mode keeps it; --check ignores its value
-    # but requires it to be null or a real date.
+    # stamped after the tag. --check ignores its value but requires it to be
+    # null or a real date, and null with --release. Write mode keeps it only
+    # for the same version: a stamp belongs to the release it was made for.
     previous = committed_manifest(out)
     stamped = previous.get("released_at") if previous else None
     if stamped is not None and not valid_date(stamped):
@@ -274,6 +291,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"DRIFT: {OUT_NAME}: released_at {stamped!r} is not null or a "
                   "YYYY-MM-DD date", file=sys.stderr)
             return 1
+        stamped = None
+    if args.check and args.release and stamped is not None:
+        print(f"DRIFT: {OUT_NAME}: released_at is {stamped!r}; the tree a release "
+              "tags carries null (the stamp goes in the verification-report commit); "
+              "step 2 writes null once VERSION names the new release", file=sys.stderr)
+        return 1
+    if not args.check and (previous or {}).get("version") != version:
         stamped = None
     doc["released_at"] = stamped
     text = render(doc)

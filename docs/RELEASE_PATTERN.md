@@ -608,6 +608,22 @@ forgotten regeneration and a stale release. `docs/STATE.md` was also not
 regenerated, so its title version would have disagreed with VERSION after
 the bump. v1.9.1 adds both to step 2.
 
+**A stamp belongs to the release it was made for** (v1.15.0 amendment).
+A derived file that carries one value from outside the tree (a date
+stamped after the tag) must not carry it into the next release's
+regeneration. `registry_release.json`'s `released_at` is stamped in the
+verification-report commit; step 2 of the next release regenerates the
+manifest, and the write mode kept that stamp, so the next tag held the
+previous tag's date. The write mode now keeps `released_at` only when the
+committed manifest is for the version being written, and the step-2 gate
+runs `gen_registry_release.py --check --release`, which requires `null`.
+
+Reference: ISO 3166 v1.14.5. Every tagged tree from v1.12.8 to v1.14.5
+held the previous tag's date: `49be06a` (v1.14.2) 2026-11-29, `63da2ed`
+(v1.14.3) 2026-12-06, `9f37401` (v1.14.4) 2026-12-07, `95b020a`
+(v1.14.5) 2026-12-08. v1.14.5's report commit touched two files instead
+of three because the inherited stamp happened to equal the new one.
+
 ### 27. `set -euo pipefail` With `if ! cmd | grep` Is Broken
 
 Rule 27: under `set -o pipefail`, a check written as

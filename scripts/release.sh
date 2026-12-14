@@ -567,7 +567,7 @@ if [ "$DRY_RUN" = "0" ]; then
         gate bash tests/test_release_force.sh
         gate bash tools/check_cross_language.sh --probe-list
         gate bash -c 'cd wrappers/rust && cargo clippy --all-targets -- -D warnings'
-        gate python3 tools/gen_registry_release.py --check --version "$VERSION"
+        gate python3 tools/gen_registry_release.py --check --release --version "$VERSION"
     ) > "$GATE_LOG" 2>&1
     GATE_RC=$?
     set -e
@@ -822,7 +822,8 @@ if [ "$DRY_RUN" = "0" ]; then
         || die "could not write the verification report (no gate evidence recorded?)"
 
     # released_at is the tag date: written after the tag, in this commit, and
-    # ignored by `gen_registry_release.py --check` (the tagged tree has null).
+    # ignored by `gen_registry_release.py --check`. The tagged tree has null:
+    # step 2 writes null for a new version and its gate runs --check --release.
     python3 tools/gen_registry_release.py --stamp-released-at "$TODAY" \
         || die "could not stamp released_at in registry_release.json"
     python3 tools/gen_registry_release.py --check --version "$VERSION" \
