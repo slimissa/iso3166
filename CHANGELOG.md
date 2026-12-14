@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.1] — 2026-12-14
+
 ### Fixed
 
 - Three statements the v1.15.0 tree still made from before v1.14.2 or v1.15.0, found by the v1.15.0 session and left out of its scope:
