@@ -377,6 +377,14 @@ if ! python3 tools/check_version_consistency.py --released-heading "$VERSION" \
     fi
 fi
 # END release-date
+# BEGIN release-claims
+# The claims for the version being released must exist and hold before the
+# tree is touched. 2026-12-14: v1.15.1 had none; step 2 stopped on it after
+# step 1 had already bumped seven version sites.
+python3 tools/check_release_claims.py "$VERSION" > /dev/null \
+    || die "tools/release_claims.json: the claims for $VERSION are missing or fail; add or fix them before releasing (run: python3 tools/check_release_claims.py $VERSION)"
+echo "  release claims for $VERSION verified"
+# END release-claims
 
 # Current version must differ from target, unless --force.
 CURRENT_VERSION=$(cat VERSION)
