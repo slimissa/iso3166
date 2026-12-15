@@ -6,10 +6,10 @@ is the ledger [`tools/introduced_evidence.json`](../tools/introduced_evidence.js
 the rules are in [`decisions/introduced-evidence.md`](./decisions/introduced-evidence.md).
 This page groups the ledger's rows and adds what the ISO documents showed.
 
-Status as of v1.14.1 (recheck 2027-03-01), with the changes prepared for
-v1.14.2 under `[Unreleased]` in `CHANGELOG.md`. Sources read: the files of the
-"ISO 3166 Newsletters" list on the documents page of ISO/TC 46
-(<https://www.iso.org/committee/48750.html>), downloaded by the maintainer on
+Status as of v1.15.1 (recheck 2027-03-01), with the Maintenance Agency and
+INNORPI facts of 2026-12-15 under `[Unreleased]` in `CHANGELOG.md`. Sources
+read: the files of the "ISO 3166 Newsletters" list on the documents page of
+ISO/TC 46 (<https://www.iso.org/committee/48750.html>), downloaded by the maintainer on
 2026-11-30 and checked against their `SHA256SUMS` (151 files): the ISO
 Bulletin of April 1980 (English and French), the Country Code Newsletters of
 1983 (Nos. 5 and 10) and Nos. 25 to 49 (1984-1988), ISO 3166/MA 201 (August
@@ -31,11 +31,31 @@ no record of newsletters of series I to IV as files. The ISO 3166
 Maintenance Agency's documents page holds series III and IV (and the earlier
 sheets listed above). Old editions of ISO 3166 are obtained through the
 national member body, for Tunisia INNORPI, which also handles permission to
-cite them. What still waits, and what the recheck date allows three months
-for: Newsletter III-39 (no file carries that number; the sheet of 1992-09-30
-may be it, see below), Newsletters No. 1 to 24 (1974-1984; MA 201 names
-No. 3 of 1982 for AI and No. 8 of 1983 for TF), and the text of the 1974
-edition through INNORPI.
+cite them.
+
+The Maintenance Agency answered on 2026-12-01: its internal archives,
+historical newsletters included, are not available for consultation or
+distribution, so Newsletters No. 1 to 24 (1974-1984) will not arrive as
+documents. The Online Browsing Platform's change history does not reach
+before about 1997. The Agency offered to consult its records and give, per
+code, the relevant newsletter or edition where it can verify it.
+
+What still waits, and what the recheck date allows three months for:
+
+- **The Maintenance Agency**, asked on 2026-12-15 (narrowed list): AI
+  (Anguilla, said to be No. 3 of 1982) and TF (said to be No. 8 of 1983),
+  the newsletters of DJ, BJ, VU and ZW and of the deletions of AI (Afars and
+  Issas), DY, NH and RH, KG (III-32 was cancelled), which sheet is III-39
+  (perhaps the sheet of 1992-09-30, see below), the YD date of III-7 (the
+  English and French sides differ), the SU month of III-37 (overwritten
+  digit), and the full dates of the deletions of SK, VD, PZ, FQ, GE, CT and
+  NQ. Permission to cite the reply was asked in the same message. Whether an
+  emailed answer can adopt a date is not yet decided: today only an
+  `iso_primary` row with a document hash can (ADR
+  [introduced-evidence](decisions/introduced-evidence.md)).
+- **INNORPI**, asked on 2026-11-30: the 1974, 1981 and 1988 editions, and the
+  conditions to cite them by reference, number and date. No answer as of
+  2026-12-15.
 
 ## Where each value stands
 
@@ -224,9 +244,10 @@ only.
    Amendments 1 and 2 of 1977-08-01 and 1978-07-15), through INNORPI. It would
    confirm or refute the 161 dates of the 1974 list, and date the source-silent
    territories that were in it.
-2. **Newsletters No. 1 to 24 (1974-1984)**, for AI, TF, BJ, DJ, VU, ZW and
-   the deletions of the late 1970s; and **III-39**, if the 1992-09-30 sheet is
-   not it.
+2. **The Maintenance Agency's per-code answers** for what Newsletters No. 1
+   to 24 (1974-1984) held: AI, TF, BJ, DJ, VU, ZW and the deletions of the late
+   1970s; and **III-39**, if the 1992-09-30 sheet is not it. The newsletters
+   themselves are not distributed (2026-12-01).
 3. **Newsletters VI-1 and VI-8**, which would add a second document for BL,
    MF, BQ, CW and SX (both are in the 2026-11-30 download as text PDFs).
 

@@ -110,7 +110,8 @@ def expectations(n: dict[str, int]) -> dict[str, list[str]]:
             f"{n['obp']} by the Online Browsing Platform's change history",
             f"The other {n['list_1974']} dated codes rest on the maintainer-supplied 1974 list",
             "no date comes from Wikipedia",
-            "Still awaited: Newsletters No. 1 to 24 (1974–1984), Newsletter III-39"],
+            "historical newsletters (its reply of 2026-12-01)",
+            "INNORPI was asked on 2026-11-30"],
         "- `introduced` is null for": [f"null for {n['null']} active entries"],
         # Section 19, 20 and the FAQ
         "**Source discipline.**": [f"({n['list_1974']} of {n['dated']}; [Section 7]"],
