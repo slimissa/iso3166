@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.2] — 2026-12-15
+
 The Maintenance Agency's answer and the INNORPI request recorded where the registry says what is still awaited, and the release preflight checks the release claims before it touches the tree.
 
 Consumer impact: none. No data, generated output or wrapper changes; documentation, `scripts/release.sh` preflight and one test file.
