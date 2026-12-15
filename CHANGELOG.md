@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The Maintenance Agency's answer and the INNORPI request recorded where the registry says what is still awaited, and the release preflight checks the release claims before it touches the tree.
+
+Consumer impact: none. No data, generated output or wrapper changes; documentation, `scripts/release.sh` preflight and one test file.
+
+### Changed
+
+- `README.md` §7 and `docs/introduced-reconnaissance.md`: Newsletters No. 1 to 24 are no longer "awaited". The ISO 3166 Maintenance Agency answered on 2026-12-01 that its historical newsletters are not available for consultation or distribution, and offered to give, per code, the newsletter number and date where it can verify them; a narrowed request (20 codes and Newsletter III-39) was sent on 2026-12-15. INNORPI was asked on 2026-11-30 for the 1974, 1981 and 1988 editions and the conditions to cite them; no answer as of 2026-12-15. Whether an emailed answer can adopt a date is left open for the evidence ADR.
+- `scripts/release.sh` preflight runs `tools/check_release_claims.py` for the version being released, before step 1. On 2026-12-14 v1.15.1 had no claims: step 2 stopped on it after step 1 had bumped seven version sites, leaving a dirty tree. `tests/test_release_claims_preflight.py` (3 tests) runs the marked block on its own and pins that it comes before the bump; root suite 635 → 638, total 971 → 974.
+
 ## [1.15.1] — 2026-12-15
 
 ### Fixed
