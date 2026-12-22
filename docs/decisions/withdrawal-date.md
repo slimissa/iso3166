@@ -93,3 +93,24 @@ values it corrected; the old value is also the row's `event`.
   generated from the tree.
 - `withdrawal_date` is a publication date, as `introduced` is. A consumer
   that needs the event date reads the ledger's `event`.
+
+## Amendment (2026-12-22): the OBP change history corroborates, it never dates
+
+The ISO 3166 Maintenance Agency Secretariat wrote on 2026-12-15 that the
+Online Browsing Platform is the authoritative source for the maintained code
+data, but does not necessarily give the original newsletter number and issue
+date of a historical assignment or deletion: a code's change or validity date
+there should not automatically be treated as the publication date of the
+newsletter that recorded it. It also asked that the original newsletter or
+edition remain the primary citation, and that no unverified newsletter number
+or date be presented as confirmed by ISO.
+
+From this date:
+
+- **An OBP change-history entry never adopts a date.** It is kept as a
+  corroborating document (`more_docs`) of a row whose `doc` is the newsletter
+  or edition. Point 1 above no longer admits an OBP "Delete entry" as the deleting document. No adopted `withdrawal_date` rests on one: the 14 adopted rows of `tools/withdrawal_evidence.json` all cite a newsletter (checked 2026-12-22).
+- **Correspondence with ISO never adopts a date** (an e-mail of the
+  Maintenance Agency, Customer Care or an ISO member body). The registry cites
+  such a reply only for what it explains about procedure, by its date and the
+  sender's role, never as a confirmation of a number or a date.

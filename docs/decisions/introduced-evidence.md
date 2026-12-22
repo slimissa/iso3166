@@ -134,3 +134,27 @@ conclusion is recorded as `inference` and never adopted.
   assignment date.
 - Commit the ISO documents: rejected. They are ISO's copyrighted documents,
   and a sha256 with the URLs makes the reading checkable without a copy.
+
+## Amendment (2026-12-22): the OBP change history corroborates, it never dates
+
+The ISO 3166 Maintenance Agency Secretariat wrote on 2026-12-15 that the
+Online Browsing Platform is the authoritative source for the maintained code
+data, but does not necessarily give the original newsletter number and issue
+date of a historical assignment or deletion: a code's change or validity date
+there should not automatically be treated as the publication date of the
+newsletter that recorded it. It also asked that the original newsletter or
+edition remain the primary citation, and that no unverified newsletter number
+or date be presented as confirmed by ISO.
+
+From this date:
+
+- **An OBP change-history entry never adopts a date.** It is kept as a
+  corroborating document (`more_docs`) of a row whose `doc` is the newsletter
+  or edition. The six rows adopted from it until now (`BL`, `MF`, `BQ`, `CW`, `SX`, `SS`) now cite ISO 3166-1 Newsletters VI-1 (2007-09-21), VI-8 (2010-12-15) and VI-10 (2011-08-09), read on the page images; every date is unchanged (v1.15.3). The sections "OBP change history" above and the `iso_primary` row of the class table are read with this amendment.
+- **Correspondence with ISO never adopts a date** (an e-mail of the
+  Maintenance Agency, Customer Care or an ISO member body). The registry cites
+  such a reply only for what it explains about procedure, by its date and the
+  sender's role, never as a confirmation of a number or a date.
+- The questions sent to the Maintenance Agency on 2026-12-15 (AI, TF, DJ, BJ,
+  VU, ZW, KG, III-39, YD, SU and seven old deletions) stay open: its answer
+  declines to confirm any of them without the original records.
