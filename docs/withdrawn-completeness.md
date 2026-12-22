@@ -328,9 +328,9 @@ against the successor's first (`introduced`). A gap is days with neither
 code active, an overlap days with both. Each date says what it rests on:
 `adopted` and the ISO document, or the ledger class of a kept value.
 
-7 boundaries coincide because one ISO document dates both ends (the
+10 boundaries coincide because one ISO document dates both ends (the
 succession invariant, checked by `tools/check_withdrawal_evidence.py`);
-7 coincide on dates from different documents. The rest:
+4 coincide on dates from different documents. The rest:
 
 | Withdrawn → successor | `withdrawal_date` | Successor `introduced` | Boundary |
 |-----------------------|-------------------|------------------------|----------|

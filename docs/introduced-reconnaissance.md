@@ -6,8 +6,8 @@ is the ledger [`tools/introduced_evidence.json`](../tools/introduced_evidence.js
 the rules are in [`decisions/introduced-evidence.md`](./decisions/introduced-evidence.md).
 This page groups the ledger's rows and adds what the ISO documents showed.
 
-Status as of v1.15.1 (recheck 2027-03-01), with the Maintenance Agency and
-INNORPI facts of 2026-12-15 under `[Unreleased]` in `CHANGELOG.md`. Sources
+Status as of v1.15.2 (recheck 2027-03-01), with the Maintenance Agency's answer
+of 2026-12-15 under `[Unreleased]` in `CHANGELOG.md`. Sources
 read: the files of the "ISO 3166 Newsletters" list on the documents page of
 ISO/TC 46 (<https://www.iso.org/committee/48750.html>), downloaded by the maintainer on
 2026-11-30 and checked against their `SHA256SUMS` (151 files): the ISO
@@ -38,24 +38,37 @@ historical newsletters included, are not available for consultation or
 distribution, so Newsletters No. 1 to 24 (1974-1984) will not arrive as
 documents. The Online Browsing Platform's change history does not reach
 before about 1997. The Agency offered to consult its records and give, per
-code, the relevant newsletter or edition where it can verify it.
+code, the relevant newsletter or edition where it can verify it; asked, it
+declined on 2026-12-15 (below).
 
-What still waits, and what the recheck date allows three months for:
+What was asked, and what still waits:
 
 - **The Maintenance Agency**, asked on 2026-12-15 (narrowed list): AI
   (Anguilla, said to be No. 3 of 1982) and TF (said to be No. 8 of 1983),
   the newsletters of DJ, BJ, VU and ZW and of the deletions of AI (Afars and
-  Issas), DY, NH and RH, KG (III-32 was cancelled), which sheet is III-39
-  (perhaps the sheet of 1992-09-30, see below), the YD date of III-7 (the
-  English and French sides differ), the SU month of III-37 (overwritten
-  digit), and the full dates of the deletions of SK, VD, PZ, FQ, GE, CT and
-  NQ. Permission to cite the reply was asked in the same message. Whether an
-  emailed answer can adopt a date is not yet decided: today only an
-  `iso_primary` row with a document hash can (ADR
-  [introduced-evidence](decisions/introduced-evidence.md)).
+  Issas), DY, NH and RH, KG (III-32 was cancelled), which sheet is III-39,
+  the YD date of III-7, the SU month of III-37, and the full dates of the
+  deletions of SK, VD, PZ, FQ, GE, CT and NQ. **Answered the same day
+  (2026-12-15, ISO 3166 Maintenance Agency Secretariat): it cannot confirm
+  any of these without checking the original historical records.** Its
+  procedural explanation, which the registry may cite by date and role: the
+  Online Browsing Platform is the authoritative source for the maintained
+  code data, current and former, but does not necessarily give the original
+  newsletter number and issue date of a historical change, so a code's change
+  or validity date there is not to be taken as the publication date of the
+  newsletter that recorded it; where an original sheet is missing, cancelled
+  or ambiguous, its number or date is not to be inferred from a later
+  edition or from the OBP; the original newsletter or edition remains the
+  primary citation. Nothing above is presented as confirmed by ISO: "said
+  to be" marks a lead (`lead_only`). The registry followed the explanation
+  in v1.15.3: the six codes it had dated from the OBP change history now cite
+  Newsletters VI-1, VI-8 and VI-10 (same dates), and an OBP date or an
+  e-mail never adopts a date (amendments of 2026-12-22 to
+  [introduced-evidence](decisions/introduced-evidence.md) and
+  [withdrawal-date](decisions/withdrawal-date.md)).
 - **INNORPI**, asked on 2026-11-30: the 1974, 1981 and 1988 editions, and the
   conditions to cite them by reference, number and date. No answer as of
-  2026-12-15.
+  2026-12-22.
 
 ## Where each value stands
 
@@ -244,12 +257,11 @@ only.
    Amendments 1 and 2 of 1977-08-01 and 1978-07-15), through INNORPI. It would
    confirm or refute the 161 dates of the 1974 list, and date the source-silent
    territories that were in it.
-2. **The Maintenance Agency's per-code answers** for what Newsletters No. 1
-   to 24 (1974-1984) held: AI, TF, BJ, DJ, VU, ZW and the deletions of the late
-   1970s; and **III-39**, if the 1992-09-30 sheet is not it. The newsletters
-   themselves are not distributed (2026-12-01).
-3. **Newsletters VI-1 and VI-8**, which would add a second document for BL,
-   MF, BQ, CW and SX (both are in the 2026-11-30 download as text PDFs).
+2. **Newsletters No. 1 to 24 (1974-1984)** for AI, TF, BJ, DJ, VU, ZW and the
+   deletions of the late 1970s, and **III-39** if the 1992-09-30 sheet is not
+   it. The Maintenance Agency neither distributes them (2026-12-01) nor
+   confirms their numbers or dates without them (2026-12-15); no route is
+   known today.
 
 Until then a labelled value is kept, and a null with a reason is the honest
 answer. `is_active_on(code, date)` returns `null` (unknown), not `false`, for

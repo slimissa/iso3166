@@ -190,10 +190,20 @@ def test_every_adoption_cites_an_assignment():
         if doc["urls"][0].startswith("https://www.iso.org/obp/"):
             assert r["quote_ref"].split(" ", 1)[1].split(";")[0] in ("Assign code elements", "Add new entry"), c
             assert doc["urls"] == [f"https://www.iso.org/obp/ui/#iso:code:3166:{c}"]
+        elif doc["number"].startswith("VI-"):
+            # Series VI (v1.15.3): the overview table's row for the code,
+            # read on the page image of the documents-page scan.
+            assert c in doc["locator"] and any(
+                a in doc["locator"] for a in ("Add new entry", "Assign code elements")), c
+            assert r["candidate"] == doc["date"], c
+            assert doc["urls"][0] in ("https://www.iso.org/committee/48750.html",
+                                      "http://www.iso.org/iso/nl_vi-10_south_sudan.pdf"), c
+            assert "page image" in doc["locator"], c
+            assert [d["urls"][0] for d in r["more_docs"]] == [f"https://www.iso.org/obp/ui/#iso:code:3166:{c}"], c
         else:
             assert f'new entry "{c}"' in doc["locator"], c
             assert r["candidate"] == doc["date"], c
-            if doc["number"].startswith(("V-", "VI-")):
+            if doc["number"].startswith("V-"):
                 assert any(u.startswith("https://web.archive.org/web/") and "id_/" in u for u in doc["urls"]), c
             else:
                 assert doc["number"].startswith(("No. ", "III-", "IV-")), c
@@ -228,9 +238,14 @@ def test_the_newsletter_adoptions():
                    "CS": ("V-8", "2003-07-23"), "AX": ("V-9", "2004-02-13"),
                    "GG": ("V-11", "2006-03-29"), "IM": ("V-11", "2006-03-29"),
                    "JE": ("V-11", "2006-03-29"), "ME": ("V-12", "2006-09-26"),
-                   "RS": ("V-12", "2006-09-26"), **PRE_1997}
+                   "RS": ("V-12", "2006-09-26"),
+                   # v1.15.3: the series VI newsletter, no longer the OBP.
+                   "BL": ("VI-1", "2007-09-21"), "MF": ("VI-1", "2007-09-21"),
+                   "BQ": ("VI-8", "2010-12-15"), "CW": ("VI-8", "2010-12-15"),
+                   "SX": ("VI-8", "2010-12-15"), "SS": ("VI-10", "2011-08-09"),
+                   **PRE_1997}
     ss = _row(LEDGER, "SS")
-    assert [d["number"] for d in ss["more_docs"]] == ["VI-10"]
+    assert ss["doc"]["number"] == "VI-10"
     assert ss["more_docs"][0]["date"] == ss["candidate"] == "2011-08-09"
 
 

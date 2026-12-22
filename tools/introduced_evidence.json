@@ -424,19 +424,32 @@
       "candidate": "2007-09-21",
       "class": "iso_primary",
       "doc": {
-        "title": "ISO Online Browsing Platform, ISO 3166-1 code page BL (Saint Barthélemy), \"Change history of country code\"",
-        "number": null,
+        "title": "ISO 3166-1 Newsletter VI-1, Assignment of code elements for Saint Barthélemy and Saint Martin and update of France and other French Territories",
+        "number": "VI-1",
         "date": "2007-09-21",
         "urls": [
-          "https://www.iso.org/obp/ui/#iso:code:3166:BL"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "Change history of country code, entry \"2007-09-21 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
-        "sha256": "074627f28841dc760b4e6b2b98cc6473d9f777bc52e26e939d3a1575b1bf38c0",
-        "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file BL.html (SHA256SUMS verified)"
+        "sha256": "e29e6408886e52b78ffc9b035643e5f2867724581963e79e1a932ece86251e03",
+        "retrieved": "ISO/TC 46 documents page (https://www.iso.org/committee/48750.html), downloaded by the maintainer; local file \"ISO-TC 46_nl_vi-1en_Saint-Barthelémy_Saint-Martin.pdf\" (English), sha256 computed 2026-12-22",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER Date: 2007-09-21 No VI-1\"; table row \"BL | SAINT BARTHÉLEMY | Add new entry\"; page 1 states \"The changes take effect on the date of publication of this Newsletter\" (verified on the page image). Pages 7 and 9 keep a running header \"Draft ISO 3166-1 Newsletter V-1 (2007-08-24)\" from the draft: a draft date, not the issue date, never adopted"
       },
-      "quote_ref": "2007-09-21 Add new entry",
+      "quote_ref": "ISO 3166-1 Newsletter VI-1 (2007-09-21) assigns BL; issue date adopted (decision D3). The OBP change-history entry of the same date agrees and is kept in more_docs as corroboration only: since the amendment of 2026-12-22 an OBP change or validity date never adopts a date",
       "verdict": "adopted",
-      "reason": "the OBP change history entry assigns the code (decision D7: an assignment entry dates the code)"
+      "reason": "ISO 3166-1 Newsletter VI-1 adds the alpha-2 code BL (D4); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO Online Browsing Platform, ISO 3166-1 code page BL (Saint Barthélemy), \"Change history of country code\"",
+          "number": null,
+          "date": "2007-09-21",
+          "urls": [
+            "https://www.iso.org/obp/ui/#iso:code:3166:BL"
+          ],
+          "locator": "Change history of country code, entry \"2007-09-21 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
+          "sha256": "074627f28841dc760b4e6b2b98cc6473d9f777bc52e26e939d3a1575b1bf38c0",
+          "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file BL.html (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "BM",
@@ -474,19 +487,32 @@
       "candidate": "2010-12-15",
       "class": "iso_primary",
       "doc": {
-        "title": "ISO Online Browsing Platform, ISO 3166-1 code page BQ (Bonaire, Sint Eustatius and Saba), \"Change history of country code\"",
-        "number": null,
+        "title": "ISO 3166-1 Newsletter VI-8, Code elements for Bonaire, Saint Eustatius and Saba, Curacao and Sint Maarten (Dutch part)",
+        "number": "VI-8",
         "date": "2010-12-15",
         "urls": [
-          "https://www.iso.org/obp/ui/#iso:code:3166:BQ"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "Change history of country code, entry \"2010-12-15 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
-        "sha256": "60c814c45b80536f2131edd785532882cba1db63bfd5ed66342a9a599b65ac48",
-        "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file BQ.html (SHA256SUMS verified)"
+        "sha256": "b00899ab3ad73c05614996cf6d97b9da0d5de2c51daec0b96a41d15853d7f4e9",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_nl_vi-8en_split_of_the_Dutch_Antilles_fina.pdf\" (SHA256SUMS verified; the same file dates the deletion of AN in tools/withdrawal_evidence.json)",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER VI-8 Date: 2010-12-15\"; page 1, overview table row \"BQ | BONAIRE, SAINT EUSTATIUS AND SABA/ BONAIRE, SAINT-EUSTACHE ET SABA | Add new entry\" (verified on the page image, 2026-12-22); the same newsletter deletes AN"
       },
-      "quote_ref": "2010-12-15 Add new entry",
+      "quote_ref": "ISO 3166-1 Newsletter VI-8 (2010-12-15) assigns BQ; issue date adopted (decision D3). The OBP change-history entry of the same date agrees and is kept in more_docs as corroboration only: since the amendment of 2026-12-22 an OBP change or validity date never adopts a date",
       "verdict": "adopted",
-      "reason": "the OBP change history entry assigns the code (decision D7: an assignment entry dates the code)"
+      "reason": "ISO 3166-1 Newsletter VI-8 adds the alpha-2 code BQ (D4); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO Online Browsing Platform, ISO 3166-1 code page BQ (Bonaire, Sint Eustatius and Saba), \"Change history of country code\"",
+          "number": null,
+          "date": "2010-12-15",
+          "urls": [
+            "https://www.iso.org/obp/ui/#iso:code:3166:BQ"
+          ],
+          "locator": "Change history of country code, entry \"2010-12-15 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
+          "sha256": "60c814c45b80536f2131edd785532882cba1db63bfd5ed66342a9a599b65ac48",
+          "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file BQ.html (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "BR",
@@ -829,19 +855,32 @@
       "candidate": "2010-12-15",
       "class": "iso_primary",
       "doc": {
-        "title": "ISO Online Browsing Platform, ISO 3166-1 code page CW (Curaçao), \"Change history of country code\"",
-        "number": null,
+        "title": "ISO 3166-1 Newsletter VI-8, Code elements for Bonaire, Saint Eustatius and Saba, Curacao and Sint Maarten (Dutch part)",
+        "number": "VI-8",
         "date": "2010-12-15",
         "urls": [
-          "https://www.iso.org/obp/ui/#iso:code:3166:CW"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "Change history of country code, entry \"2010-12-15 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
-        "sha256": "51df5797893f61c6e20f761b51b318af2058da20b757273c54c5584d4a770a40",
-        "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file CW.html (SHA256SUMS verified)"
+        "sha256": "b00899ab3ad73c05614996cf6d97b9da0d5de2c51daec0b96a41d15853d7f4e9",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_nl_vi-8en_split_of_the_Dutch_Antilles_fina.pdf\" (SHA256SUMS verified; the same file dates the deletion of AN in tools/withdrawal_evidence.json)",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER VI-8 Date: 2010-12-15\"; page 1, overview table row \"CW | CURAÇAO / CURAÇAO | Add new entry\" (verified on the page image, 2026-12-22); the same newsletter deletes AN"
       },
-      "quote_ref": "2010-12-15 Add new entry",
+      "quote_ref": "ISO 3166-1 Newsletter VI-8 (2010-12-15) assigns CW; issue date adopted (decision D3). The OBP change-history entry of the same date agrees and is kept in more_docs as corroboration only: since the amendment of 2026-12-22 an OBP change or validity date never adopts a date",
       "verdict": "adopted",
-      "reason": "the OBP change history entry assigns the code (decision D7: an assignment entry dates the code)"
+      "reason": "ISO 3166-1 Newsletter VI-8 adds the alpha-2 code CW (D4); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO Online Browsing Platform, ISO 3166-1 code page CW (Curaçao), \"Change history of country code\"",
+          "number": null,
+          "date": "2010-12-15",
+          "urls": [
+            "https://www.iso.org/obp/ui/#iso:code:3166:CW"
+          ],
+          "locator": "Change history of country code, entry \"2010-12-15 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
+          "sha256": "51df5797893f61c6e20f761b51b318af2058da20b757273c54c5584d4a770a40",
+          "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file CW.html (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "CX",
@@ -2271,19 +2310,32 @@
       "candidate": "2007-09-21",
       "class": "iso_primary",
       "doc": {
-        "title": "ISO Online Browsing Platform, ISO 3166-1 code page MF (Saint Martin (French Part)), \"Change history of country code\"",
-        "number": null,
+        "title": "ISO 3166-1 Newsletter VI-1, Assignment of code elements for Saint Barthélemy and Saint Martin and update of France and other French Territories",
+        "number": "VI-1",
         "date": "2007-09-21",
         "urls": [
-          "https://www.iso.org/obp/ui/#iso:code:3166:MF"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "Change history of country code, entry \"2007-09-21 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
-        "sha256": "946312f97b398a91f0f622bb700eca0ba0533391205220025ec96462c0ad284a",
-        "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file MF.html (SHA256SUMS verified)"
+        "sha256": "e29e6408886e52b78ffc9b035643e5f2867724581963e79e1a932ece86251e03",
+        "retrieved": "ISO/TC 46 documents page (https://www.iso.org/committee/48750.html), downloaded by the maintainer; local file \"ISO-TC 46_nl_vi-1en_Saint-Barthelémy_Saint-Martin.pdf\" (English), sha256 computed 2026-12-22",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER Date: 2007-09-21 No VI-1\"; table row \"MF | SAINT MARTIN | Add new entry\"; page 1 states \"The changes take effect on the date of publication of this Newsletter\" (verified on the page image). Pages 7 and 9 keep a running header \"Draft ISO 3166-1 Newsletter V-1 (2007-08-24)\" from the draft: a draft date, not the issue date, never adopted"
       },
-      "quote_ref": "2007-09-21 Add new entry",
+      "quote_ref": "ISO 3166-1 Newsletter VI-1 (2007-09-21) assigns MF; issue date adopted (decision D3). The OBP change-history entry of the same date agrees and is kept in more_docs as corroboration only: since the amendment of 2026-12-22 an OBP change or validity date never adopts a date",
       "verdict": "adopted",
-      "reason": "the OBP change history entry assigns the code (decision D7: an assignment entry dates the code)"
+      "reason": "ISO 3166-1 Newsletter VI-1 adds the alpha-2 code MF (D4); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO Online Browsing Platform, ISO 3166-1 code page MF (Saint Martin (French Part)), \"Change history of country code\"",
+          "number": null,
+          "date": "2007-09-21",
+          "urls": [
+            "https://www.iso.org/obp/ui/#iso:code:3166:MF"
+          ],
+          "locator": "Change history of country code, entry \"2007-09-21 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
+          "sha256": "946312f97b398a91f0f622bb700eca0ba0533391205220025ec96462c0ad284a",
+          "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file MF.html (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "MG",
@@ -3300,31 +3352,31 @@
       "candidate": "2011-08-09",
       "class": "iso_primary",
       "doc": {
-        "title": "ISO Online Browsing Platform, ISO 3166-1 code page SS (South Sudan), \"Change history of country code\"",
-        "number": null,
+        "title": "ISO 3166-1 Newsletter VI-10, Code elements for South Sudan",
+        "number": "VI-10",
         "date": "2011-08-09",
         "urls": [
-          "https://www.iso.org/obp/ui/#iso:code:3166:SS"
+          "http://www.iso.org/iso/nl_vi-10_south_sudan.pdf",
+          "https://web.archive.org/web/20120119115237id_/http://www.iso.org/iso/nl_vi-10_south_sudan.pdf"
         ],
-        "locator": "Change history of country code, entry \"2011-08-09 | Assign code elements | Attribuer codet\" (the oldest entry on the page)",
-        "sha256": "667c074c49b2bf05875d37eed572f8a1de7a954390e9d61e9da0cf55bd512460",
-        "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file SS.html (SHA256SUMS verified)"
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER VI-10 Date: 2011-08-09\"; table row \"SS | SOUTH SUDAN / SOUDAN DU SUD | Assign code elements\" (verified on the page image, 2026-12-22, of the maintainer's copy, same sha256)",
+        "sha256": "056ce4803a35ec3929bb0acb153493e11b2bdf7dc961199fd8a25e9bba125f4d",
+        "retrieved": "Internet Archive capture 20120119115237, original bytes (id_), fetched by the maintainer; iso3166-sources-2026-11-25.tar.gz newsletters/nl_vi-10_south_sudan.pdf (SHA256SUMS verified)"
       },
-      "quote_ref": "2011-08-09 Assign code elements; ISO 3166-1 Newsletter VI-10 (2011-08-09) \"Assign code elements\" agrees (more_docs)",
+      "quote_ref": "ISO 3166-1 Newsletter VI-10 (2011-08-09) assigns SS; issue date adopted (decision D3). The OBP change-history entry of the same date agrees and is kept in more_docs as corroboration only: since the amendment of 2026-12-22 an OBP change or validity date never adopts a date",
       "verdict": "adopted",
-      "reason": "the OBP change history entry assigns the code (decision D7: an assignment entry dates the code)",
+      "reason": "ISO 3166-1 Newsletter VI-10 adds the alpha-2 code SS (D4); code, action and date verified on the page image",
       "more_docs": [
         {
-          "title": "ISO 3166-1 Newsletter VI-10, Code elements for South Sudan",
-          "number": "VI-10",
+          "title": "ISO Online Browsing Platform, ISO 3166-1 code page SS (South Sudan), \"Change history of country code\"",
+          "number": null,
           "date": "2011-08-09",
           "urls": [
-            "http://www.iso.org/iso/nl_vi-10_south_sudan.pdf",
-            "https://web.archive.org/web/20120119115237id_/http://www.iso.org/iso/nl_vi-10_south_sudan.pdf"
+            "https://www.iso.org/obp/ui/#iso:code:3166:SS"
           ],
-          "locator": "page 1, table: \"SS | SOUTH SUDAN / SOUDAN DU SUD | Assign code elements\" (the SD row is \"Correct numeric code after split\", not an assignment)",
-          "sha256": "056ce4803a35ec3929bb0acb153493e11b2bdf7dc961199fd8a25e9bba125f4d",
-          "retrieved": "Internet Archive capture 20120119115237, original bytes (id_), fetched by the maintainer; iso3166-sources-2026-11-25.tar.gz newsletters/nl_vi-10_south_sudan.pdf (SHA256SUMS verified)"
+          "locator": "Change history of country code, entry \"2011-08-09 | Assign code elements | Attribuer codet\" (the oldest entry on the page)",
+          "sha256": "667c074c49b2bf05875d37eed572f8a1de7a954390e9d61e9da0cf55bd512460",
+          "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file SS.html (SHA256SUMS verified)"
         }
       ]
     },
@@ -3364,19 +3416,32 @@
       "candidate": "2010-12-15",
       "class": "iso_primary",
       "doc": {
-        "title": "ISO Online Browsing Platform, ISO 3166-1 code page SX (Sint Maarten (Dutch part)), \"Change history of country code\"",
-        "number": null,
+        "title": "ISO 3166-1 Newsletter VI-8, Code elements for Bonaire, Saint Eustatius and Saba, Curacao and Sint Maarten (Dutch part)",
+        "number": "VI-8",
         "date": "2010-12-15",
         "urls": [
-          "https://www.iso.org/obp/ui/#iso:code:3166:SX"
+          "https://www.iso.org/committee/48750.html"
         ],
-        "locator": "Change history of country code, entry \"2010-12-15 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
-        "sha256": "4d99470b976eae6a019c27538229529c529295e54704d520bb90bc01b992606c",
-        "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file SX.html (SHA256SUMS verified)"
+        "sha256": "b00899ab3ad73c05614996cf6d97b9da0d5de2c51daec0b96a41d15853d7f4e9",
+        "retrieved": "ISO/TC 46 documents page, \"ISO 3166 Newsletters\" (https://www.iso.org/committee/48750.html), downloaded by the maintainer 2026-11-30; iso3166-ma-newsletters-2026-11-30.tar.gz, file \"ISO-TC 46_nl_vi-8en_split_of_the_Dutch_Antilles_fina.pdf\" (SHA256SUMS verified; the same file dates the deletion of AN in tools/withdrawal_evidence.json)",
+        "locator": "page 1, header \"ISO 3166-1 NEWSLETTER VI-8 Date: 2010-12-15\"; page 2, overview table row \"SX | SINT MAARTEN (DUTCH PART) / SAINT-MARTIN (PARTIE NÉERLANDAISE) | Add new entry\" (verified on the page image, 2026-12-22); the same newsletter deletes AN"
       },
-      "quote_ref": "2010-12-15 Add new entry",
+      "quote_ref": "ISO 3166-1 Newsletter VI-8 (2010-12-15) assigns SX; issue date adopted (decision D3). The OBP change-history entry of the same date agrees and is kept in more_docs as corroboration only: since the amendment of 2026-12-22 an OBP change or validity date never adopts a date",
       "verdict": "adopted",
-      "reason": "the OBP change history entry assigns the code (decision D7: an assignment entry dates the code)"
+      "reason": "ISO 3166-1 Newsletter VI-8 adds the alpha-2 code SX (D4); code, action and date verified on the page image",
+      "more_docs": [
+        {
+          "title": "ISO Online Browsing Platform, ISO 3166-1 code page SX (Sint Maarten (Dutch part)), \"Change history of country code\"",
+          "number": null,
+          "date": "2010-12-15",
+          "urls": [
+            "https://www.iso.org/obp/ui/#iso:code:3166:SX"
+          ],
+          "locator": "Change history of country code, entry \"2010-12-15 | Add new entry | Ajouter une nouvelle entrée\" (the oldest entry on the page)",
+          "sha256": "4d99470b976eae6a019c27538229529c529295e54704d520bb90bc01b992606c",
+          "retrieved": "Firefox save of the OBP page, 2026-10-20/21, maintainer's harvest obp-harvest-2026-10-21.tar.gz, file SX.html (SHA256SUMS verified)"
+        }
+      ]
     },
     {
       "code": "SY",

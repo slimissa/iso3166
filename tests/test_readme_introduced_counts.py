@@ -34,9 +34,9 @@ def numbers() -> dict[str, int]:
 
     def kind(r: dict) -> str:
         title = r["doc"]["title"]
-        if title.startswith("ISO Online Browsing Platform"):
-            return "obp"
-        if re.search(r"Newsletter VI?-\d", title):
+        if re.search(r"Newsletter VI-\d", title):
+            return "series_vi"
+        if re.search(r"Newsletter V-\d", title):
             return "series_v"
         return "early"
 
@@ -51,7 +51,7 @@ def numbers() -> dict[str, int]:
         "iso_unconfirmed": classes[("iso_primary", "unconfirmed")],
         "early": kinds["early"],
         "series_v": kinds["series_v"],
-        "obp": kinds["obp"],
+        "series_vi": kinds["series_vi"],
         "list_1974": counts["active_from_1974_list"],
         "wikipedia": counts["active_from_data"],
         "inference": sum(v for (c, _), v in classes.items() if c == "inference"),
@@ -62,7 +62,7 @@ def numbers() -> dict[str, int]:
     }
     # The tree's own arithmetic, so a number here cannot be wrong on its own.
     assert n["dated"] == n["iso_active"] + n["list_1974"] + n["wikipedia"]
-    assert n["iso_active"] == n["early"] + n["series_v"] + n["obp"]
+    assert n["iso_active"] == n["early"] + n["series_v"] + n["series_vi"]
     assert n["null"] == n["quarantined"] + n["silent"] + n["not_assigned"]
     assert n["wikipedia"] == 0, "a Wikipedia date is back: the README says none comes from it"
     return n
@@ -101,13 +101,13 @@ def expectations(n: dict[str, int]) -> dict[str, list[str]]:
             f"{n['iso_active']} active codes and the withdrawn `CS`",
             f"{n['early']} by an ISO 3166 newsletter of 1984 to 1997",
             f"{n['series_v']} and `CS` by an ISO 3166-1 newsletter of series V",
-            f"{n['obp']} by the ISO Online Browsing Platform's change history",
+            f"{n['series_vi']} by an ISO 3166-1 newsletter of series VI",
             f"{n['list_1974']} codes: a maintainer-supplied 1974 list", "dates none"],
         "Wikipedia is an explicit, documented exception": [
             f"ISO's own documents date {n['iso_active']} active codes and the withdrawn `CS`",
             f"{n['early']} are dated by the ISO 3166 newsletter that adds them",
             f"{n['series_v']}, and `CS`, by the ISO 3166-1 newsletter of series V",
-            f"{n['obp']} by the Online Browsing Platform's change history",
+            f"{n['series_vi']} by the ISO 3166-1 newsletter of series VI that assigns them",
             f"The other {n['list_1974']} dated codes rest on the maintainer-supplied 1974 list",
             "no date comes from Wikipedia",
             "historical newsletters (its reply of 2026-12-01)",

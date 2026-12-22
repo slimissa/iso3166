@@ -25,7 +25,9 @@ ILED = json.loads((ROOT / "tools" / "introduced_evidence.json").read_text(encodi
 # (withdrawn, successor, the document that dates both ends)
 SAME_DOCUMENT = {("BU", "MM", "III-1"), ("CS", "RS", "V-12"), ("CS", "ME", "V-12"),
                  ("HV", "BF", "No. 26"), ("TP", "TL", "V-5"), ("YU", "CS", "V-8"),
-                 ("ZR", "CD", "IV-2")}
+                 ("ZR", "CD", "IV-2"),
+                 # v1.15.3: BQ, CW and SX cite VI-8, the newsletter that deletes AN.
+                 ("AN", "BQ", "VI-8"), ("AN", "CW", "VI-8"), ("AN", "SX", "VI-8")}
 
 
 def pairs():
@@ -73,7 +75,7 @@ def test_the_generated_section_is_current():
 def test_the_section_lists_what_remains():
     text = (ROOT / "docs" / "withdrawn-completeness.md").read_text(encoding="utf-8")
     section = text.split("<!-- BEGIN generated: succession boundaries", 1)[1]
-    assert "7 boundaries coincide because one ISO document dates both ends" in section
+    assert "10 boundaries coincide because one ISO document dates both ends" in section
     # The one gap with ISO documents on both ends: No. 41 prints one date, No. 37 two.
     assert "| `PU` → `UM` | 1986-05-05 (adopted, No. 41) | 1986-07-14 (adopted, No. 37) | gap of 70 days |" \
         in section

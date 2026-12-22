@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The ISO 3166 Maintenance Agency Secretariat's answer of 2026-12-15 applied: the six `introduced` dates the registry took from the Online Browsing Platform's change history now cite the ISO 3166-1 newsletters that assign the codes (VI-1, VI-8, VI-10), every date unchanged, and neither an OBP date nor correspondence with ISO can adopt a date any more.
+
+Consumer impact: none. No data value, generated output or wrapper changes; `tools/introduced_evidence.json` (six rows' documents), two ADR amendments and documentation.
+
+### Changed
+
+- `tools/introduced_evidence.json`: `BL` and `MF` cite ISO 3166-1 Newsletter VI-1 (2007-09-21), `BQ`, `CW` and `SX` Newsletter VI-8 (2010-12-15), `SS` Newsletter VI-10 (2011-08-09), each read on the page image with its sha256; the OBP change-history entry of the same date moves to `more_docs` as corroboration. VI-1's pages 7 and 9 keep a draft running header ("Draft ISO 3166-1 Newsletter V-1 (2007-08-24)"): recorded, never adopted.
+- `docs/decisions/introduced-evidence.md` and `docs/decisions/withdrawal-date.md`, amendments of 2026-12-22: an OBP change-history entry never adopts a date (it corroborates), and correspondence with ISO never adopts a date (it is cited for procedure only, by date and role). No adopted `withdrawal_date` rested on the OBP.
+- `README.md` (sections 2, 7, 19 and 20), `docs/PROVENANCE.md` and `docs/introduced-reconnaissance.md`: the six dates are credited to the series VI newsletters; the Maintenance Agency's answer of 2026-12-15 is recorded (it cannot confirm the 20 codes and Newsletter III-39 asked about without its original records; the original newsletter or edition stays the primary citation). `tests/test_readme_introduced_counts.py` counts series V and series VI separately.
+- Succession invariant: with `BQ`, `CW` and `SX` dated by VI-8, the newsletter that deletes `AN`, three more boundaries are proven by one document (`AN` → `BQ`, `CW`, `SX`, 2010-12-15 on both ends); the generated section of `docs/withdrawn-completeness.md` goes from 7 to 10 such boundaries.
+
 ## [1.15.2] — 2026-12-15
 
 The Maintenance Agency's answer and the INNORPI request recorded where the registry says what is still awaited, and the release preflight checks the release claims before it touches the tree.
