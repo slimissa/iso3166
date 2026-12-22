@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.3] — 2026-12-22
+
 The ISO 3166 Maintenance Agency Secretariat's answer of 2026-12-15 applied: the six `introduced` dates the registry took from the Online Browsing Platform's change history now cite the ISO 3166-1 newsletters that assign the codes (VI-1, VI-8, VI-10), every date unchanged, and neither an OBP date nor correspondence with ISO can adopt a date any more.
 
 Consumer impact: none. No data value, generated output or wrapper changes; `tools/introduced_evidence.json` (six rows' documents), two ADR amendments and documentation.
