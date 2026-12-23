@@ -6,34 +6,35 @@ Command-line interface to the ISO 3166 country registry. Every query goes
 through iso3166.registry.CountryRegistry; the CLI does not read the
 registry JSON itself.
 
-Twenty-three subcommands (ten original, nine derived queries, four
-dated club-membership queries; see docs/QUERIES.md):
+Twenty-six subcommands (see docs/QUERIES.md):
 
-    lookup CC              All fields for one country (withdrawn codes
-                           included; --active-only excludes them)
-    list                   Filter across the registry
-    currency CC            Currencies in circulation in a country
-    country CURRENCY       Countries where a currency circulates
-    region REGION          All countries in a region
-    info                   Registry metadata
-    validate CC...         Exit 0 if all codes exist, 1 otherwise
-    search QUERY           Substring search on names and codes
-    successors CC          All descendants via replaced_by (transitive closure)
-    predecessors CC        All ancestors: withdrawn codes that lead to this code
-    is-eu CC               Prints true or false: a current member only; see
-                           is-eu-member-at for dated (exit 0 if CC exists)
-    is-eea CC              Same, EEA (current members only)
-    is-eurozone CC         Same, eurozone (current members only)
-    is-eu-member-at CC DATE            Date-scoped (v1.12.0); exit 0 true, 1 false
-    is-eea-member-at CC DATE           Same, EEA
-    is-eurozone-member-at CC DATE      Same, eurozone
-    is-in-customs-union-at CC DATE     Same, EU customs union
-    region-tree CC         Region, subregion, intermediate region
-    borders-transitively CC [--max-hops N]
-    succession-path FROM TO
-    calling-code-for NUMBER
-    currency-at CC DATE    Lifetime-bounded; exit 4 when unknown
-    region-countries REGION [--subregion S]
+    lookup CC                     All fields for one country (withdrawn
+                                  codes included; --active-only excludes them)
+    list                          Filter across the registry
+    currency CC                   Currencies in circulation in a country
+    country CURRENCY              Countries where a currency circulates
+    region REGION                 All countries in a region
+    info                          Registry metadata
+    validate CC...                Exit 0 if all codes exist, 1 otherwise
+    search QUERY                  Substring search on names and codes
+    successors CC                 All descendants of CC via replaced_by
+    predecessors CC               All ancestors of CC via replaced_by
+    is-eu CC                      Current EU member
+    is-eea CC                     Current EEA member
+    is-eurozone CC                Current eurozone member
+    region-tree CC                Region, subregion, intermediate region
+    borders-transitively CC       Codes within N border hops
+    succession-path FROM TO       Shortest replaced_by path
+    calling-code-for NUMBER       Countries whose calling code prefixes NUMBER
+    currency-at CC DATE           Currency at a date
+    region-countries REGION       Active countries in a region
+    introduced CC                 Date ISO 3166-1 added the code
+    is-eu-member-at CC DATE       EU member on a date
+    is-eea-member-at CC DATE      EEA party on a date
+    is-eurozone-member-at CC DATE Eurozone member on a date
+    is-in-customs-union-at CC DATE  In the EU customs union on a date
+    is-active-on CC DATE          Code assigned on a date (tri-state)
+    active-on DATE                Every code's assignment on a date
 
 Five output modes, mutually exclusive:
 
