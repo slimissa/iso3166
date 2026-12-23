@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.4] — 2026-12-23
+
 Stale statements corrected. The packaged CLI's docstring now lists the twenty-six subcommands both CLIs register. No document gives unshipped work a version number any more: v1.15.0 shipped on 2026-12-14 as the `withdrawal_date` release, and the roadmap in README section 24 is an ordered list of planned work, each item described by its content and source. A test guards each.
 
 Consumer impact: none. No data value changes; one module docstring of the Python wrapper, one generator string (`docs/WITHDRAWN.md`), documentation and two test files. No snapshot, export or query result changes.
