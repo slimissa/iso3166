@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Stale statements corrected. The packaged CLI's docstring now lists the twenty-six subcommands both CLIs register. No document gives unshipped work a version number any more: v1.15.0 shipped on 2026-12-14 as the `withdrawal_date` release, and the roadmap in README section 24 is an ordered list of planned work, each item described by its content and source. A test guards each.
+
+Consumer impact: none. No data value changes; one module docstring of the Python wrapper, one generator string (`docs/WITHDRAWN.md`), documentation and two test files. No snapshot, export or query result changes.
+
+### Changed
+
+- README section 24 is an ordered list without version numbers: integrity and hardening (`snapshot_sha256`, a `registry_release.json` schema, an issue on a failing scheduled run, release signing, `datapackage.json`); club memberships from first-party sources (EUR-Lex, ECB, EFTA); geography, `timezones[]` from IANA tzdb; historical currencies (Unicode CLDR `currencyData`, reconciled with ISO 4217); ecosystem documentation; CSHH and the `(alpha_2, alpha_4)` withdrawn key (the next major version). Not scheduled, in no order: sanctions (waits on a maintainer decision), subdivisions (whether in this repository or a separate registry is undecided), `is_landlocked` (no source chosen), `source_hash` and any other breaking schema change. It replaces the table that numbered sanctions v1.15.0, geography v1.16.0, ecosystem documentation v1.17.0, subdivisions v1.18.0 and the withdrawn key v2.0.0, and the opening paragraph that still said "v1.14.0 is prepared, not released".
+- The same plan, without numbers, in `README.md` (sections 6, 14, 20 and the tree), `docs/SCOPE.md` (status line, now as of v1.15.3; table; sanctions, geography and subdivisions sections; "Recorded elsewhere"), `docs/QUERIES-DECISIONS.md` (deferred table: historical currencies, `is_sanctioned_at`, `timezone_of`, `subdivisions_of`, `is_landlocked`), `docs/sanctions-reconnaissance.md` (status line, now as of v1.15.3, and the quoted README line; its findings are unchanged), `docs/withdrawn-completeness.md`, `docs/decisions/README.md` (index row of `withdrawn-alpha4.md`), `docs/WITHDRAWN.md` (through `tools/gen_withdrawn_doc.py`) and `docs/RELEASE_PATTERN.md` (an example tag). "Nothing is scheduled" is gone from SCOPE and section 24. The bodies of the decision records keep their numbers.
+- `tests/test_no_unshipped_versions_in_docs.py` (32 tests) fails if a tracked `.md` names a registry version above VERSION, calls a shipped version unshipped, or calls sanctions v1.15.0. `CHANGELOG.md`, `docs/v*-verification.md`, `tools/archive/`, the dated record `docs/SPEC-v*.md` and the decision-record bodies are not read. On the v1.15.3 tree it reports 38 problems on 34 lines in 9 files.
+
+### Fixed
+
+- `wrappers/python/iso3166/cli.py`: the module docstring said twenty-three subcommands and listed twenty-three; both CLIs register twenty-six. It now lists all twenty-six in the repo CLI's order, with the repo CLI's one-line descriptions (`lookup` keeps its note on `--active-only`, which only the packaged CLI has). The README limitation that recorded the stale docstring is removed. `tests/test_cli_docstring_counts.py` (6 tests) counts the subcommands argparse registers in each CLI and checks each docstring's number word and list against them.
+- Test counts: root suite 638 → 676, README total 974 → 1012.
+
 ## [1.15.3] — 2026-12-22
 
 The ISO 3166 Maintenance Agency Secretariat's answer of 2026-12-15 applied: the six `introduced` dates the registry took from the Online Browsing Platform's change history now cite the ISO 3166-1 newsletters that assign the codes (VI-1, VI-8, VI-10), every date unchanged, and neither an OBP date nor correspondence with ISO can adopt a date any more.

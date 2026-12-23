@@ -2752,5 +2752,56 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.3]"
     }
+  ],
+  "1.15.4": [
+    {
+      "file": "wrappers/python/iso3166/cli.py",
+      "contains": "Twenty-six subcommands (see docs/QUERIES.md):",
+      "absent": "Twenty-three subcommands"
+    },
+    {
+      "file": "tests/test_cli_docstring_counts.py",
+      "contains": "def test_docstring_number_matches_registered_subcommands(name):"
+    },
+    {
+      "file": "README.md",
+      "absent": "The packaged CLI's module docstring is stale"
+    },
+    {
+      "file": "README.md",
+      "absent": "v1.15.0, the sanctions release, has not shipped"
+    },
+    {
+      "file": "README.md",
+      "absent": "**v1.14.0 is prepared, not released:**"
+    },
+    {
+      "file": "README.md",
+      "contains": "1. **Integrity and hardening:**"
+    },
+    {
+      "file": "docs/SCOPE.md",
+      "absent": "Nothing is scheduled"
+    },
+    {
+      "file": "docs/QUERIES-DECISIONS.md",
+      "absent": "| `is_sanctioned_at(code, regime, date)` | v1.15.0 |"
+    },
+    {
+      "file": "docs/sanctions-reconnaissance.md",
+      "absent": "The sanctions release, v1.15.0, has not shipped"
+    },
+    {
+      "file": "tests/test_no_unshipped_versions_in_docs.py",
+      "contains": "def test_section_24_carries_no_version_above_VERSION():"
+    },
+    {
+      "file": "tests/test_no_unshipped_versions_in_docs.py",
+      "contains": "def test_no_tracked_document_numbers_unshipped_work():"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.4]"
+    }
   ]
 }
