@@ -205,8 +205,10 @@ def test_dry_run_prints_what_it_would_wait_for_and_verify(scratch):
     assert calls == []
     assert r.stdout.splitlines()[:3] == [
         "  would wait for the attest-release run (event release) on v9.9.9, at most 3s",
-        "  would verify: gh attestation verify <iso3166.json at v9.9.9> --repo slimissa/iso3166",
-        "  would verify: gh attestation verify <registry_release.json at v9.9.9> --repo slimissa/iso3166",
+        "  would verify: gh attestation verify <iso3166.json at v9.9.9> --repo slimissa/iso3166"
+        " --signer-workflow slimissa/iso3166/.github/workflows/attest-release.yml",
+        "  would verify: gh attestation verify <registry_release.json at v9.9.9> --repo slimissa/iso3166"
+        " --signer-workflow slimissa/iso3166/.github/workflows/attest-release.yml",
     ]
 
 
@@ -219,10 +221,12 @@ def test_a_green_run_then_both_files_verify(scratch):
     assert f'select(.headSha == "{sha}" and .event == "release" and .workflowName == "attest-release")' in calls[0]
     verify = [c for c in calls if c.startswith("attestation verify")]
     assert [c.split()[2].rsplit("/", 1)[1] for c in verify] == ["iso3166.json", "registry_release.json"]
-    assert all(c.endswith("--repo slimissa/iso3166") for c in verify)
+    assert all(c.endswith("--repo slimissa/iso3166 --signer-workflow "
+                          "slimissa/iso3166/.github/workflows/attest-release.yml") for c in verify)
     assert (scratch[0] / "rt" / "attest" / "iso3166.json").read_text() == '{"file": "iso3166.json"}\n'
     assert (f"RESULT=verified iso3166.json registry_release.json at v9.9.9 with "
-            f"gh attestation verify --repo slimissa/iso3166 (run {URL})") in r.stdout
+            f"gh attestation verify --repo slimissa/iso3166 --signer-workflow "
+            f"slimissa/iso3166/.github/workflows/attest-release.yml (run {URL})") in r.stdout
 
 
 @pytest.mark.parametrize("run, verify_rc, reason", [

@@ -117,8 +117,10 @@ has a limit.
    `registry_release.json`) with GitHub artifact attestations, signed
    through Sigstore with the workflow's own identity; `scripts/release.sh` verifies
    two of them before it writes the release's report. `gh attestation verify
-   <file> --repo slimissa/iso3166` proves that these bytes are the files at
-   that tag, attested by this repository's workflow. Its limits: it is not a
+   <file> --repo slimissa/iso3166 --signer-workflow
+   slimissa/iso3166/.github/workflows/attest-release.yml` proves that these
+   bytes are the files at that tag, attested by that workflow (`--repo`
+   alone would accept an attestation from any workflow of the repository). Its limits: it is not a
    reproducible build (the files are committed and attested as they are, not
    rebuilt from their sources), and it says nothing about the correctness of
    the data. A file attested with an error in it verifies.

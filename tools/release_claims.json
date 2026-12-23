@@ -2873,7 +2873,7 @@
     },
     {
       "file": "scripts/release.sh",
-      "contains": "gh attestation verify \"$RELEASE_TMP/attest/$f\" --repo \"$ATTEST_REPO\""
+      "contains": "--signer-workflow \"$ATTEST_SIGNER\" > /dev/null"
     },
     {
       "file": "scripts/release.sh",

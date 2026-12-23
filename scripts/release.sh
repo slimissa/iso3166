@@ -826,6 +826,9 @@ fi
 ATTEST_WORKFLOW="attest-release"
 ATTEST_REPO="slimissa/iso3166"
 ATTEST_SUBJECTS=(iso3166.json registry_release.json)
+# --signer-workflow: the attestation must come from attest-release.yml, not
+# from any workflow of the repository (--repo alone accepts any).
+ATTEST_SIGNER="$ATTEST_REPO/.github/workflows/$ATTEST_WORKFLOW.yml"
 ATTEST_POLL_INTERVAL="${ATTEST_POLL_INTERVAL:-15}"
 ATTEST_POLL_MAX="${ATTEST_POLL_MAX:-40}"   # 10 minutes
 ATTEST_START_TIMEOUT="${ATTEST_START_TIMEOUT:-180}"
@@ -834,7 +837,7 @@ ATTEST_RESULT=""
 if [ "$DRY_RUN" = "1" ]; then
     echo "  would wait for the $ATTEST_WORKFLOW run (event release) on v$VERSION, at most $((ATTEST_POLL_INTERVAL * ATTEST_POLL_MAX))s"
     for f in "${ATTEST_SUBJECTS[@]}"; do
-        echo "  would verify: gh attestation verify <$f at v$VERSION> --repo $ATTEST_REPO"
+        echo "  would verify: gh attestation verify <$f at v$VERSION> --repo $ATTEST_REPO --signer-workflow $ATTEST_SIGNER"
     done
 else
     ATTEST_SHA=$(git rev-list -n1 "v$VERSION")
@@ -871,10 +874,11 @@ else
     mkdir -p "$RELEASE_TMP/attest"
     for f in "${ATTEST_SUBJECTS[@]}"; do
         git show "v$VERSION:$f" > "$RELEASE_TMP/attest/$f" || attest_fail "cannot read $f at v$VERSION"
-        gh attestation verify "$RELEASE_TMP/attest/$f" --repo "$ATTEST_REPO" > /dev/null \
+        gh attestation verify "$RELEASE_TMP/attest/$f" --repo "$ATTEST_REPO" \
+            --signer-workflow "$ATTEST_SIGNER" > /dev/null \
             || attest_fail "gh attestation verify failed for $f"
     done
-    ATTEST_RESULT="verified ${ATTEST_SUBJECTS[*]} at v$VERSION with gh attestation verify --repo $ATTEST_REPO (run $ATTEST_URL)"
+    ATTEST_RESULT="verified ${ATTEST_SUBJECTS[*]} at v$VERSION with gh attestation verify --repo $ATTEST_REPO --signer-workflow $ATTEST_SIGNER (run $ATTEST_URL)"
     echo "  attestation $ATTEST_RESULT"
 fi
 # END attest-verify
