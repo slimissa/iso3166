@@ -1651,7 +1651,7 @@ Apache 2.0. See [`LICENSE`](./LICENSE). The country data in this registry is fac
 
 The planned work, in order. No item carries a version number until it ships; the `CHANGELOG.md` entry of the release that takes it names it.
 
-1. **Integrity and hardening:** release signing, `datapackage.json`.
+1. **Integrity and hardening:** `datapackage.json`.
 2. **Club memberships from first-party sources:** the EU, EEA, eurozone and customs-union arrays rebuilt from EUR-Lex, the ECB and EFTA, in place of the Wikipedia snapshots.
 3. **Geography:** a `timezones[]` field from the IANA tz database (tzdb).
 4. **Historical currencies:** currency history from Unicode CLDR `currencyData`, reconciled with ISO 4217, so `currency_at` can answer with the currency in force on a past date.

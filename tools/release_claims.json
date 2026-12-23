@@ -2849,5 +2849,71 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.5]"
     }
+  ],
+  "1.15.6": [
+    {
+      "file": ".github/workflows/attest-release.yml",
+      "contains": "uses: actions/attest-build-provenance@v4"
+    },
+    {
+      "file": ".github/workflows/attest-release.yml",
+      "contains": "    permissions:\n      contents: read\n      id-token: write\n      attestations: write"
+    },
+    {
+      "file": ".github/workflows/attest-release.yml",
+      "contains": "python3 src/tools/release_paths.py --root tagged --attest-subjects"
+    },
+    {
+      "file": "tools/release_paths.py",
+      "contains": "def attest_subjects(paths: dict[str, str]) -> list[str]:"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "# BEGIN attest-verify"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "gh attestation verify \"$RELEASE_TMP/attest/$f\" --repo \"$ATTEST_REPO\""
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "    \"attest-release.yml\""
+    },
+    {
+      "file": ".github/workflows/scheduled-scorecard.yml",
+      "contains": "uses: ossf/scorecard-action@v2.6.0"
+    },
+    {
+      "file": ".github/workflows/scheduled-scorecard.yml",
+      "contains": "    permissions:\n      security-events: write\n"
+    },
+    {
+      "file": ".github/dependabot.yml",
+      "contains": "package-ecosystem: \"github-actions\""
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "contains": "## Dependabot pull requests"
+    },
+    {
+      "file": "README.md",
+      "contains": "### Verify a release"
+    },
+    {
+      "file": "SECURITY.md",
+      "contains": "5. **Release attestations.**"
+    },
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Amendment (2026-12-23): a third poll waits for the release's attestation."
+    },
+    {
+      "file": "README.md",
+      "contains": "1. **Integrity and hardening:** `datapackage.json`."
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.6]"
+    }
   ]
 }
