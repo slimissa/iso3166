@@ -37,7 +37,7 @@ of the ISO 3166/MA website) add a period of validity for four entries.
 | ISO 3166-3 entries, each with an ISO page | 31 |
 | In the registry's withdrawn list | 30 |
 | In both | 30 |
-| ISO entries not in the registry | 1: CSHH (Czechoslovakia), deferred to v2.0.0 |
+| ISO entries not in the registry | 1: CSHH (Czechoslovakia), deferred to the next major version |
 | Registry rows not in ISO 3166-3 | 0 |
 
 Of the 30 registry rows, compared on the withdrawal date:
@@ -61,7 +61,7 @@ of validity from a Part 3 newsletter. "Registry" is `withdrawal_date`.
 | BQAQ | BQ | British Antarctic Territory | Formerly used | — | — | no date on the ISO page; `withdrawal_date` null (added in v1.14.0) |
 | BUMM | BU | Burma | Transitionally reserved | Reserved from 1989-12 to 2039-12 | 1989-12-05 | agrees (month: 1989-12) |
 | BYAA | BY | Byelorussian SSR | Formerly used | — | — | no date on the ISO page; `withdrawal_date` null (added in v1.14.0) |
-| CSHH | CS | Czechoslovakia | Formerly used | — | — | not in registry: deferred to v2.0.0 (a second withdrawn `CS`) |
+| CSHH | CS | Czechoslovakia | Formerly used | — | — | not in registry: deferred to the next major version (a second withdrawn `CS`) |
 | CSXX | CS | Serbia and Montenegro | Transitionally reserved | Reserved from 2006-09 to 2056-09; 2006-12-01 "Divided into: Serbia (RS, SRB, 688), and Montenegro (ME, MNE, 499)"; 2006-09-26 "Divided into: Serbia (RS, SRB, 688), and Montenegro (ME, MNE, 499)"; Part 3 period 2003/2006 (I-4, 2006-09-26; I-5, 2006-12-01) | 2006-09-26 | agrees (exact: 2006-09-26) |
 | CTKI | CT | Canton and Enderbury Islands | Formerly used | — | 1984-01-01 | no ISO date on the page |
 | DDDE | DD | German Democratic Republic | Formerly used | — | 1990-10-03 | no ISO date on the page |
@@ -201,7 +201,7 @@ A second withdrawn `CS` row breaks every lookup keyed by alpha-2: the
 validator's uniqueness check, the CLI's `_by_alpha2(reg.all_withdrawn())`, the
 alpha-2 sets of `is_active_on`, the SQL key `(alpha_2, status)`, and ISO 4217's
 `tools/export_aggregated.py`, which stops on a duplicate alpha-2 in the
-withdrawn list. CSHH joins in v2.0.0, when the withdrawn key becomes
+withdrawn list. CSHH joins in the next major version, when the withdrawn key becomes
 `(alpha_2, alpha_4)`. Until then the `CS` row's `note` keeps Czechoslovakia,
 and `is_active_on("CS", "1991-06-01")` is false: the registry's `CS` starts in
 2003.

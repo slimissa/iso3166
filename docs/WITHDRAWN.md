@@ -46,4 +46,4 @@ Withdrawn codes whose immediate successors were themselves withdrawn. A single q
 
 ## The CS case
 
-`CS` was used twice in ISO 3166-3 history: Czechoslovakia (withdrawn 1993-01-01, replaced by `CZ` and `SK`) and Serbia and Montenegro (withdrawn 2006-09-26, replaced by `ME` and `RS`). The registry has one `CS` entry recording the second use (ISO 3166-3 `CSXX`); the first (`CSHH`) is documented in the entry's `note` field and joins in v2.0.0, when the withdrawn key becomes `(alpha_2, alpha_4)`. See `docs/decisions/withdrawn-codes.md` and `docs/decisions/withdrawn-alpha4.md`.
+`CS` was used twice in ISO 3166-3 history: Czechoslovakia (withdrawn 1993-01-01, replaced by `CZ` and `SK`) and Serbia and Montenegro (withdrawn 2006-09-26, replaced by `ME` and `RS`). The registry has one `CS` entry recording the second use (ISO 3166-3 `CSXX`); the first (`CSHH`) is documented in the entry's `note` field and joins in the next major version, when the withdrawn key becomes `(alpha_2, alpha_4)`. See `docs/decisions/withdrawn-codes.md` and `docs/decisions/withdrawn-alpha4.md`.

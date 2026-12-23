@@ -4,7 +4,7 @@ This page records why the registry has no sanctions data, what the four
 candidate sources are, and what would change that. It is a reconnaissance
 note, not a design: no field, query or workflow described here exists.
 
-Status as of v1.12.14 (recheck 2027-05-25). Nothing in this page is compliance advice. The
+Status as of v1.15.3 (recheck 2027-05-25). Sanctions has no planned release: it waits on a maintainer decision. The findings below are those of v1.12.14; the quoted README line follows its current wording. Nothing in this page is compliance advice. The
 registry is an identity table; it is not a screening tool and must not be used
 to decide whether a transaction is permitted.
 
@@ -15,7 +15,7 @@ quoted from the file named.
 
 | Fact | Where |
 |------|-------|
-| The sanctions release, v1.15.0, has not shipped. No `sanctions_regime` field and no `is_sanctioned_at` query exists. | `README.md`, section 20 |
+| Sanctions is not scheduled: it waits on a maintainer decision. No `sanctions_regime` field and no `is_sanctioned_at` query exists. | `README.md`, section 20 |
 | A first attempt stopped because no first-party source was reachable. | `README.md`, section 20 |
 | `sanctions-freshness.yml` does not exist. | `README.md`, section 14 |
 | Deferred: `is_sanctioned_at(code, regime, date)`, which needs a `sanctions_regime[]` field. | `docs/QUERIES-DECISIONS.md`, deferred table |

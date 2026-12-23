@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 980 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1012 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.3 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -369,7 +369,7 @@ The release script regenerates in layer order: SQL, CSV, Parquet, aggregated, wr
 
 Five codes are in both arrays. **`SK`** is active Slovakia (`officially-assigned`, `introduced: null`, quarantined) and withdrawn Sikkim (`alpha_3: SKM`, `alpha_4: SKIN`, withdrawn 1975-05-16, `replaced_by: ["IN"]`). **`AI`** is active Anguilla and a withdrawn entry for the French Territory of the Afars and Issas (`AIDJ`). Since v1.14.0, **`GE`** (Georgia; Gilbert and Ellice Islands, `GEHH`), **`BQ`** (Bonaire, Sint Eustatius and Saba; British Antarctic Territory, `BQAQ`) and **`BY`** (Belarus; Byelorussian SSR, `BYAA`, the same alpha-2 under a new name and alpha-3) work the same way. A consumer must therefore key on `(alpha_2, status)`: the SQL `countries` table does, and the derived queries that take a code alone let the active entry win ([`docs/QUERIES.md`](./docs/QUERIES.md)). A `replaced_by` that names such a code means its active entry: `AN`'s `BQ` is Bonaire, so the succession queries stop there. The aggregated table counts both entries.
 
-`CS` is the one ISO 3166-3 code the registry cannot hold twice: Serbia and Montenegro (`CSXX`) is the withdrawn `CS`, and Czechoslovakia (`CSHH`) is in its `note`. It joins in v2.0.0, when the withdrawn key becomes `(alpha_2, alpha_4)` ([`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md)).
+`CS` is the one ISO 3166-3 code the registry cannot hold twice: Serbia and Montenegro (`CSXX`) is the withdrawn `CS`, and Czechoslovakia (`CSHH`) is in its `note`. It joins in the next major version, when the withdrawn key becomes `(alpha_2, alpha_4)` ([`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md)).
 
 ### Field reference
 
@@ -1006,7 +1006,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (644 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (676 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 644 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 676 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **980** |
+| **Total** | | **1012** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1076,7 +1076,7 @@ Two workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.y
 
 [`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity.
 
-There is no sanctions workflow. `sanctions-freshness.yml` does not exist: v1.15.0, the sanctions release, has not shipped.
+There is no sanctions workflow. `sanctions-freshness.yml` does not exist: sanctions is not scheduled; it waits on a maintainer decision.
 
 | Job | What it runs |
 |-----|--------------|
@@ -1226,7 +1226,7 @@ iso3166/
     v*-verification.md                      # 64 release gate records, v1.0.0 to v1.15.2
     v*-verification.md.sha256               # SHA-256 of each report, from v1.12.3 (sha256sum -c)
     v1.12.3-verification-errata.md          # Correction to the v1.12.3 report (11 of about 38 commands recorded)
-    withdrawn-completeness.md               # The 30 withdrawn entries against the 31 ISO 3166-3 pages: 30 present, CSHH deferred to v2.0.0
+    withdrawn-completeness.md               # The 30 withdrawn entries against the 31 ISO 3166-3 pages: 30 present, CSHH deferred to the next major version
     decisions/
       README.md                             # Index: one row per file, with kind, status, date and what it decides
       club-memberships.md                   # ADR: club membership arrays, sources, null policy
@@ -1242,7 +1242,7 @@ iso3166/
       v1.9.2-amendments.md                  # Where the tree no longer matches the v1.0.0 decisions
       v1.9.3-version-policy.md              # Version strings in PROVENANCE.md and CONTRIBUTING.md
       withdrawal-date.md                    # ADR: withdrawal_date is the printed date of the ISO document that deletes the code
-      withdrawn-alpha4.md                   # ADR: ISO 3166-3 alpha-4, reservation, CSHH deferred to v2.0.0
+      withdrawn-alpha4.md                   # ADR: ISO 3166-3 alpha-4, reservation, CSHH deferred to the next major version
       withdrawn-codes.md                    # ADR: withdrawn codes and successors
   examples/
     README.md                               # What each example proves; real versus synthetic data
@@ -1266,6 +1266,7 @@ iso3166/
     test_counts.py                          # Fails when pytest collects a different number of tests than the pin
     test_examples.py                        # Every example runs and prints its pinned output
     test_malformed_date_contract.py         # A malformed date is an error on every surface
+    test_no_unshipped_versions_in_docs.py   # No tracked document gives unshipped work a release number
     test_python_datetime_conversion.py      # Python-only: date, datetime and pandas.Timestamp are converted, the rest raise
     test_check_introduced_future.py         # check_introduced.py rejects an introduced date in the future
     test_check_introduced_evidence.py       # The ledger rules, one negative case each; the 161 LIST_1974 dates are inference
@@ -1543,8 +1544,8 @@ Stated plainly, because a canonical registry is a claim and a claim needs its ed
 - **The SQL export has no `currency_codes` column;** currencies are in the `country_currencies` join table (249 rows).
 - **The release gate does not run the JavaScript, Go or Rust test suites.** It runs the Python suites, `cargo clippy` and the cross-language lookup; the other three run in CI, which the release script waits for before tagging.
 - **`independent` has no ISO OBP extract for `UK`** (`tools/independent_snapshot.json`), so that one value has no OBP source (`docs/STATE.md`, limitation 1).
-- **The sanctions release (v1.15.0) has not shipped.** No `sanctions_regime` field and no `is_sanctioned_at` query exists. A first attempt stopped because no first-party source was reachable.
-- **The geography release (v1.16.0) is deferred.** There is no `regions.json` and no `timezones[]`.
+- **Sanctions is not scheduled: it waits on a maintainer decision.** No `sanctions_regime` field and no `is_sanctioned_at` query exists. A first attempt stopped because no first-party source was reachable.
+- **Geography is planned (IANA tzdb), not shipped.** There is no `regions.json` and no `timezones[]`.
 - **No subdivisions.** ISO 3166-2 is not covered.
 - **Language packages are not published** to PyPI, npm, crates.io or a Go proxy. Install from a clone.
 - **The release script is Linux-only,** and its network-dependent steps (`gh`) need access to GitHub.
@@ -1620,18 +1621,21 @@ Apache 2.0. See [`LICENSE`](./LICENSE). The country data in this registry is fac
 
 ## 24. What's next
 
-**v1.14.0 is prepared, not released:** the withdrawn list against ISO 3166-3. Every withdrawn entry carries its ISO 3166-3 `alpha_4` and a `reservation` (exceptionally reserved: FX, SU; transitionally reserved: seven codes), with `status` unchanged; five ISO 3166-3 entries join (GE, BQ, BY, PU, FX), so the list holds every ISO 3166-3 entry but CSHH; numerics, three names and AN's withdrawal date are corrected against ISO's pages; `schema.json` is 1.1.0. Its entries are in `CHANGELOG.md` under `[Unreleased]`, and its release claims in `tools/release_claims.json`.
+The planned work, in order. No item carries a version number until it ships; the `CHANGELOG.md` entry of the release that takes it names it.
 
-Nothing after it is scheduled. Each item below starts when its trigger fires.
+1. **Integrity and hardening:** `snapshot_sha256`, a schema for `registry_release.json`, an issue opened on a failing scheduled run, release signing, `datapackage.json`.
+2. **Club memberships from first-party sources:** the EU, EEA, eurozone and customs-union arrays rebuilt from EUR-Lex, the ECB and EFTA, in place of the Wikipedia snapshots.
+3. **Geography:** a `timezones[]` field from the IANA tz database (tzdb).
+4. **Historical currencies:** currency history from Unicode CLDR `currencyData`, reconciled with ISO 4217, so `currency_at` can answer with the currency in force on a past date.
+5. **Ecosystem documentation:** a release that documents the six registries together as a platform. It is not this README, which documents ISO 3166 alone. It starts when the six registries are stable enough to be documented as a platform.
+6. **CSHH and the `(alpha_2, alpha_4)` withdrawn key (the next major version):** the withdrawn list is keyed by `(alpha_2, alpha_4)`, and Czechoslovakia (`CSHH`) joins as a second withdrawn `CS`. It breaks every lookup keyed by alpha-2 alone ([`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md)).
 
-| Deferred item | Trigger to start | Where decided |
-|---------------|------------------|---------------|
-| **v1.15.0, sanctions:** `sanctions_regime`, `is_sanctioned_at(code, regime, date)` | A compliance consumer exists and a reliable country-level source is found | `docs/QUERIES-DECISIONS.md` (deferred table) |
-| **v1.16.0, geography:** `regions.json`, `timezones[]` | A consumer asks for `regions.json` or `timezones[]` | `docs/QUERIES-DECISIONS.md` |
-| **v1.17.0, ecosystem documentation:** a release that documents the six registries together as a platform. It is not this README, which documents ISO 3166 alone | The six registries are stable enough to be documented as a platform | This section |
-| **v1.18.0, subdivisions:** ISO 3166-2 as a `subdivisions.json` companion | A consumer asks for ISO 3166-2 subdivisions | `docs/QUERIES-DECISIONS.md` |
-| **v2.0.0, the withdrawn key:** the withdrawn list is keyed by `(alpha_2, alpha_4)`, and Czechoslovakia (`CSHH`) joins as a second withdrawn `CS` | The release that takes it; it breaks every lookup keyed by alpha-2 alone | [`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md) |
-| **v2.0.0:** any other breaking schema change | A consumer needs one | This section |
-| **`source_hash`** | A stable raw source appears; the current sources are not stable files | Previous README |
+Not scheduled, in no order:
+
+- **Sanctions** (`sanctions_regime`, `is_sanctioned_at(code, regime, date)`): waits on a maintainer decision ([`docs/sanctions-reconnaissance.md`](./docs/sanctions-reconnaissance.md)).
+- **Subdivisions** (ISO 3166-2): whether in this repository or a separate registry is undecided.
+- **`is_landlocked(code)`:** no source chosen; it is not derivable from `borders`.
+- **`source_hash`:** waits for a stable raw source; the current sources are not stable files.
+- **Any other breaking schema change:** waits for a consumer who needs one.
 
 See [`CHANGELOG.md`](./CHANGELOG.md) for release history and [`docs/decisions/`](./docs/decisions) for locked decisions.

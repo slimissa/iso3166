@@ -326,7 +326,7 @@ push does not — the pipeline is the freshness guarantee. ISO
 Three rules, all consequences of the same principle.
 
 **1. Never move a pushed tag.** A moved tag breaks anyone who has
-already fetched. If v2.3.0 pointed at a commit whose polling fix
+already fetched. If a pushed tag pointed at a commit whose polling fix
 hadn't landed, the tag stays where it is. The fix is in the next
 release.
 
