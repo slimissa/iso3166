@@ -280,6 +280,16 @@ v1.14.4 adds `.github/workflows/scheduled-checks.yml` (daily, advisory),
 scheduled run's last conclusion without stopping. The push-time audits
 in `validate.yml` are kept.
 
+### Rule 32 amendment — The attestation poll counts only the release's run
+
+Keyless Sigstore signing needs a CI identity, so the release's files are
+attested by `attest-release.yml` on `release: published`, after
+`release.sh` has created the GitHub release on the maintainer's machine.
+`release.sh` now waits for that run before writing the report. Selecting it
+by commit alone would also count a manual `workflow_dispatch` run that
+attests the same tag again, the same mistake Rule 32 removed from the CI
+polls; the poll filters on `event == "release"` and the workflow's name.
+
 ### Rule 35 amendment — A failing scheduled run opens one issue
 
 Until 2026-12-23 a red scheduled run only emailed the maintainer (GitHub

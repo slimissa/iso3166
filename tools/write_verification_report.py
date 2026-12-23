@@ -5,7 +5,8 @@ release.sh records every gate command and its exit code in a record file
 (one `<exit code><TAB><command>` line per command) and keeps the gate's
 output in a log. This tool turns them into the verification report:
 
-  - the date, commit, tag and the CI workflows that were polled;
+  - the date, commit, tag, the CI workflows that were polled and the
+    attestation result (--attestation, one line from release.sh);
   - "Gate commands:" and "Exit codes:", numbered the same, one per command
     that ran (the artifact freshness checks, then the gate);
   - the SHA-256 of the gate log, so that the log kept by the operator can be
@@ -81,7 +82,8 @@ def expected_rows(release_sh: Path) -> tuple[int, int]:
 
 
 def render(version: str, commit: str, tag: str, date: str, workflows: str,
-           rows: list[tuple[int, str]], log_sha: str, log_path: str) -> str:
+           rows: list[tuple[int, str]], log_sha: str, log_path: str,
+           attestation: str | None = None) -> str:
     failed = [r for r in rows if r[0] != 0]
     result = (f"PASS: all {len(rows)} commands exited 0" if not failed
               else f"FAIL: {len(failed)} of {len(rows)} commands exited non-zero")
@@ -101,6 +103,7 @@ def render(version: str, commit: str, tag: str, date: str, workflows: str,
         "",
         f"Workflows: {workflows}",
         "The release commit's CI completed green before the tag was pushed.",
+        f"Attestation: {attestation or 'not recorded'}",
         "",
         "## Gate evidence",
         "",
@@ -142,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="Record file: '<exit code>\\t<command>' per line.")
     p.add_argument("--gate-log", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--attestation", default=None,
+                   help="One line: the result of release.sh's attest-verify block.")
     p.add_argument("--release-script", type=Path, default=DEFAULT_RELEASE_SH,
                    help="release.sh to count the expected commands in "
                         "(default: scripts/release.sh next to tools/).")
@@ -177,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     report = render(a.version, a.commit, a.tag, a.date, a.workflows, rows,
-                    sha256_file(a.gate_log), str(a.gate_log))
+                    sha256_file(a.gate_log), str(a.gate_log), a.attestation)
     a.out.write_text(report, encoding="utf-8")
     sidecar = a.out.with_name(a.out.name + ".sha256")
     sidecar.write_text(f"{sha256_file(a.out)}  {a.out.as_posix()}\n",

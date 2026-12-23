@@ -74,6 +74,7 @@ cd "$REPO_ROOT"
 
 POLLED_WORKFLOWS=(
     "validate.yml"
+    "attest-release.yml"
 )
 # BEGIN run-temp
 # Every run gets its own temporary directory. A fixed path let a nested
@@ -815,6 +816,69 @@ PYEOF
     echo "  release created and verified"
 fi
 
+# BEGIN attest-verify
+# Publishing the release triggers .github/workflows/attest-release.yml, which
+# attests the tag's data files with Sigstore (keyless signing needs the
+# workflow's OIDC identity, so it cannot run here). Wait for that run, bounded
+# like the CI poll, then verify iso3166.json and registry_release.json from
+# the tag. A failure stops the release before its report; the tag is never
+# moved, and the attestation is run again by hand.
+ATTEST_WORKFLOW="attest-release"
+ATTEST_REPO="slimissa/iso3166"
+ATTEST_SUBJECTS=(iso3166.json registry_release.json)
+ATTEST_POLL_INTERVAL="${ATTEST_POLL_INTERVAL:-15}"
+ATTEST_POLL_MAX="${ATTEST_POLL_MAX:-40}"   # 10 minutes
+ATTEST_START_TIMEOUT="${ATTEST_START_TIMEOUT:-180}"
+ATTEST_RERUN="gh workflow run $ATTEST_WORKFLOW.yml -f tag=v$VERSION"
+ATTEST_RESULT=""
+if [ "$DRY_RUN" = "1" ]; then
+    echo "  would wait for the $ATTEST_WORKFLOW run (event release) on v$VERSION, at most $((ATTEST_POLL_INTERVAL * ATTEST_POLL_MAX))s"
+    for f in "${ATTEST_SUBJECTS[@]}"; do
+        echo "  would verify: gh attestation verify <$f at v$VERSION> --repo $ATTEST_REPO"
+    done
+else
+    ATTEST_SHA=$(git rev-list -n1 "v$VERSION")
+    ATTEST_URL="https://github.com/$ATTEST_REPO/actions/workflows/$ATTEST_WORKFLOW.yml"
+    attest_fail() {
+        die "attestation of v$VERSION: $1; run: $ATTEST_URL; attest again with: $ATTEST_RERUN (the tag is not moved)"
+    }
+    elapsed=0
+    ATTEST_DONE=""
+    while [ "$elapsed" -lt $((ATTEST_POLL_INTERVAL * ATTEST_POLL_MAX)) ]; do
+        sleep "$ATTEST_POLL_INTERVAL"
+        elapsed=$((elapsed + ATTEST_POLL_INTERVAL))
+        RUN=$(gh run list --workflow "$ATTEST_WORKFLOW.yml" --event release --limit 20 \
+            --json headSha,status,conclusion,event,workflowName,url \
+            --jq "[.[] | select(.headSha == \"$ATTEST_SHA\" and .event == \"release\" and .workflowName == \"$ATTEST_WORKFLOW\")][0] | select(. != null) | \"\(.status)|\(.conclusion // \"pending\")|\(.url)\"" \
+            2>/dev/null || echo "")
+        if [ -z "$RUN" ]; then
+            if [ "$elapsed" -ge "$ATTEST_START_TIMEOUT" ]; then
+                attest_fail "no $ATTEST_WORKFLOW run for v$VERSION appeared within ${ATTEST_START_TIMEOUT}s"
+            fi
+            echo "  no attestation run yet (${elapsed}s)"
+            continue
+        fi
+        IFS='|' read -r a_status a_conclusion ATTEST_URL <<< "$RUN"
+        if [ "$a_status" != "completed" ]; then
+            echo "  attestation run $a_status (${elapsed}s)"
+            continue
+        fi
+        [ "$a_conclusion" = "success" ] || attest_fail "the $ATTEST_WORKFLOW run concluded '$a_conclusion'"
+        ATTEST_DONE=1
+        break
+    done
+    [ -n "$ATTEST_DONE" ] || attest_fail "the $ATTEST_WORKFLOW run did not complete within $((ATTEST_POLL_INTERVAL * ATTEST_POLL_MAX))s"
+    mkdir -p "$RELEASE_TMP/attest"
+    for f in "${ATTEST_SUBJECTS[@]}"; do
+        git show "v$VERSION:$f" > "$RELEASE_TMP/attest/$f" || attest_fail "cannot read $f at v$VERSION"
+        gh attestation verify "$RELEASE_TMP/attest/$f" --repo "$ATTEST_REPO" > /dev/null \
+            || attest_fail "gh attestation verify failed for $f"
+    done
+    ATTEST_RESULT="verified ${ATTEST_SUBJECTS[*]} at v$VERSION with gh attestation verify --repo $ATTEST_REPO (run $ATTEST_URL)"
+    echo "  attestation $ATTEST_RESULT"
+fi
+# END attest-verify
+
 # --- step 7: verification report ---------------------------------------
 
 step "7/7 verification report"
@@ -828,6 +892,7 @@ if [ "$DRY_RUN" = "0" ]; then
         --version "$VERSION" --commit "$TAG_SHA" --tag "v$VERSION" \
         --date "$TODAY" --workflows "${POLLED_WORKFLOWS[*]}" \
         --gate-rec "$GATE_REC" --gate-log "$GATE_LOG" --out "$REPORT" \
+        --attestation "$ATTEST_RESULT" \
         || die "could not write the verification report (no gate evidence recorded?)"
 
     # released_at is the tag date: written after the tag, in this commit, and

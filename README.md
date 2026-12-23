@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1067 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1086 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1006,7 +1006,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (731 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (750 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 731 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 750 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1067** |
+| **Total** | | **1086** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1072,7 +1072,9 @@ The [`Makefile`](./Makefile) at the repository root names the commands that alre
 
 ## 14. Continuous integration
 
-Two workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
+Three workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
+
+[`.github/workflows/attest-release.yml`](./.github/workflows/attest-release.yml) runs when a release is published (and on manual dispatch with a `tag` input, to attest an existing tag again): it attests the tag's data files with GitHub artifact attestations (`actions/attest-build-provenance`, Sigstore-backed). Its subjects are `tools/release_paths.py --attest-subjects`: `iso3166.json`, every export, the four wrapper copies and `registry_release.json`, each named by its path; a missing subject fails the run. Only its job has permissions (`contents: read`, `id-token: write`, `attestations: write`). `release.sh` waits for it after step 6 (see [Verify a release](#verify-a-release)).
 
 [`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission by default, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. A last job, `escalate`, is the only one with a write permission (`issues`): a failing scheduled run opens the issue "Scheduled checks failing" or comments on it, listing each failing job and the run, and the next run in which every non-advisory job passes comments and closes it. `consumers-current` is listed as advisory in that issue and never opens or keeps it; a manual run never touches issues. The decision is `tools/scheduled_escalate.py`'s, tested offline; the job only runs `gh`. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity.
 
@@ -1126,13 +1128,25 @@ It requires bash 4+, git, `gh`, python3 and cargo, runs on Linux only (it uses G
 3. **Commit** `chore: release v<version>`, after checking that staged paths are not all ignored by the workflow's `paths-ignore`.
 4. **Push and wait for CI.** Every workflow run for the release SHA must complete with `success`. `release.sh` polls at a 20s interval for at most 90 iterations (30 minutes), and waits at most 180s for a run to start (`CI_POLL_INTERVAL`, `CI_POLL_MAX` and `CI_START_TIMEOUT` in `scripts/release.sh`). A run that does not start within the 180s start timeout, a failed run, or a poll timeout stops the release before the tag exists.
 5. **Tag** `v<version>` only on green. The tag message is read from the changelog section, checked for a header and body, written with `git tag -a -F ... --cleanup=verbatim`, read back with git and compared with the file; a mismatch or a wrong target deletes the local tag and pushes nothing. Then `git push origin v<version>`.
-6. **GitHub release** with `gh release create`; the body is read back and refused if it contains placeholder text.
-7. **Verification report.** Writes `docs/v<version>-verification.md` through `tools/write_verification_report.py`, committed and pushed with a sibling `docs/v<version>-verification.md.sha256`. Every command of the artifact freshness checks and of the gate is recorded with its exit code as it runs. The report lists them under **Gate commands:** and **Exit codes:**, numbered alike, with a `Result:` line and the SHA-256 of the gate log. The sibling file holds the report's own SHA-256 in the format `sha256sum -c` reads, run from the repository root. Each run keeps its record and log in its own `mktemp` directory (`$TMPDIR/iso3166-release.XXXXXX`, printed as `gate record:` and `gate log:` in step 2). An inherited path is ignored, so a `release.sh` run inside the gate cannot truncate the outer run's record. The gate log itself is not committed: keep it, and its hash shows it is the log the report describes. The v1.12.3 report is known to be incomplete (11 of about 38 commands); its correction is `docs/v1.12.3-verification-errata.md`, and the report and its hash are left as they were.
+6. **GitHub release** with `gh release create`; the body is read back and refused if it contains placeholder text. Publishing it starts `attest-release.yml`; `release.sh` waits for that run (event `release`, on the tag's commit; every 15s for at most 10 minutes, at most 180s for it to start) and verifies `iso3166.json` and `registry_release.json` from the tag with `gh attestation verify`. A failure stops the release before the report, with the run URL and the command that attests again (`gh workflow run attest-release.yml -f tag=v<version>`); the tag is never moved. `--dry-run` prints what it would wait for and verify.
+7. **Verification report.** Writes `docs/v<version>-verification.md` through `tools/write_verification_report.py` (with the attestation result as one line), committed and pushed with a sibling `docs/v<version>-verification.md.sha256`. Every command of the artifact freshness checks and of the gate is recorded with its exit code as it runs. The report lists them under **Gate commands:** and **Exit codes:**, numbered alike, with a `Result:` line and the SHA-256 of the gate log. The sibling file holds the report's own SHA-256 in the format `sha256sum -c` reads, run from the repository root. Each run keeps its record and log in its own `mktemp` directory (`$TMPDIR/iso3166-release.XXXXXX`, printed as `gate record:` and `gate log:` in step 2). An inherited path is ignored, so a `release.sh` run inside the gate cannot truncate the outer run's record. The gate log itself is not committed: keep it, and its hash shows it is the log the report describes. The v1.12.3 report is known to be incomplete (11 of about 38 commands); its correction is `docs/v1.12.3-verification-errata.md`, and the report and its hash are left as they were.
 
 **`--force`** resumes from a post-commit state: when `VERSION` already equals the target because a previous run committed the release but did not reach the tag. It skips bump, commit and push, checks that `HEAD` **is** the `chore: release v<version>` commit (a commit on top of it is refused, because the tag lands on `HEAD`) and is on `origin/main`, **re-runs the gate and the CI check**, and refuses if regeneration left uncommitted files, then tags, releases and writes the report. `--force` and `--dry-run` are mutually exclusive, and `tests/test_release_force.sh` exercises the mode; it runs in the release gate and in the `check-force-test` CI job. `docs/README-AUDIT-NOTES.md` records the failures behind the rules: never reset `VERSION` to re-run the script, never interrupt the CI wait.
 
 Sixty-six verification reports exist, `docs/v1.0.0-verification.md` through [`docs/v1.15.4-verification.md`](./docs/v1.15.4-verification.md), from v1.12.2 each recording the commands and exit codes of its gate (see step 7); the earlier ones record the date, commit, tag and workflows, and some add a hand-written summary of the gate. Tags are immutable. The shared release pattern is [`docs/RELEASE_PATTERN.md`](./docs/RELEASE_PATTERN.md).
 
+
+### Verify a release
+
+Each release's data files are attested by this repository's `attest-release` workflow. With the GitHub CLI, check a file you downloaded or installed against them:
+
+```bash
+gh attestation verify iso3166.json --repo slimissa/iso3166
+gh attestation verify registry_release.json --repo slimissa/iso3166
+gh attestation verify iso3166.parquet --repo slimissa/iso3166   # any export, or a wrapper's bundled iso3166.json
+```
+
+A pass means the file's SHA-256 is one this repository's workflow attested for a release tag, signed through Sigstore; the output names the workflow run. `registry_release.json` then gives the SHA-256 of every other released file. What an attestation does and does not prove is in [`SECURITY.md`](./SECURITY.md#data-integrity).
 ---
 
 ## 16. Versioning
@@ -1200,6 +1214,7 @@ iso3166/
   schema.json                               # JSON Schema for iso3166.json (schema version 1.0.0)
   .github/
     workflows/
+      attest-release.yml                    # Release provenance attestations for the tag's data files (release: published, manual)
       scheduled-checks.yml                  # Advisory network checks, daily; never a release gate (Rule 35)
       validate.yml                          # CI: 23 CI jobs
   bin/
@@ -1259,6 +1274,7 @@ iso3166/
     cross_language_consistency.json         # Shared fixture for all four wrappers (generated)
     test_api_misuse.py                      # The malformed-input contract: dated queries raise on a malformed date, per surface
     test_architecture.py                    # AST guardrail: export_aggregated.py must not read RAW JSON
+    test_attest_release.py                  # attest-release.yml, its derived subjects, and release.sh's attest-verify block against a fake gh
     test_cli.py                             # --raw prints one line for a null or empty-list value, in both CLIs
     test_cli_docstring_counts.py            # Each CLI's docstring states the subcommands argparse registers
     test_counts.json                        # Pinned count of collected tests, per file and in total

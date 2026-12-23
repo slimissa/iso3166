@@ -1,0 +1,78 @@
+name: attest-release
+
+# Provenance attestations for a release's data files. Keyless Sigstore
+# signing needs this workflow's OIDC identity, so it runs here, not in
+# scripts/release.sh, which waits for this run after publishing the release
+# and verifies iso3166.json and registry_release.json with
+# `gh attestation verify`.
+#
+# Subjects: tools/release_paths.py --attest-subjects, run from this
+# workflow's own commit against the tag's tree: iso3166.json, every export,
+# the four wrapper copies and registry_release.json. Each is named by its
+# path in the repository. A missing subject fails the run.
+#
+# A manual run attests an existing tag again (`gh workflow run
+# attest-release.yml -f tag=vX.Y.Z`); the tag is never moved.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to attest, vX.Y.Z"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: attest-release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  attest:
+    name: attest the tag's data files
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: tag is vX.Y.Z
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::tag must be vX.Y.Z, got '$TAG'"
+            exit 1
+          fi
+
+      - name: checkout this workflow's commit (the subject derivation)
+        uses: actions/checkout@v5
+        with:
+          path: src
+          persist-credentials: false
+
+      - name: checkout the tag
+        uses: actions/checkout@v5
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          path: tagged
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: subjects from release_paths.py
+        run: |
+          python3 src/tools/release_paths.py --root tagged --attest-subjects > "$RUNNER_TEMP/subjects.txt"
+          mapfile -t subjects < "$RUNNER_TEMP/subjects.txt"
+          (cd tagged && sha256sum -- "${subjects[@]}") > "$RUNNER_TEMP/subjects.sha256"
+          cat "$RUNNER_TEMP/subjects.sha256"
+          echo "attest-release: $TAG, ${#subjects[@]} subjects" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-checksums: ${{ runner.temp }}/subjects.sha256

@@ -769,6 +769,13 @@ the release's.
 `tests/test_release_ci_poll.py` pins the filter in both polls. The filter
 must exist before the first scheduled workflow does.
 
+Amendment (2026-12-23): a third poll waits for the release's attestation.
+After step 6 `release.sh` polls `attest-release.yml` and keeps only runs
+with `event == "release"`, `workflowName == "attest-release"` and the
+tag's commit as `headSha`: a manual re-attestation run of the same tag is
+not the release's run. `tests/test_release_ci_poll.py` pins that filter
+too, and the two CI polls stay as they are.
+
 Reference: ISO 3166 v1.14.2, from the ISO 10383 planner's gap report.
 
 ### 33. A Released CHANGELOG Heading Carries a Real Date

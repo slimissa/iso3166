@@ -13,7 +13,8 @@
 #   1. no --force            -> "VERSION already reads"            (exit 1)
 #   2. --force --dry-run     -> "mutually exclusive"               (exit 2)
 #   3. --force, release commit in a long history -> resumes, exit 0, and
-#      the report carries the gate evidence and a matching .sha256
+#      the report carries the gate evidence, the attestation line and a
+#      matching .sha256
 #   4. --force, no release commit for 0.0.2     -> clean error     (exit 1)
 #   5. mutation: the same release.sh with the resume check rewritten as
 #      `if ! git log | grep -q` must FAIL scenario 3. This proves
@@ -66,11 +67,17 @@ fail() { echo "FAIL $1" >&2; fails=$((fails + 1)); }
 # --- stubs --------------------------------------------------------------
 mkdir -p "$TMP/bin"
 
-# Stub gh: every CI run is green; release create/view succeed.
+# Stub gh: every CI run is green; release create/view succeed; the
+# attest-release run after step 6 is green and `gh attestation verify` passes
+# (that poll prints status|conclusion|url, the shape its --jq produces).
 cat > "$TMP/bin/gh" <<'GH'
 #!/usr/bin/env bash
 case "$1 $2" in
-    "run list")     echo "completed success" ;;
+    "run list")
+        case " $* " in
+            *" --event release "*) echo "completed|success|https://example.invalid/runs/1" ;;
+            *)                     echo "completed success" ;;
+        esac ;;
     "release view") echo "release body" ;;
     *)              : ;;
 esac
@@ -96,6 +103,8 @@ unset ISO3166_ALLOW_SYSTEM_PYTHON
 unset CURRENCY_SOURCE
 
 export PATH="$TMP/bin:$PATH"
+# The attestation poll sleeps once, for a second, instead of 15s.
+export ATTEST_POLL_INTERVAL=1
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 
 # build_repo DIR RELEASE_SH : a repo whose scripts/release.sh is RELEASE_SH
@@ -128,6 +137,9 @@ build_repo() {
         # Step 7 stages registry_release.json (the post-tag released_at stamp);
         # gen_registry_release.py is a stub here, so the file must exist.
         printf '{}\n' > registry_release.json
+        # The attestation block reads iso3166.json and registry_release.json
+        # from the tag.
+        printf '{}\n' > iso3166.json
         printf '0.0.0\n' > VERSION
         printf '# Changelog\n\n## [0.0.2] - 2000-01-02\n\n- two\n\n## [0.0.1] - 2000-01-01\n\n- one\n' > CHANGELOG.md
         git add -A && git commit -q -m "init"
@@ -218,6 +230,7 @@ if [ "$RC" -eq 0 ] \
    && git -C "$REPO" rev-parse -q --verify refs/tags/v0.0.1 >/dev/null \
    && grep -q "^Gate commands:" "$REPO/docs/v0.0.1-verification.md" \
    && grep -q "^Exit codes:" "$REPO/docs/v0.0.1-verification.md" \
+   && grep -q "^Attestation: verified iso3166.json registry_release.json at v0.0.1" "$REPO/docs/v0.0.1-verification.md" \
    && (cd "$REPO" && sha256sum -c --status docs/v0.0.1-verification.md.sha256); then
     pass "3. --force resumes from the post-commit state and tags v0.0.1 (exit 0)"
 else fail "3. --force resume (rc=$RC): $(tail -5 <<<"$OUT")"; fi

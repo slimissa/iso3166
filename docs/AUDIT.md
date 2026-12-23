@@ -19,6 +19,13 @@ ahead), `gen_iso4217_snapshot.py --check --at-tag` and `--check
 --at-latest`, `check_list_one_upstream.py`, `check_consumers_current.py`,
 and the four dependency audits that CI also runs on push.
 
+A fourth place runs on a release: `.github/workflows/attest-release.yml`
+(`release: published`, and manual dispatch with a `tag`) attests the
+tag's data files; its subjects are `release_paths.py --attest-subjects`.
+`release.sh` waits for that run after step 6 and runs `gh attestation
+verify` on `iso3166.json` and `registry_release.json` from the tag
+(block `attest-verify`).
+
 ## Category A — Producers
 
 Tools that write committed artifacts.

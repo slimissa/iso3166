@@ -25,6 +25,14 @@ The list is derived from the tree, never kept by hand:
           the release commit's file list names the contract its manifest
           was checked against, and staging it is a no-op on a clean tree.
 
+--attest-subjects prints the subset .github/workflows/attest-release.yml
+attests for a tag: the registry (the bumped site registry-meta-version) and
+the outputs of the producers in ATTESTED_PRODUCERS (the exports, the four
+wrapper copies, registry_release.json). It is selected from the same
+derivation, so a new export is attested without a second list. Every subject
+must exist under --root, and iso3166.json and registry_release.json (the two
+files release.sh verifies) must be among them; otherwise it exits 1.
+
 Every site with "generated_by" must be among its generator's outputs.
 tests/test_release_paths.py proves the list complete: in a copy of the tree
 it runs the bump, the README rewrite and every step-2 generator, and
@@ -33,9 +41,12 @@ compares the files that changed with this list.
 Usage:
     python3 tools/release_paths.py            # one path per line
     python3 tools/release_paths.py --explain  # path, then where it comes from
+    python3 tools/release_paths.py --attest-subjects [--root DIR]
 
 Exit codes:
     0  Printed the list.
+    1  --attest-subjects: a subject is missing under --root, or a required
+       subject is not derived.
     2  The derivation failed (a generator with no known output constant,
        a missing file, an unreadable release.sh or version_axes.json).
 """
@@ -174,16 +185,53 @@ def derive(root: Path = PROJECT_ROOT) -> dict[str, str]:
     return dict(sorted(paths.items()))
 
 
+# What attest-release.yml attests: the registry itself, and every output of
+# these producers (release.sh step 2). The files come from derive().
+ATTESTED_SITES = ("registry-meta-version",)
+ATTESTED_PRODUCERS = ("tools/export_csv.py", "tools/export_sql.py",
+                      "tools/export_parquet.py", "tools/export_aggregated.py",
+                      "tools/sync_wrappers.py", "tools/gen_registry_release.py")
+REQUIRED_SUBJECTS = ("iso3166.json", "registry_release.json")
+
+
+def attest_subjects(paths: dict[str, str]) -> list[str]:
+    """The attested subset of derive()'s paths, sorted."""
+    wanted = {f"step 1: bumped site {s}" for s in ATTESTED_SITES}
+    wanted |= {f"step 2: {g}" for g in ATTESTED_PRODUCERS}
+    return sorted(p for p, why in paths.items() if why in wanted)
+
+
+def subject_problems(root: Path, subjects: list[str]) -> list[str]:
+    out = [f"{req}: required subject not derived" for req in REQUIRED_SUBJECTS
+           if req not in subjects]
+    out += [f"{p}: missing under {root}" for p in subjects if not (root / p).is_file()]
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Print the files a release commit may contain.")
     ap.add_argument("--explain", action="store_true", help="Also print where each path comes from.")
-    ap.add_argument("--root", type=Path, default=PROJECT_ROOT, help=argparse.SUPPRESS)
+    ap.add_argument("--attest-subjects", action="store_true",
+                    help="Print only the files attest-release.yml attests; exit 1 if one is missing.")
+    ap.add_argument("--root", type=Path, default=PROJECT_ROOT,
+                    help="The tree to derive from (default: this repository).")
     args = ap.parse_args(argv)
+    root = args.root.resolve()
     try:
-        paths = derive(args.root.resolve())
+        paths = derive(root)
     except DerivationError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    if args.attest_subjects:
+        subjects = attest_subjects(paths)
+        problems = subject_problems(root, subjects)
+        if problems:
+            for line in problems:
+                print(f"error: {line}", file=sys.stderr)
+            return 1
+        for p in subjects:
+            print(f"{p}\t{paths[p]}" if args.explain else p)
+        return 0
     for p, why in paths.items():
         print(f"{p}\t{why}" if args.explain else p)
     return 0

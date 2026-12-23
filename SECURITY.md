@@ -79,7 +79,7 @@ Four areas:
 
 ## Data integrity
 
-Four mechanisms let a consumer or a reviewer check what they hold. Each
+Five mechanisms let a consumer or a reviewer check what they hold. Each
 has a limit.
 
 1. **`registry_release.json`** lists the SHA-256 and size of every released
@@ -111,6 +111,17 @@ has a limit.
    this repository recomputes a hash. A hash lets someone who holds a copy
    of the document confirm it is the one that was read; it does not show
    that the date was read from it correctly.
+5. **Release attestations.** When a release is published,
+   `.github/workflows/attest-release.yml` attests the tag's data files
+   (`iso3166.json`, every export, the four wrapper copies and
+   `registry_release.json`) with GitHub artifact attestations, signed
+   through Sigstore with the workflow's own identity; `scripts/release.sh` verifies
+   two of them before it writes the release's report. `gh attestation verify
+   <file> --repo slimissa/iso3166` proves that these bytes are the files at
+   that tag, attested by this repository's workflow. Its limits: it is not a
+   reproducible build (the files are committed and attested as they are, not
+   rebuilt from their sources), and it says nothing about the correctness of
+   the data. A file attested with an error in it verifies.
 
 The control for what these mechanisms cannot see is review: the diff of a
 release and the receipts in `docs/README-AUDIT-NOTES.md`.
