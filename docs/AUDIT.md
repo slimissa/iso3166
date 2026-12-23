@@ -26,6 +26,10 @@ tag's data files; its subjects are `release_paths.py --attest-subjects`.
 verify` on `iso3166.json` and `registry_release.json` from the tag
 (block `attest-verify`).
 
+`.github/workflows/scheduled-scorecard.yml` runs OpenSSF Scorecard weekly
+and uploads SARIF to code scanning. It checks the repository's practices,
+not a tool's output, and is never a gate.
+
 ## Category A — Producers
 
 Tools that write committed artifacts.

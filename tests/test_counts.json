@@ -1,5 +1,5 @@
 {
-  "total": 750,
+  "total": 755,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -58,6 +58,7 @@
     "tests/test_revendor_iso4217.py": 11,
     "tests/test_scheduled_escalate.py": 25,
     "tests/test_scheduled_workflow.py": 12,
+    "tests/test_scorecard_workflow.py": 5,
     "tests/test_security_policy.py": 7,
     "tests/test_snapshot_meta.py": 52,
     "tests/test_snapshot_sha256.py": 9,

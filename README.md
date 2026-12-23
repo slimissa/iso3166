@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1086 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1091 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1006,7 +1006,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (750 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (755 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 750 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 755 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1086** |
+| **Total** | | **1091** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1072,11 +1072,13 @@ The [`Makefile`](./Makefile) at the repository root names the commands that alre
 
 ## 14. Continuous integration
 
-Three workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
+Four workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
 
 [`.github/workflows/attest-release.yml`](./.github/workflows/attest-release.yml) runs when a release is published (and on manual dispatch with a `tag` input, to attest an existing tag again): it attests the tag's data files with GitHub artifact attestations (`actions/attest-build-provenance`, Sigstore-backed). Its subjects are `tools/release_paths.py --attest-subjects`: `iso3166.json`, every export, the four wrapper copies and `registry_release.json`, each named by its path; a missing subject fails the run. Only its job has permissions (`contents: read`, `id-token: write`, `attestations: write`). `release.sh` waits for it after step 6 (see [Verify a release](#verify-a-release)).
 
 [`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission by default, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. A last job, `escalate`, is the only one with a write permission (`issues`): a failing scheduled run opens the issue "Scheduled checks failing" or comments on it, listing each failing job and the run, and the next run in which every non-advisory job passes comments and closes it. `consumers-current` is listed as advisory in that issue and never opens or keeps it; a manual run never touches issues. The decision is `tools/scheduled_escalate.py`'s, tested offline; the job only runs `gh`. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity.
+
+[`.github/workflows/scheduled-scorecard.yml`](./.github/workflows/scheduled-scorecard.yml) runs OpenSSF Scorecard (`ossf/scorecard-action`) weekly and on manual dispatch, never on push and never as a release gate, and uploads its results as SARIF to GitHub code scanning (the repository's Security tab). It does not publish them to the Scorecard API, so its job holds one permission, `security-events: write`, and there is no Scorecard badge.
 
 There is no sanctions workflow. `sanctions-freshness.yml` does not exist: sanctions is not scheduled; it waits on a maintainer decision.
 
@@ -1216,6 +1218,7 @@ iso3166/
     workflows/
       attest-release.yml                    # Release provenance attestations for the tag's data files (release: published, manual)
       scheduled-checks.yml                  # Advisory network checks, daily; never a release gate (Rule 35)
+      scheduled-scorecard.yml               # OpenSSF Scorecard, weekly; SARIF to code scanning, results not published
       validate.yml                          # CI: 23 CI jobs
   bin/
     iso3166                                 # Repo-local shim: installed `iso3166` if present, else tools/iso3166_cli.py
@@ -1297,6 +1300,7 @@ iso3166/
     test_check_consumers_current.py         # check_consumers_current.py reads served metadata, exits 0/1/2
     test_decision_index.py                  # docs/decisions/README.md lists every file once, with its own title, status and date; README section 18 counts agree
     test_check_list_one_upstream.py         # check_list_one_upstream.py against synthetic XML (file:// and 127.0.0.1), exits 0/1/2, writes nothing
+    test_scorecard_workflow.py              # scheduled-scorecard.yml: weekly and manual, security-events: write only, SARIF upload, exempt by name
     test_scheduled_workflow.py              # scheduled-checks.yml: schedule and dispatch only, read-only but escalate (issues), nine checks, the escalate job; release.sh exempts it
     test_scheduled_escalate.py              # scheduled_escalate.py's decision table, and the escalate step run against a fake gh
     test_security_policy.py                 # SECURITY.md: advisory URL, every path it names exists; the List One parser refuses external entities and amplification
