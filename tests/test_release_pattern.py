@@ -105,6 +105,10 @@ def test_rule_35_scheduled_checks():
     assert "`2705d3f` moved `wrappers/rust/Cargo.lock` to `serde_json` 1.0.157" in pattern, \
         "Rule 35 lost its reference: v1.14.3, the serde_json advisories of 2026-12-06"
     assert "### Rule 35" in notes, "Missing Rule 35 receipt in README-AUDIT-NOTES.md"
+    assert ("Amendment (2026-12-23): a failing scheduled run opens or updates one "
+            "issue, and the next green run closes it.") in pattern, \
+        "Rule 35 lost its amendment: one issue for a failing scheduled run"
+    assert "### Rule 35 amendment — A failing scheduled run opens one issue" in notes
     assert "# BEGIN scheduled-checks" in release
     assert Path(".github/workflows/scheduled-checks.yml").is_file()
 

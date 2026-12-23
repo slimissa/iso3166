@@ -834,6 +834,19 @@ disables a schedule after 60 days without repository activity. The
 push-time audits in `validate.yml` stay: a new dependency is audited by
 the commit that adds it.
 
+Amendment (2026-12-23): a failing scheduled run opens or updates one
+issue, and the next green run closes it. An email to one person is easy to
+miss and leaves no record in the repository. The workflow's last job,
+`escalate`, needs every other job, runs with `if: always()` and is the
+only job with a write permission (`issues: write`; the workflow default
+stays `contents: read`). `tools/scheduled_escalate.py` decides, offline
+and tested: a failing or cancelled job other than `consumers-current`
+opens the issue "Scheduled checks failing" or comments on it, listing
+each failing job and the run URL; a run in which every non-advisory job
+passes comments, naming the run, and closes it. `consumers-current` is
+listed as advisory in the issue and never opens or keeps one; a manual
+run never touches issues. The email still goes out.
+
 Rule 25 is unchanged and complementary. `check_registry_freshness.py`
 needs no network: it reads the tree and today's date, and since v1.12.13
 its red CI on day 366 is the intended forcing function, so it stays in CI

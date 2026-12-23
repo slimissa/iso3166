@@ -54,17 +54,62 @@ def test_triggers_are_the_schedule_and_manual_dispatch_only():
     assert not on["workflow_dispatch"]
 
 
-def test_read_only_no_secrets_no_issues():
+def test_read_only_by_default_no_secrets_no_pushes():
     assert DOC["permissions"] == {"contents": "read"}
-    for job in DOC["jobs"].values():
-        assert "permissions" not in job
     assert "secrets." not in TEXT
-    for word in ("issues:", "gh issue", "git push", "git commit"):
+    for word in ("git push", "git commit"):
         assert word not in TEXT
 
 
+def test_only_escalate_gains_a_write_permission_and_it_is_issues():
+    for name, job in DOC["jobs"].items():
+        if name == "escalate":
+            assert job["permissions"] == {"contents": "read", "issues": "write"}
+        else:
+            assert "permissions" not in job, name
+    writes = {name for name, job in DOC["jobs"].items()
+              for level in (job.get("permissions") or {}).values() if level == "write"}
+    assert writes == {"escalate"}
+
+
+def test_the_escalate_job():
+    job = DOC["jobs"]["escalate"]
+    assert list(DOC["jobs"])[-1] == "escalate"
+    assert job["needs"] == list(COMMANDS), "escalate needs every other job, in order"
+    assert job["if"] == "always()"
+    assert job["env"]["TITLE"] == "Scheduled checks failing"
+    assert job["env"]["NEEDS"] == "${{ toJSON(needs) }}"
+    assert job["env"]["GH_TOKEN"] == "${{ github.token }}"
+    run = [s for s in job["steps"] if "run" in s][-1]["run"]
+    assert "python3 tools/scheduled_escalate.py" in run
+    assert 'if [ "$EVENT" = schedule ]; then' in run
+    for cmd in ("gh issue create", "gh issue comment", "gh issue close"):
+        assert cmd in run
+    # gh issue appears nowhere else in the workflow.
+    others = TEXT.split("\n  escalate:\n", 1)[0]
+    assert "gh issue" not in others and "issues:" not in others
+
+
+def test_the_tool_and_the_workflow_agree_on_the_title():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "scheduled_escalate", ROOT / "tools" / "scheduled_escalate.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert DOC["jobs"]["escalate"]["env"]["TITLE"] == mod.TITLE
+    assert mod.ADVISORY == {"consumers-current"}
+
+
+def test_consumers_current_exports_its_exit_code():
+    job = DOC["jobs"]["consumers-current"]
+    assert job["outputs"] == {"rc": "${{ steps.check.outputs.rc }}"}
+    step = _check_step("consumers-current")
+    assert step["id"] == "check"
+    assert 'echo "rc=$rc" >> "$GITHUB_OUTPUT"' in step["run"]
+
+
 def test_the_jobs_and_their_commands():
-    assert list(DOC["jobs"]) == list(COMMANDS)
+    assert list(DOC["jobs"]) == [*COMMANDS, "escalate"]
     # Only a consumer's lag, which this repository cannot fix, may fail
     # without failing the run (Rule 35).
     lenient = {j for j, body in DOC["jobs"].items() if body.get("continue-on-error")}
@@ -108,6 +153,7 @@ def test_the_header_says_advisory_email_and_the_60_day_rule():
     flat = " ".join(header.replace("#", " ").split())
     assert "Advisory, never a release gate (Rule 35)" in flat
     assert "A failed run emails the maintainer" in flat
+    assert "A manual run never touches issues" in flat
     assert "GitHub disables a scheduled workflow after 60 days without repository activity" in flat
 
 

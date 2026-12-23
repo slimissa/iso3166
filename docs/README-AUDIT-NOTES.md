@@ -280,6 +280,19 @@ v1.14.4 adds `.github/workflows/scheduled-checks.yml` (daily, advisory),
 scheduled run's last conclusion without stopping. The push-time audits
 in `validate.yml` are kept.
 
+### Rule 35 amendment — A failing scheduled run opens one issue
+
+Until 2026-12-23 a red scheduled run only emailed the maintainer (GitHub
+notifies whoever last changed the cron line), and nothing in the
+repository recorded that a scheduled check was failing or since when. ISO
+10383's `check-sources.yml` upserts one issue by title with `gh issue`;
+Exchange Calendar's `tools/cargo_audit_escalate.py` puts the decision in
+an offline-tested Python tool and leaves only the `gh` calls to the
+workflow, and its manual runs never touch issues. This registry follows
+the second shape: `tools/scheduled_escalate.py` and a final `escalate` job
+with `issues: write` on that job only. The paragraph is an amendment to
+Rule 35 in `docs/RELEASE_PATTERN.md`, not a new number.
+
 ### Rule B amendment — A check that could not run is not a finding
 
 On 2026-12-08 `scripts/release.sh 1.14.4` was started without the
