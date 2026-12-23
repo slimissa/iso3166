@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.6] — 2026-12-23
+
 Integrity and hardening, second part: each release's data files are attested in CI with GitHub artifact attestations (Sigstore), and `release.sh` verifies two of them before writing the release's report; OpenSSF Scorecard runs weekly with results in code scanning; Dependabot opens grouped weekly version updates for five ecosystems.
 
 Consumer impact: none. No data value changes; two new workflows, `.github/dependabot.yml`, a new `release.sh` step after the GitHub release, one tool option, documentation and tests. A consumer can now check a downloaded file with `gh attestation verify <file> --repo slimissa/iso3166 --signer-workflow slimissa/iso3166/.github/workflows/attest-release.yml` (GitHub CLI 2.49 or later).
