@@ -18,7 +18,12 @@ The list is derived from the tree, never kept by hand:
           step 2); each generator's outputs are read from its own module
           constants (OUTPUT_NAME, OUTPUT, AGGREGATED_OUTPUT, TARGETS,
           FIXTURE, OUT, OUT_NAME). A generator that names none of them is an
-          error, so a new generator cannot be left out silently.
+          error, so a new generator cannot be left out silently;
+  contract the schema a step-2 generator validates its output against
+          (module constant SCHEMA_NAME: registry_release.schema.json for
+          tools/gen_registry_release.py). No step writes it; it is listed so
+          the release commit's file list names the contract its manifest
+          was checked against, and staging it is a no-op on a clean tree.
 
 Every site with "generated_by" must be among its generator's outputs.
 tests/test_release_paths.py proves the list complete: in a copy of the tree
@@ -48,6 +53,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Module constants that name a generator's output, and how to read them.
 OUTPUT_CONSTANTS = ("OUTPUT_NAME", "OUTPUT", "AGGREGATED_OUTPUT", "TARGETS",
                     "FIXTURE", "OUT", "OUT_NAME")
+# Module constants that name the schema a generator's --check validates against.
+CONTRACT_CONSTANTS = ("SCHEMA_NAME",)
 STEP2_START = re.compile(r'^step "2/7 ')
 STEP2_END = re.compile(r'^\s*GATE_LOG=')
 GENERATOR_LINE = re.compile(r'^\s+python3 tools/([A-Za-z0-9_]+)\.py\s*$')
@@ -146,6 +153,12 @@ def derive(root: Path = PROJECT_ROOT) -> dict[str, str]:
         by_generator[gen] = generator_outputs(root, gen)
         for p in by_generator[gen]:
             paths.setdefault(p, f"step 2: tools/{gen}.py")
+    for gen in by_generator:
+        module = _load(root, gen)
+        for const in CONTRACT_CONSTANTS:
+            if hasattr(module, const):
+                paths.setdefault(_rel(root, getattr(module, const)),
+                                 f"contract: the schema tools/{gen}.py --check validates against")
     for s in sites:
         g = s.get("generated_by")
         if g is None:

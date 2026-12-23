@@ -42,11 +42,15 @@ Fields (registry_release.schema.json is the contract):
                      (scripts/release.sh), claims (tools/release_claims.json)
     vendors          vendored snapshots (ISO 4217: version, review_by)
 
-Check (write and --check):
+Checks (write and --check):
     snapshot pin     each vendored snapshot's sibling .meta.json carries a
                      top-level snapshot_sha256 equal to the sha256 of the
                      snapshot's bytes; a missing or different value is DRIFT
                      (exit 1), naming both hashes, and nothing is written
+    schema           --check validates the committed registry_release.json
+                     against registry_release.schema.json (draft 2020-12,
+                     with format checking) before any other check; an
+                     invalid file is SCHEMA (exit 1), one line per error
 
 Usage:
     python3 tools/gen_registry_release.py                       # write
@@ -61,8 +65,8 @@ stamp.
 
 Exit codes:
     0  written / the committed file matches.
-    1  the committed file differs from the tree, or a vendored snapshot
-       differs from its meta's snapshot_sha256.
+    1  the committed file differs from the tree, fails the schema, or a
+       vendored snapshot differs from its meta's snapshot_sha256.
     2  usage error or a missing or unreadable input.
 """
 from __future__ import annotations
@@ -101,6 +105,7 @@ FILES: tuple[tuple[str, str], ...] = (
     ("wrappers/rust/iso3166.json", "bundled"),
 )
 VENDORS = (("iso4217", "tools/iso4217_snapshot.json"),)
+SCHEMA_NAME = "registry_release.schema.json"
 
 SUITES = {
     "Root (Python)": "root",
@@ -184,6 +189,23 @@ def snapshot_pin_problems(root: Path) -> list[str]:
             out.append(f"{meta_rel}: snapshot_sha256 is missing; {rel} hashes to {actual}")
         elif pinned != actual:
             out.append(f"{meta_rel}: snapshot_sha256 is {pinned}, but {rel} hashes to {actual}")
+    return out
+
+
+def schema_problems(root: Path, doc: Any) -> list[str]:
+    """registry_release.json against registry_release.schema.json."""
+    try:
+        import jsonschema
+    except ImportError as exc:
+        raise InputError("jsonschema is not installed (pip install -r "
+                         "requirements-dev.txt -c constraints.txt)") from exc
+    schema = _json(root, SCHEMA_NAME)
+    validator = jsonschema.Draft202012Validator(
+        schema, format_checker=jsonschema.FormatChecker())
+    out = []
+    for err in sorted(validator.iter_errors(doc), key=lambda e: list(e.absolute_path)):
+        where = "/".join(str(p) for p in err.absolute_path) or "(top level)"
+        out.append(f"{where}: {err.message}")
     return out
 
 
@@ -301,6 +323,17 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: --version {args.version} but VERSION is {version}",
                   file=sys.stderr)
             return 2
+        if args.check:
+            committed = committed_manifest(out)
+            if committed is None:
+                print(f"error: {OUT_NAME}: not found or not JSON; "
+                      "run tools/gen_registry_release.py", file=sys.stderr)
+                return 2
+            bad = schema_problems(root, committed)
+            if bad:
+                for line in bad:
+                    print(f"SCHEMA: {OUT_NAME}: {line}", file=sys.stderr)
+                return 1
         pins = snapshot_pin_problems(root)
         if pins:
             for line in pins:

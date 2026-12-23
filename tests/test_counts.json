@@ -1,5 +1,5 @@
 {
-  "total": 686,
+  "total": 702,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -43,6 +43,7 @@
     "tests/test_readme_vendored_iso4217.py": 5,
     "tests/test_readme_withdrawal_counts.py": 5,
     "tests/test_registry_release_released_at.py": 6,
+    "tests/test_registry_release_schema_check.py": 16,
     "tests/test_registry_release_tagged_null.py": 7,
     "tests/test_release_ci_poll.py": 4,
     "tests/test_release_claims_preflight.py": 3,

@@ -36,6 +36,9 @@ NOT_CHANGED_BY_A_BUMP = {
     "iso3166.european.csv": "the CSV exports carry no version",
     "iso3166.tsv": "the CSV exports carry no version",
     "tests/cross_language_consistency.json": "the fixture carries no version",
+    "registry_release.schema.json": (
+        "the contract gen_registry_release.py --check validates against; no step "
+        "writes it (release_paths.py lists it as 'contract')"),
     "docs/withdrawn-completeness.md": (
         "gen_withdrawn_doc.py writes only its generated succession section, "
         "which carries no version"),

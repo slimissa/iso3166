@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1022 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1038 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.4 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1006,14 +1006,14 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (686 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (702 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
 | 33 | `bash tests/test_release_force.sh` | A regression in `release.sh --force` resume mode or in the gate's fail-closed behavior: 9 scenarios in a throwaway repository, two of them mutations that must be caught, two that refuse a commit on top of the release commit and an uncommitted regeneration |
 | 34 | `check_cross_language.sh --probe-list` | A wrapper that disagrees on a lookup of a code in `tools/cross_language_codes.txt` (US GB JP TW XK UK, the list CI probes) |
 | 35 | `cargo clippy --all-targets -- -D warnings` | A clippy warning in the Rust crate |
-| 36 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; a vendored snapshot whose bytes differ from its meta's `snapshot_sha256`; or a `released_at` that is not `null` in the tree about to be tagged |
+| 36 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that fails `registry_release.schema.json` (checked first: a missing or extra key, a wrong type, a bad date or hash), or that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; a vendored snapshot whose bytes differ from its meta's `snapshot_sha256`; or a `released_at` that is not `null` in the tree about to be tagged |
 
 The gate is not the whole test surface. The JavaScript suite (`npm test`), the Go suite (`go test`) and the Rust suite (`cargo test`) run in CI only, in `wrapper-javascript`, `wrapper-go` and `wrapper-rust`. The full wrapper surface is gated by the CI check the release script waits for before tagging.
 
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 686 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 702 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1022** |
+| **Total** | | **1038** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1300,6 +1300,7 @@ iso3166/
     test_changelog_unreleased.py           # A CHANGELOG with [Unreleased] above the version heading passes both version checks
     test_registry_release_released_at.py    # released is the data date, released_at the tag date (stamped after the tag, ignored by --check)
     test_registry_release_tagged_null.py    # released_at is null in every tagged tree: releases on different days and the same day; the 95b020a regression
+    test_registry_release_schema_check.py   # --check validates registry_release.json against its schema first; one test per mutation class
     test_gen_registry_release.py            # registry_release.json matches the tree, validates, and lists 16 artifacts with matching SHA-256
     test_validate_require_schema.py         # validate.py --require-schema exits 2 without jsonschema
     test_validate_snapshot_value.py         # validate.py's snapshot-value layer fails on one wrong value in each of seven fields
@@ -1335,7 +1336,7 @@ iso3166/
     build_introduced_snapshot.py            # Generate introduced_snapshot.json: adopted ISO rows of the ledger, then the 1974 list and wikipedia_dates.json
     build_withdrawal_dates.py               # Write the adopted rows of withdrawal_evidence.json into iso3166.json (--apply); the one way a withdrawal_date changes
     cadence.py                              # review_by = vendored_at + 1 cadence period (monthly, quarterly, yearly)
-    gen_registry_release.py                 # Writes registry_release.json; --check --version X.Y.Z compares it byte for byte; --release also requires released_at null; both refuse a snapshot that differs from its snapshot_sha256
+    gen_registry_release.py                 # Writes registry_release.json; --check --version X.Y.Z validates it against registry_release.schema.json, then compares it byte for byte; --release also requires released_at null; both refuse a snapshot that differs from its snapshot_sha256
     check_cli_agreement.sh                  # The repo CLI and the packaged CLI print the same bytes for --raw
     check_cross_language.sh                 # Run a lookup through all four wrappers and diff the output
     check_doc_status.py                     # Status lines carry a recheck date that has not passed
@@ -1396,7 +1397,7 @@ iso3166/
     parse_source.py                         # Frozen ground-truth code sets
     patterns.py                             # Regular expressions shared by more than one tool
     release_claims.json                     # Machine-checkable claims per version
-    release_paths.py                        # The files a release commit stages: bumped sites + step-2 outputs, derived (release.sh step 3)
+    release_paths.py                        # The files a release commit stages: bumped sites + step-2 outputs + the manifest's schema, derived (release.sh step 3)
     revendor_iso4217.py                     # Vendor slimissa/iso4217 at a tag: snapshot and meta file (pins, dates, review_by); stages nothing
     sync_wrappers.py                        # Copy iso3166.json into the four wrapper directories (--check)
     validate.py                             # Seven-layer validator (--require-schema fails when the schema layer cannot run)
