@@ -10,22 +10,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Integrity and hardening, second part: each release's data files are attested in CI with GitHub artifact attestations (Sigstore), and `release.sh` verifies two of them before writing the release's report; OpenSSF Scorecard runs weekly with results in code scanning; Dependabot opens grouped weekly version updates for five ecosystems.
 
-Consumer impact: none. No data value changes; two new workflows, `.github/dependabot.yml`, a new `release.sh` step after the GitHub release, one tool option, documentation and tests. A consumer can now check a downloaded file with `gh attestation verify <file> --repo slimissa/iso3166`.
+Consumer impact: none. No data value changes; two new workflows, `.github/dependabot.yml`, a new `release.sh` step after the GitHub release, one tool option, documentation and tests. A consumer can now check a downloaded file with `gh attestation verify <file> --repo slimissa/iso3166 --signer-workflow slimissa/iso3166/.github/workflows/attest-release.yml` (GitHub CLI 2.49 or later).
 
 ### Added
 
 - `.github/workflows/attest-release.yml`: on `release: published`, and on manual dispatch with a `tag` input to attest an existing tag again, attests the tag's data files with `actions/attest-build-provenance@v4` (`subject-checksums`, each subject named by its path): `iso3166.json`, the ten exports, the four wrapper copies and `registry_release.json`. The subjects are `tools/release_paths.py --attest-subjects`, run from the workflow's commit against the tag's tree; a missing subject fails the run. Workflow permissions are empty; the job has `contents: read`, `id-token: write`, `attestations: write`.
 - `tools/release_paths.py --attest-subjects [--root DIR]`: the attested subset of the release paths (the registry and the outputs of the export generators, `sync_wrappers.py` and `gen_registry_release.py`); exits 1 when a subject is missing or `iso3166.json` or `registry_release.json` is not derived.
-- `scripts/release.sh`, block `attest-verify` after step 6: waits for the `attest-release` run on the tag (event `release`, the workflow's name and the tag's commit; every 15s, at most 10 minutes, at most 180s to start), then runs `gh attestation verify` on `iso3166.json` and `registry_release.json` from the tag. Success prints one line; a failure stops the release before its report with the run URL and `gh workflow run attest-release.yml -f tag=vX.Y.Z`. The tag is never moved. `--dry-run` prints what it would wait for and verify. `attest-release.yml` is in `POLLED_WORKFLOWS`. The verification report records the result (`Attestation:`; `tools/write_verification_report.py --attestation`).
+- `scripts/release.sh`, block `attest-verify` after step 6: waits for the `attest-release` run on the tag (event `release`, the workflow's name and the tag's commit; every 15s, at most 10 minutes, at most 180s to start), then runs `gh attestation verify --signer-workflow slimissa/iso3166/.github/workflows/attest-release.yml` on `iso3166.json` and `registry_release.json` from the tag (`--repo` alone would accept any workflow of the repository). Success prints one line; a failure stops the release before its report with the run URL and `gh workflow run attest-release.yml -f tag=vX.Y.Z`. The tag is never moved. `--dry-run` prints what it would wait for and verify. `attest-release.yml` is in `POLLED_WORKFLOWS`. The verification report records the result (`Attestation:`; `tools/write_verification_report.py --attestation`).
+- `scripts/release.sh`, preflight block `gh-attestation`: the GitHub CLI must offer `gh attestation verify --signer-workflow` (2.49 or later; Ubuntu 24.04 ships 2.45), checked before anything is tagged; a real run stops naming the installed version, a `--dry-run` warns.
 - `.github/workflows/scheduled-scorecard.yml`: OpenSSF Scorecard (`ossf/scorecard-action@v2.6.0`) weekly and on manual dispatch; SARIF uploaded to code scanning with `github/codeql-action/upload-sarif@v4`; results not published, so the job holds `security-events: write` alone. The `schedule` prefix keeps it out of `POLLED_WORKFLOWS`.
 - `.github/dependabot.yml`: `cargo` (`/wrappers/rust`), `gomod` (`/wrappers/go`), `npm` (`/wrappers/javascript`), `pip` (`/`), `github-actions` (`/`); weekly; minor and patch updates grouped per ecosystem; at most 5 open pull requests per ecosystem. `CONTRIBUTING.md` says how a Dependabot pull request is handled.
-- Tests: `tests/test_attest_release.py` (18 tests; the workflow, the subjects, the `release.sh` block against a fake `gh`, the report line), `tests/test_scorecard_workflow.py` (5), `tests/test_dependabot.py` (4); `tests/test_release_ci_poll.py` pins the attestation poll's filter; `tests/test_release_force.sh` scenario 3 checks the report's attestation line.
+- Tests: `tests/test_attest_release.py` (25 tests; the workflow, the subjects, the `release.sh` block against a fake `gh`, the report line, the install step, the `gh-attestation` preflight block), `tests/test_scorecard_workflow.py` (5), `tests/test_dependabot.py` (4); `tests/test_release_ci_poll.py` pins the attestation poll's filter; `tests/test_release_force.sh` scenario 3 checks the report's attestation line.
 
 ### Changed
 
 - Rule 32 in `docs/RELEASE_PATTERN.md` gains a dated amendment (2026-12-23): the attestation poll keeps only release runs of `attest-release` on the tag's commit; receipt in `docs/README-AUDIT-NOTES.md`, pinned by `tests/test_release_pattern.py`.
 - README (section 14, four workflows; section 15, step 6 and a new "Verify a release" subsection with the `gh attestation verify` commands; the trees; section 24 item 1, which keeps `datapackage.json`), `SECURITY.md` (data integrity, mechanism 5: what an attestation proves and does not), `CONTRIBUTING.md` and `docs/AUDIT.md` follow.
-- Test counts: root suite 731 → 759, README total 1067 → 1095.
+- Test counts: root suite 731 → 766, README total 1067 → 1102.
+
+### Fixed
+
+- `attest-release.yml` installs `requirements-dev.txt` with `constraints.txt` before deriving the subjects. The derivation imports the tag's generators, and `tools/export_aggregated.py` exits 2 on import without pandas; the first manual run, on v1.15.5, failed there before any release depended on it.
 
 ## [1.15.5] — 2026-12-23
 

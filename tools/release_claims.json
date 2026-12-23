@@ -2914,6 +2914,22 @@
     {
       "file": "CHANGELOG.md",
       "contains": "## [1.15.6]"
+    },
+    {
+      "file": ".github/workflows/attest-release.yml",
+      "contains": "run: pip install -r src/requirements-dev.txt -c src/constraints.txt"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "# BEGIN gh-attestation"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "ATTEST_SIGNER=\"$ATTEST_REPO/.github/workflows/$ATTEST_WORKFLOW.yml\""
+    },
+    {
+      "file": "README.md",
+      "contains": "--signer-workflow $W"
     }
   ]
 }
