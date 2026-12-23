@@ -2803,5 +2803,51 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.4]"
     }
+  ],
+  "1.15.5": [
+    {
+      "file": "tools/iso4217_snapshot.meta.json",
+      "contains": "\"snapshot_sha256\": \"55a2d49fef975ea07f5ef2d678c7d6c0ed69068d6651222db7ac3ce95d000fa5\""
+    },
+    {
+      "file": "tools/revendor_iso4217.py",
+      "contains": "doc = _set_top(doc, \"snapshot_sha256\", snapshot_sha256, after=\"source_sha256\")"
+    },
+    {
+      "file": "tools/gen_registry_release.py",
+      "contains": "def snapshot_pin_problems(root: Path) -> list[str]:"
+    },
+    {
+      "file": "registry_release.schema.json",
+      "contains": "\"$schema\": \"https://json-schema.org/draft/2020-12/schema\""
+    },
+    {
+      "file": "tools/gen_registry_release.py",
+      "contains": "bad = schema_problems(root, committed)"
+    },
+    {
+      "file": "tools/scheduled_escalate.py",
+      "contains": "TITLE = \"Scheduled checks failing\""
+    },
+    {
+      "file": ".github/workflows/scheduled-checks.yml",
+      "contains": "python3 tools/scheduled_escalate.py --needs"
+    },
+    {
+      "file": ".github/workflows/scheduled-checks.yml",
+      "contains": "      issues: write"
+    },
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "Amendment (2026-12-23): a failing scheduled run opens or updates one"
+    },
+    {
+      "file": "docs/README-AUDIT-NOTES.md",
+      "contains": "### Rule 35 amendment \u2014 A failing scheduled run opens one issue"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.5]"
+    }
   ]
 }

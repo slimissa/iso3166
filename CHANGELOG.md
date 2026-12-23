@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Integrity and hardening, first part: the vendored ISO 4217 snapshot's own bytes are pinned by `snapshot_sha256`, `tools/gen_registry_release.py --check` validates the manifest against `registry_release.schema.json` before anything else, and a failing scheduled run now opens or updates one issue, which the next green run closes.
+
+Consumer impact: none. No data value changes; one new top-level key in `tools/iso4217_snapshot.meta.json` (Sentinel CC-2 reads only its `meta` object), tools, one workflow job, documentation and tests. No snapshot, export or query result changes.
+
+### Added
+
+- `tools/iso4217_snapshot.meta.json`: top-level `snapshot_sha256`, the sha256 of `tools/iso4217_snapshot.json`'s bytes (`55a2d49f…d000fa5`), next to `source_sha256`, which pins the upstream file; the `$comment` says so. `tools/revendor_iso4217.py` writes it (re-vendoring v1.9.7 still leaves the snapshot byte-identical and adds only this key to a meta without it). `tools/gen_registry_release.py`, in write mode and with `--check`, fails as DRIFT when a vendoring meta's `snapshot_sha256` is missing or differs from the file, naming both hashes, and writes nothing; `tools/check_iso4217_snapshot.py` checks the key's format. `tests/test_snapshot_sha256.py` (9 tests).
+- `tools/scheduled_escalate.py`: decides what a scheduled-checks run does to the one issue "Scheduled checks failing" (`upsert`, `close` or `none`) and writes its text, from each job's result, the run URL, the event and whether an issue is open. A failing or cancelled job other than `consumers-current` upserts; every non-advisory job green with an issue open closes it, naming the run; `consumers-current` is listed as advisory and never opens or keeps the issue; a manual run decides `none`. `tests/test_scheduled_escalate.py` (25 tests) covers the decision table and runs the workflow step against a fake `gh`.
+- `.github/workflows/scheduled-checks.yml`: a final job `escalate`, `needs:` every other job, `if: always()`, with `permissions: contents: read, issues: write` on that job only (the workflow default stays `contents: read`); it runs the tool, then `gh issue create`, `comment` or `close`. `consumers-current` exports its check's exit code as the output `rc`, because `continue-on-error` reports its result as success. `tests/test_scheduled_workflow.py` pins the job, its `needs` and permissions, and that no other job gains a write permission.
+- `tests/test_registry_release_schema_check.py` (16 tests): the committed manifest validates; a missing key, an extra key, a wrong type and a bad date each fail as SCHEMA.
+
+### Changed
+
+- `tools/gen_registry_release.py --check` validates the committed `registry_release.json` against `registry_release.schema.json` (draft 2020-12, with format checking) before its other checks; an invalid file prints one `SCHEMA:` line per error and exits 1. In the schema `tag` is now nullable, like `commit` and `tag_object`. `tools/release_paths.py` lists the schema as the manifest's contract.
+- Rule 35 in `docs/RELEASE_PATTERN.md` gains a dated amendment (2026-12-23): a failing scheduled run opens or updates one issue and the next green run closes it; receipt in `docs/README-AUDIT-NOTES.md`, pinned by `tests/test_release_pattern.py`.
+- README (section 9 meta sibling and hashes, section 14, gate row 36, the trees, section 24 item 1, which keeps release signing and `datapackage.json`), `SECURITY.md` (the ISO 4217 pins) and `docs/AUDIT.md` follow.
+- Test counts: root suite 676 → 731, README total 1012 → 1067.
+
 ## [1.15.4] — 2026-12-23
 
 Stale statements corrected. The packaged CLI's docstring now lists the twenty-six subcommands both CLIs register. No document gives unshipped work a version number any more: v1.15.0 shipped on 2026-12-14 as the `withdrawal_date` release, and the roadmap in README section 24 is an ordered list of planned work, each item described by its content and source. A test guards each.
