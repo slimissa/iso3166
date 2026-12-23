@@ -36,7 +36,8 @@ SNAPSHOT = "iso4217_snapshot.json"
 FIVE = ("source", "source_version", "vendored_at", "review_by", "refresh_cadence")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 PINS = (("source_commit", re.compile(r"^[0-9a-f]{40}$"), "40 lowercase hex"),
-        ("source_sha256", re.compile(r"^[0-9a-f]{64}$"), "64 lowercase hex"))
+        ("source_sha256", re.compile(r"^[0-9a-f]{64}$"), "64 lowercase hex"),
+        ("snapshot_sha256", re.compile(r"^[0-9a-f]{64}$"), "64 lowercase hex"))
 
 
 def _iso_date(v):

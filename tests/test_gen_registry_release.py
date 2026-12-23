@@ -83,6 +83,7 @@ def test_registry_release_vendors():
 def _copy_tree(tmp_path: Path) -> Path:
     names = ["VERSION", "README.md", "scripts/release.sh",
              "tools/release_claims.json", "tools/iso4217_snapshot.json",
+             "tools/iso4217_snapshot.meta.json", "registry_release.schema.json",
              "registry_release.json", *EXPECTED_PATHS]
     for rel in names:
         dst = tmp_path / rel

@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1012 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1022 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.4 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -658,13 +658,13 @@ One more committed table sits outside the registry's grain: the list of ISO 4217
 
 **What it holds and who reads it.** [`tools/iso4217_snapshot.json`](./tools/iso4217_snapshot.json) has two sorted code lists, `active` (164 codes) and `withdrawn` (138), and an embedded `meta` with the counts, the source (`source`, `source_repo`, `source_version`, `iso4217_version`, `iso4217_updated`) and the review date (`review_by`, `refresh_cadence`). `tools/validate.py` layer 4 fails when a `currency_codes` value is not in `active`; layer 5 and `tools/enrich_field.py --field currency_codes --check` read the same file. `tools/check_iso4217_snapshot.py` checks that it parses, has no duplicate code and agrees with its own counts.
 
-**The meta sibling.** [`tools/iso4217_snapshot.meta.json`](./tools/iso4217_snapshot.meta.json) records where the copy came from, in two places. Its `meta` object is the shared vendoring contract (CC-2): `source`, `source_repo`, `source_version`, `vendored_at`, `review_by` and `refresh_cadence`, equal to the same keys in the snapshot's embedded `meta`. The top level repeats `source`, `source_version` and `vendored_at`, adds `vendored_from` (the blob URL at the tag), and holds the two pins, which exist only there: `source_commit`, the commit the tag `v<source_version>` peels to, and `source_sha256`, the SHA-256 of iso4217.json at that commit. `tests/test_snapshot_meta.py` checks the keys, the agreement of the two copies and the cadence rule.
+**The meta sibling.** [`tools/iso4217_snapshot.meta.json`](./tools/iso4217_snapshot.meta.json) records where the copy came from, in two places. Its `meta` object is the shared vendoring contract (CC-2): `source`, `source_repo`, `source_version`, `vendored_at`, `review_by` and `refresh_cadence`, equal to the same keys in the snapshot's embedded `meta`. The top level repeats `source`, `source_version` and `vendored_at`, adds `vendored_from` (the blob URL at the tag), and holds the three pins, which exist only there: `source_commit`, the commit the tag `v<source_version>` peels to, `source_sha256`, the SHA-256 of iso4217.json at that commit, and `snapshot_sha256`, the SHA-256 of the committed `tools/iso4217_snapshot.json` (`tools/revendor_iso4217.py` writes it). `tests/test_snapshot_meta.py` checks the keys, the agreement of the two copies and the cadence rule.
 
 **The gate fetches the tag.** `tools/gen_iso4217_snapshot.py --check --at-tag` (release gate check 7) shallow-clones `v<source_version>` of `source_repo` into a temporary directory, or of the repository that `$ISO4217_UPSTREAM` names. It fails when the upstream cannot be reached or the tag is missing (exit 2, never a pass), when the tag no longer peels to `source_commit`, when the file's SHA-256 is not `source_sha256`, or when the snapshot it builds differs from the committed one (exit 1). It needs the network, so CI runs only the offline well-formedness check.
 
 **Re-vendoring is one command.** `tools/revendor_iso4217.py --tag vX.Y.Z` fetches the tag the same way, regenerates the snapshot and rewrites the meta sibling (version, `vendored_at`, `vendored_from`, both pins, `review_by`). It writes those two files and nothing else, and it stages and commits nothing: it prints the diff to review and the steps left (the CHANGELOG entry, the gate). Run for the vendored tag on its vendoring date, it rewrites the same bytes.
 
-**Two hashes.** `source_sha256` is the digest of what upstream published and the generator read; only `--at-tag` compares it, against a fresh fetch. The manifest's `vendors[].sha256` in [`registry_release.json`](./registry_release.json) is the digest of the committed snapshot file, which `tools/gen_registry_release.py --check` recomputes offline. The first says what was read, the second what was written.
+**Two hashes.** `source_sha256` is the digest of what upstream published and the generator read; only `--at-tag` compares it, against a fresh fetch. `snapshot_sha256` is the digest of the committed snapshot file; `tools/gen_registry_release.py` (write and `--check`) recomputes it offline and fails, naming both values, when the file and the pin differ. The manifest's `vendors[].sha256` in [`registry_release.json`](./registry_release.json) carries the same digest. The first says what was read, the second what was written.
 
 **Two ways to see upstream move, and what each misses.** `tools/check_snapshot_freshness.py --check-upstream` compares `source_version` with the stable `vX.Y.Z` tags of `source_repo` and says how many releases behind the copy is; it sees version numbers, not content, and only warns. `tools/gen_iso4217_snapshot.py --check --at-latest` fetches the highest stable tag and compares its codes with the snapshot, ignoring the keys that only name the release; it says whether a re-vendor would change a code (exit 1) or only the version (exit 0), and it cannot see a release that is not tagged `vX.Y.Z`. Neither writes, and neither checks a pin.
 
@@ -1006,14 +1006,14 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (676 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (686 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
 | 33 | `bash tests/test_release_force.sh` | A regression in `release.sh --force` resume mode or in the gate's fail-closed behavior: 9 scenarios in a throwaway repository, two of them mutations that must be caught, two that refuse a commit on top of the release commit and an uncommitted regeneration |
 | 34 | `check_cross_language.sh --probe-list` | A wrapper that disagrees on a lookup of a code in `tools/cross_language_codes.txt` (US GB JP TW XK UK, the list CI probes) |
 | 35 | `cargo clippy --all-targets -- -D warnings` | A clippy warning in the Rust crate |
-| 36 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; or a `released_at` that is not `null` in the tree about to be tagged |
+| 36 | `gen_registry_release.py --check --release --version "$VERSION"` | A `registry_release.json` that differs, byte for byte, from what the tree produces: a listed artifact whose size or SHA-256 changed, a stale count, a wrong version; a vendored snapshot whose bytes differ from its meta's `snapshot_sha256`; or a `released_at` that is not `null` in the tree about to be tagged |
 
 The gate is not the whole test surface. The JavaScript suite (`npm test`), the Go suite (`go test`) and the Rust suite (`cargo test`) run in CI only, in `wrapper-javascript`, `wrapper-go` and `wrapper-rust`. The full wrapper surface is gated by the CI check the release script waits for before tagging.
 
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 676 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 686 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1012** |
+| **Total** | | **1022** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1313,7 +1313,8 @@ iso3166/
     test_release_paths.py                   # The release commit's path list equals what a bump and step 2 write; no git add -A
     test_currency_codes_in_list_one.py      # Every currency_codes entry is in ISO 4217 List One, or a dated, reasoned exception
     test_xcg_mutants.py                     # 17 mutants of the XCG data and its List One guard, each run in a copy; all must be killed
-    test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys, the source_commit/source_sha256 pins and no drift from the embedded meta; every *.meta.json: the cadence rule
+    test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys, the source_commit/source_sha256/snapshot_sha256 pins and no drift from the embedded meta; every *.meta.json: the cadence rule
+    test_snapshot_sha256.py                 # snapshot_sha256 pins the vendored snapshot's bytes; a mismatch fails, naming both hashes
     _iso4217_upstream.py                    # Test helper: a local bare upstream holding iso4217.json at a tag, and a scratch root
     test_gen_iso4217_at_tag.py              # gen_iso4217_snapshot.py --check --at-tag: fetch, pins, exit 2 when unreachable; CURRENCY_SOURCE refused
     test_gen_iso4217_at_latest.py           # gen_iso4217_snapshot.py --check --at-latest: latest stable tag, content diff, exit 0/1/2, never writes
@@ -1334,7 +1335,7 @@ iso3166/
     build_introduced_snapshot.py            # Generate introduced_snapshot.json: adopted ISO rows of the ledger, then the 1974 list and wikipedia_dates.json
     build_withdrawal_dates.py               # Write the adopted rows of withdrawal_evidence.json into iso3166.json (--apply); the one way a withdrawal_date changes
     cadence.py                              # review_by = vendored_at + 1 cadence period (monthly, quarterly, yearly)
-    gen_registry_release.py                 # Writes registry_release.json; --check --version X.Y.Z compares it byte for byte; --release also requires released_at null
+    gen_registry_release.py                 # Writes registry_release.json; --check --version X.Y.Z compares it byte for byte; --release also requires released_at null; both refuse a snapshot that differs from its snapshot_sha256
     check_cli_agreement.sh                  # The repo CLI and the packaged CLI print the same bytes for --raw
     check_cross_language.sh                 # Run a lookup through all four wrappers and diff the output
     check_doc_status.py                     # Status lines carry a recheck date that has not passed

@@ -95,7 +95,9 @@ has a limit.
    sources.
 3. **The ISO 4217 pins.** `tools/iso4217_snapshot.meta.json` records
    `source_commit`, the commit the vendored tag of slimissa/iso4217 peels
-   to, and `source_sha256`, the SHA-256 of the file read at that tag. The
+   to, `source_sha256`, the SHA-256 of the file read at that tag, and
+   `snapshot_sha256`, the SHA-256 of the committed snapshot, which
+   `tools/gen_registry_release.py` checks offline on every run. The
    release gate fetches the tag again (`tools/gen_iso4217_snapshot.py
    --check --at-tag`) and fails if the tag has moved, the hash differs or
    the rebuilt snapshot differs from the committed one. Its limits: it needs

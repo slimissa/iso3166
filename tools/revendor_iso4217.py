@@ -26,7 +26,9 @@ What it writes:
                                     vendored_from (the blob URL of the tag),
                                     source_commit (the commit the tag peels
                                     to), source_sha256 (sha256 of the
-                                    fetched file), meta.review_by
+                                    fetched file), snapshot_sha256
+                                    (sha256 of the snapshot as written),
+                                    meta.review_by
 
 review_by = vendored_at + 1 period of the existing refresh_cadence
 (tools/cadence.py), written to the sibling's "meta" and to the snapshot's
@@ -44,6 +46,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -90,7 +93,8 @@ def _set_top(doc: dict[str, Any], key: str, value: Any, after: str) -> dict[str,
 
 
 def new_meta(old: dict[str, Any], *, version: str, today: str, repo: str, tag: str,
-             commit: str, sha256: str, review: str) -> dict[str, Any]:
+             commit: str, sha256: str, review: str,
+             snapshot_sha256: str) -> dict[str, Any]:
     doc = json.loads(json.dumps(old))  # a copy, key order kept
     doc = _set_top(doc, "source_version", version, after="source")
     doc = _set_top(doc, "vendored_at", today, after="source_version")
@@ -98,6 +102,7 @@ def new_meta(old: dict[str, Any], *, version: str, today: str, repo: str, tag: s
                    after="vendored_at")
     doc = _set_top(doc, "source_commit", commit, after="vendored_from")
     doc = _set_top(doc, "source_sha256", sha256, after="source_commit")
+    doc = _set_top(doc, "snapshot_sha256", snapshot_sha256, after="source_sha256")
     meta = doc["meta"]
     meta["source_version"] = version
     meta["vendored_at"] = today
@@ -164,12 +169,14 @@ def main(argv: list[str] | None = None) -> int:
     snapshot["meta"]["review_by"] = review
     snapshot["meta"]["refresh_cadence"] = cadence
 
+    snapshot_text = gen.render(snapshot)
     meta_doc = new_meta(old_meta_doc, version=version, today=today, repo=repo, tag=args.tag,
-                        commit=commit, sha256=sha256, review=review)
+                        commit=commit, sha256=sha256, review=review,
+                        snapshot_sha256=hashlib.sha256(snapshot_text.encode("utf-8")).hexdigest())
 
     old_snapshot_text = gen.OUTPUT.read_text(encoding="utf-8")
     old_meta_text = gen.META.read_text(encoding="utf-8")
-    snapshot_text, meta_text = gen.render(snapshot), _dump(meta_doc)
+    meta_text = _dump(meta_doc)
     gen.OUTPUT.write_text(snapshot_text, encoding="utf-8")
     gen.META.write_text(meta_text, encoding="utf-8")
 

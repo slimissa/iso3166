@@ -42,6 +42,12 @@ Fields (registry_release.schema.json is the contract):
                      (scripts/release.sh), claims (tools/release_claims.json)
     vendors          vendored snapshots (ISO 4217: version, review_by)
 
+Check (write and --check):
+    snapshot pin     each vendored snapshot's sibling .meta.json carries a
+                     top-level snapshot_sha256 equal to the sha256 of the
+                     snapshot's bytes; a missing or different value is DRIFT
+                     (exit 1), naming both hashes, and nothing is written
+
 Usage:
     python3 tools/gen_registry_release.py                       # write
     python3 tools/gen_registry_release.py --check --version X.Y.Z
@@ -55,7 +61,8 @@ stamp.
 
 Exit codes:
     0  written / the committed file matches.
-    1  the committed file differs from the tree.
+    1  the committed file differs from the tree, or a vendored snapshot
+       differs from its meta's snapshot_sha256.
     2  usage error or a missing or unreadable input.
 """
 from __future__ import annotations
@@ -158,6 +165,25 @@ def test_counts(readme: str) -> dict[str, int]:
             raise InputError(f"README.md: no '{name}' row in the Tests table")
         out[key] = int(m.group(1))
     out["total"] = sum(out.values())
+    return out
+
+
+def _meta_path(rel: str) -> str:
+    return rel[:-len(".json")] + ".meta.json"
+
+
+def snapshot_pin_problems(root: Path) -> list[str]:
+    """Each vendored snapshot against its meta's snapshot_sha256."""
+    out = []
+    for _name, rel in VENDORS:
+        meta_rel = _meta_path(rel)
+        meta = _json(root, meta_rel)
+        actual = hashlib.sha256(_read(root, rel)).hexdigest()
+        pinned = meta.get("snapshot_sha256") if isinstance(meta, dict) else None
+        if pinned is None:
+            out.append(f"{meta_rel}: snapshot_sha256 is missing; {rel} hashes to {actual}")
+        elif pinned != actual:
+            out.append(f"{meta_rel}: snapshot_sha256 is {pinned}, but {rel} hashes to {actual}")
     return out
 
 
@@ -275,6 +301,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: --version {args.version} but VERSION is {version}",
                   file=sys.stderr)
             return 2
+        pins = snapshot_pin_problems(root)
+        if pins:
+            for line in pins:
+                print(f"DRIFT: {line}", file=sys.stderr)
+            return 1
         doc = build(root, version)
     except InputError as exc:
         print(f"error: {exc}", file=sys.stderr)

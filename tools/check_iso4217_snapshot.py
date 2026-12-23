@@ -6,9 +6,10 @@ Well-formedness check for tools/iso4217_snapshot.json. Advisory in
 v1.0.0. Verifies the file parses, has no duplicate codes, all codes
 match ^[A-Z]{3}$, and meta counts agree with the actual arrays. Also
 checks, offline, the pins of the sibling tools/iso4217_snapshot.meta.json:
-source_commit (40 lowercase hex) and source_sha256 (64 lowercase hex) at
-its top level; the release gate's --check --at-tag compares them with the
-upstream.
+source_commit (40 lowercase hex), source_sha256 and snapshot_sha256 (64
+lowercase hex each) at its top level; the release gate's --check --at-tag
+compares the first two with the upstream, and tools/gen_registry_release.py
+compares snapshot_sha256 with the snapshot's bytes.
 
 The source-vs-snapshot check is tools/gen_iso4217_snapshot.py:
     tools/gen_iso4217_snapshot.py --check --at-tag        # release gate
@@ -45,7 +46,7 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def meta_pin_problems(path: Path = META) -> list[str]:
-    """source_commit and source_sha256 at the meta file's top level."""
+    """source_commit, source_sha256 and snapshot_sha256 at the meta file's top level."""
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -54,7 +55,8 @@ def meta_pin_problems(path: Path = META) -> list[str]:
         return [f"{path.name}: not a JSON object"]
     out = []
     for key, pattern, what in (("source_commit", COMMIT_RE, "40 lowercase hex"),
-                               ("source_sha256", SHA256_RE, "64 lowercase hex")):
+                               ("source_sha256", SHA256_RE, "64 lowercase hex"),
+                               ("snapshot_sha256", SHA256_RE, "64 lowercase hex")):
         value = doc.get(key)
         if value is None:
             out.append(f"{path.name}: {key} is missing at the top level")

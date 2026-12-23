@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 GEN = ROOT / "tools" / "gen_registry_release.py"
 SCHEMA = json.loads((ROOT / "registry_release.schema.json").read_text(encoding="utf-8"))
 NAMES = ["VERSION", "README.md", "scripts/release.sh", "tools/release_claims.json",
-         "tools/iso4217_snapshot.json", "registry_release.json", "iso3166.json",
+         "tools/iso4217_snapshot.json", "tools/iso4217_snapshot.meta.json",
+         "registry_release.schema.json", "registry_release.json", "iso3166.json",
          "schema.json", "iso3166.sql", "iso3166.postgresql.sql", "iso3166.mysql.sql",
          "iso3166.sqlite.sql", "iso3166.csv", "iso3166.excel.csv",
          "iso3166.european.csv", "iso3166.tsv", "iso3166.parquet",

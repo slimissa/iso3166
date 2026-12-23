@@ -43,10 +43,35 @@ def test_revendoring_v1_9_7_changes_nothing_but_the_pins(tmp_path):
     want["source_commit"] = tag_commit(up, "v1.9.7")
     want["source_sha256"] = sha256_text(source)
     assert meta_after == json.dumps(want, indent=2, ensure_ascii=False) + "\n"
+    assert want["snapshot_sha256"] == sha256_text(snap_after)
     assert "tools/iso4217_snapshot.json: unchanged" in r.stdout
     # The gate's check accepts what the tool wrote.
     r = run_tool(root, "gen_iso4217_snapshot.py", "--check", "--at-tag", upstream=up)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a_meta_without_the_snapshot_pin_gains_only_that_key(tmp_path):
+    """v1.15.5: from a pre-v1.15.5 meta, re-vendoring v1.9.7 adds snapshot_sha256
+    right after source_sha256 and changes nothing else but the upstream pins."""
+    root = _root(tmp_path)
+    meta_path = root / "tools" / META
+    old = json.loads(meta_path.read_text(encoding="utf-8"))
+    del old["snapshot_sha256"]
+    meta_path.write_text(json.dumps(old, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    source = source_from_snapshot(committed_snapshot())
+    up = make_upstream(tmp_path, {"iso4217.json": source})
+    snap_before, _ = _texts(root)
+    r = run_tool(root, TOOL, "--tag", "v1.9.7", "--today", "2026-11-29", upstream=up)
+    assert r.returncode == 0, r.stdout + r.stderr
+    snap_after, meta_after = _texts(root)
+    assert snap_after == snap_before
+    new = json.loads(meta_after)
+    keys = list(new)
+    assert keys.index("snapshot_sha256") == keys.index("source_sha256") + 1
+    assert new["snapshot_sha256"] == sha256_text(snap_after)
+    assert {k: v for k, v in new.items() if k != "snapshot_sha256"} == {
+        **old, "source_commit": tag_commit(up, "v1.9.7"), "source_sha256": sha256_text(source)}
+    assert "snapshot_sha256: None -> " in r.stdout
 
 
 def test_a_new_release_rewrites_every_vendoring_key(tmp_path):
