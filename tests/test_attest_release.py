@@ -256,3 +256,55 @@ def test_the_report_records_the_attestation(tmp_path):
     assert "Attestation: verified iso3166.json registry_release.json\n" in text
     assert "Attestation: not recorded\n" in w.render(
         "9.9.9", "a" * 40, "v9.9.9", "2026-12-23", "validate.yml", rows, "b" * 64, "/tmp/g")
+
+
+# ---- preflight: the GitHub CLI can verify ---------------------------------------
+
+def _gh_block() -> str:
+    return RELEASE[RELEASE.index("# BEGIN gh-attestation"):RELEASE.index("# END gh-attestation")]
+
+
+def test_the_gh_check_is_in_preflight_before_anything_is_tagged():
+    assert (RELEASE.index('step "0/7 preflight"') < RELEASE.index("# BEGIN gh-attestation")
+            < RELEASE.index('step "1/7')
+            < RELEASE.index("# BEGIN attest-verify"))
+
+
+def _run_gh_block(tmp_path, help_text, help_rc, dry_run):
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    (bindir / "gh").write_text(
+        "#!/usr/bin/env bash\n"
+        'case "$1" in\n'
+        '  --version) echo "gh version 2.45.0 (2025-07-18)" ;;\n'
+        f'  attestation) printf %s {help_text!r}; exit {help_rc} ;;\n'
+        "esac\n")
+    (bindir / "gh").chmod(0o755)
+    script = ("set -euo pipefail\n"
+              "die() { printf 'ERROR: %s\\n' \"$*\" >&2; exit 1; }\n"
+              f"DRY_RUN={dry_run}\n" + _gh_block())
+    env = dict(os.environ, PATH=f"{bindir}:{os.environ['PATH']}")
+    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+
+
+HELP = "Verify an artifact\n  --signer-workflow string   Workflow that signed\n"
+
+
+@pytest.mark.parametrize("dry_run", ["0", "1"])
+def test_a_gh_that_can_verify_passes(tmp_path, dry_run):
+    r = _run_gh_block(tmp_path, HELP, 0, dry_run)
+    assert r.returncode == 0, r.stderr
+    assert "gh: attestation verify --signer-workflow available" in r.stdout
+
+
+@pytest.mark.parametrize("help_text, help_rc", [("", 1), ("Verify an artifact\n  --repo string\n", 0)],
+                         ids=["no-subcommand", "no-signer-flag"])
+def test_an_old_gh_stops_a_real_run_and_warns_a_dry_run(tmp_path, help_text, help_rc):
+    (tmp_path / "real").mkdir()
+    (tmp_path / "dry").mkdir()
+    real = _run_gh_block(tmp_path / "real", help_text, help_rc, "0")
+    assert real.returncode == 1
+    assert "gh 2.45.0 has no 'gh attestation verify --signer-workflow' (GitHub CLI 2.49 or later)" in real.stderr
+    dry = _run_gh_block(tmp_path / "dry", help_text, help_rc, "1")
+    assert dry.returncode == 0
+    assert "WARN: gh 2.45.0 has no" in dry.stdout and "a real run stops here" in dry.stdout

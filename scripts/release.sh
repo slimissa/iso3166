@@ -291,6 +291,27 @@ if [ -n "$PY_MISSING" ]; then
 fi
 # END python-environment
 
+# BEGIN gh-attestation
+# The attest-verify block after step 6 runs `gh attestation verify
+# --signer-workflow`. A GitHub CLI without that subcommand (before 2.49;
+# Ubuntu 24.04 ships 2.45) would let the release be tagged and published,
+# then stop before its report. So it is checked here, before anything is
+# tagged: a real run dies, a dry run warns. (Help text is captured, not
+# piped into grep -q, which races under pipefail.)
+GH_ATTEST_HELP="$(gh attestation verify --help 2>/dev/null || true)"
+case "$GH_ATTEST_HELP" in
+    *--signer-workflow*)
+        echo "  gh: attestation verify --signer-workflow available" ;;
+    *)
+        GH_ATTEST_MSG="gh $(gh --version 2>/dev/null | head -1 | awk '{print $3}') has no 'gh attestation verify --signer-workflow' (GitHub CLI 2.49 or later); install it from https://cli.github.com"
+        if [ "$DRY_RUN" = "1" ]; then
+            echo "WARN: $GH_ATTEST_MSG; a real run stops here"
+        else
+            die "$GH_ATTEST_MSG"
+        fi ;;
+esac
+# END gh-attestation
+
 [ -d .git ] || die "not in a git repository"
 
 if [ -n "$(git status --porcelain)" ]; then

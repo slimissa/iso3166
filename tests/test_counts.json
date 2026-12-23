@@ -1,9 +1,9 @@
 {
-  "total": 761,
+  "total": 766,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
-    "tests/test_attest_release.py": 20,
+    "tests/test_attest_release.py": 25,
     "tests/test_build_withdrawal_dates.py": 5,
     "tests/test_changelog_dates.py": 15,
     "tests/test_changelog_unreleased.py": 4,

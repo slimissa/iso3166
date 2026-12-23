@@ -79,6 +79,7 @@ case "$1 $2" in
             *)                     echo "completed success" ;;
         esac ;;
     "release view") echo "release body" ;;
+    "attestation verify") echo "      --signer-workflow string" ;;
     *)              : ;;
 esac
 GH
