@@ -65,6 +65,12 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The derivation imports the tag's step-2 generators, and
+      # tools/export_aggregated.py exits 2 on import without pandas (the first
+      # manual run, on v1.15.5, failed that way). Install what CI installs.
+      - name: install the tools' dependencies
+        run: pip install -r src/requirements-dev.txt -c src/constraints.txt
+
       - name: subjects from release_paths.py
         run: |
           python3 src/tools/release_paths.py --root tagged --attest-subjects > "$RUNNER_TEMP/subjects.txt"

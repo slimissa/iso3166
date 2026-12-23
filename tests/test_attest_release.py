@@ -78,6 +78,24 @@ def test_subjects_are_derived_and_attested_by_checksum():
     assert attest["with"] == {"subject-checksums": "${{ runner.temp }}/subjects.sha256"}
 
 
+def test_the_tools_dependencies_are_installed_before_the_derivation():
+    names = [s.get("name") or s.get("uses") for s in _steps()]
+    install = names.index("install the tools' dependencies")
+    assert names.index("actions/setup-python@v6") < install < names.index("subjects from release_paths.py")
+    assert _steps()[install]["run"] == "pip install -r src/requirements-dev.txt -c src/constraints.txt"
+
+
+def test_the_derivation_needs_pandas():
+    # Why the install step exists: without pandas, export_aggregated.py exits 2
+    # on import and the derivation stops (the first run on GitHub, v1.15.5).
+    code = ("import runpy, sys; sys.modules['pandas'] = None; "
+            f"sys.argv = ['release_paths.py', '--attest-subjects']; "
+            f"runpy.run_path({str(ROOT / 'tools' / 'release_paths.py')!r}, run_name='__main__')")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 2
+    assert "export_aggregated.py: exits on import (2)" in r.stderr
+
+
 def test_no_expression_is_expanded_inside_a_shell_script():
     for step in _steps():
         assert "${{" not in step.get("run", ""), step.get("name")
