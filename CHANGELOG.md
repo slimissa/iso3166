@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.5] — 2026-12-23
+
 Integrity and hardening, first part: the vendored ISO 4217 snapshot's own bytes are pinned by `snapshot_sha256`, `tools/gen_registry_release.py --check` validates the manifest against `registry_release.schema.json` before anything else, and a failing scheduled run now opens or updates one issue, which the next green run closes.
 
 Consumer impact: none. No data value changes; one new top-level key in `tools/iso4217_snapshot.meta.json` (Sentinel CC-2 reads only its `meta` object), tools, one workflow job, documentation and tests. No snapshot, export or query result changes.
