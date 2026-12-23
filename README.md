@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1091 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1095 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.5 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1006,7 +1006,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (755 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (759 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 755 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 759 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1091** |
+| **Total** | | **1095** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1079,6 +1079,8 @@ Four workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.
 [`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission by default, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. A last job, `escalate`, is the only one with a write permission (`issues`): a failing scheduled run opens the issue "Scheduled checks failing" or comments on it, listing each failing job and the run, and the next run in which every non-advisory job passes comments and closes it. `consumers-current` is listed as advisory in that issue and never opens or keeps it; a manual run never touches issues. The decision is `tools/scheduled_escalate.py`'s, tested offline; the job only runs `gh`. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity.
 
 [`.github/workflows/scheduled-scorecard.yml`](./.github/workflows/scheduled-scorecard.yml) runs OpenSSF Scorecard (`ossf/scorecard-action`) weekly and on manual dispatch, never on push and never as a release gate, and uploads its results as SARIF to GitHub code scanning (the repository's Security tab). It does not publish them to the Scorecard API, so its job holds one permission, `security-events: write`, and there is no Scorecard badge.
+
+[`.github/dependabot.yml`](./.github/dependabot.yml) opens version updates weekly for the Rust, Go and JavaScript wrappers, the root `requirements-dev.txt` and the workflows' actions: one grouped pull request of minor and patch updates per ecosystem, at most 5 open per ecosystem. How one is handled is in [`CONTRIBUTING.md`](./CONTRIBUTING.md#dependabot-pull-requests).
 
 There is no sanctions workflow. `sanctions-freshness.yml` does not exist: sanctions is not scheduled; it waits on a maintainer decision.
 
@@ -1215,6 +1217,7 @@ iso3166/
   requirements-dev.txt                      # Tool-time dependencies; pins pyarrow==26.0.0 (constraints.txt repeats it)
   schema.json                               # JSON Schema for iso3166.json (schema version 1.0.0)
   .github/
+    dependabot.yml                          # Weekly version updates: cargo, gomod, npm, pip, github-actions; grouped minor and patch, 5 PRs each
     workflows/
       attest-release.yml                    # Release provenance attestations for the tag's data files (release: published, manual)
       scheduled-checks.yml                  # Advisory network checks, daily; never a release gate (Rule 35)
@@ -1281,6 +1284,7 @@ iso3166/
     test_cli.py                             # --raw prints one line for a null or empty-list value, in both CLIs
     test_cli_docstring_counts.py            # Each CLI's docstring states the subcommands argparse registers
     test_counts.json                        # Pinned count of collected tests, per file and in total
+    test_dependabot.py                      # dependabot.yml: five ecosystems and their directories, weekly, grouped, 5 PRs each
     iso4217_list_one.json                   # ISO 4217 List One facts: publication date and alpha codes (tools/gen_iso4217_list_one.py)
     test_counts.py                          # Fails when pytest collects a different number of tests than the pin
     test_examples.py                        # Every example runs and prints its pinned output

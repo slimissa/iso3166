@@ -249,6 +249,30 @@ As of v1.15, every push to `main` runs 23 jobs:
 A red job names the failing command and the exact assertion. Every
 command the CI runs is also runnable locally.
 
+## Dependabot pull requests
+
+[`.github/dependabot.yml`](./.github/dependabot.yml) opens version
+updates weekly for five ecosystems: `cargo` (`wrappers/rust`), `gomod`
+(`wrappers/go`), `npm` (`wrappers/javascript`), `pip` (the root
+`requirements-dev.txt`) and `github-actions`. Minor and patch updates
+come as one grouped pull request per ecosystem; a major update comes on
+its own; at most 5 are open per ecosystem.
+
+- CI must be green before merging; a Dependabot pull request is merged
+  like any other, never with a red or pending check.
+- A change to a lock file or a tool-time pin alone (no data value, no
+  public API) gets one CHANGELOG line under `## [Unreleased]` when it is
+  merged: `### Security` when it fixes an advisory, as for `serde_json`
+  1.0.151 → 1.0.157 in `wrappers/rust/Cargo.lock` in v1.14.3
+  (RUSTSEC-2026-0649, RUSTSEC-2026-0650), and `### Changed` otherwise.
+- `pyarrow` is pinned twice, in `requirements-dev.txt` and in
+  `constraints.txt`, and the Parquet exports' bytes depend on it. A
+  Dependabot bump touches only the first, so CI fails until both pins
+  and the regenerated exports land in the same pull request.
+- An action's major version (`github-actions`) changes its pin in every
+  workflow that uses it; read the action's release notes for changed
+  inputs or permissions before merging.
+
 ## Release prerequisites
 
 To run `scripts/release.sh <version>` on a fresh machine, install:
