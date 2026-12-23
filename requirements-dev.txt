@@ -14,7 +14,7 @@
 # --strict`, which fails on a local package that is not on PyPI. Without the
 # wrapper installed, 37 wrapper CLI tests fail (they run the `iso3166` script).
 
-jsonschema>=4.20
+jsonschema>=4.26.0
 pyarrow==26.0.0
 pandas>=2.0
 pytest>=8
