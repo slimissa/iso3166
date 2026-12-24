@@ -325,22 +325,42 @@
       "alpha_2": "AT",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "BE",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -410,22 +430,42 @@
       "alpha_2": "DE",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "DK",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -453,44 +493,84 @@
       "alpha_2": "ES",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "FI",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "FR",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "GB",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -508,11 +588,21 @@
       "alpha_2": "GR",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -561,33 +651,63 @@
       "alpha_2": "IE",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "IS",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "IT",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -645,11 +765,21 @@
       "alpha_2": "LU",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -698,22 +828,42 @@
       "alpha_2": "NL",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
       "alpha_2": "NO",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -741,11 +891,21 @@
       "alpha_2": "PT",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -773,11 +933,21 @@
       "alpha_2": "SE",
       "boundary": "from",
       "value": "1994-01-01",
-      "event": "Date from which the EEA Agreement applies to the state (entry into force, or provisional application where the snapshot uses it)",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "EFTA's own publications state 1 January 1994 (Thirty-fifth Annual Report, 1995; EFTA Bulletin, July 2015), but they are narratives, not the legal notice of entry into force; the consolidated Agreement's Article 129(3) refers to the Adjusting Protocol. Not adopted: the entry-into-force notice in the Official Journal (EUR-Lex) could not be read this session."
+      "event": "Entry into force of the EEA Agreement and of the Protocol adjusting it",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Information concerning the date of entry into force of the Agreement on the European Economic Area and of the Protocol adjusting the Agreement on the European Economic Area",
+          "issuing_body": "Official Journal of the European Communities (Council of the European Union)",
+          "identifier": "OJ L 1, 3.1.1994, p. 606",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A1994%3A001%3AFULL",
+          "passage": "\"... on 1 January 1994 between the European Community, the European Coal and Steel Community, their Member States ...\" (the sentence goes on to name Austria, Finland, Iceland, Norway and Sweden, and says the date for Liechtenstein will be published later; the fetch tool returned only this excerpt verbatim)",
+          "date_stated": "1994-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The Official Journal notice of entry into force (the Communities deposited last, on 13 December 1993). It covers the twelve Member States of the time and Austria, Finland, Iceland, Norway and Sweden; Liechtenstein followed on 1995-05-01 under EEA Council Decision No 1/95. Read in the full HTML of OJ L 1/1994 near its end (offset 1,440,000 of 1,468,272 characters)."
     },
     {
       "club": "eea",
@@ -830,7 +1000,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -841,7 +1011,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -849,10 +1019,20 @@
       "boundary": "from",
       "value": "2026-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The Council's press release on its final legal acts was located (576/25, 8 July 2025, \"Bulgaria ready to use the euro from 1 January 2026\") but consilium.europa.eu refused the fetch, so it was not read; the Council decision itself is on EUR-Lex. Not adopted."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision (EU) 2025/1407 of 8 July 2025 on the adoption by Bulgaria of the euro on 1 January 2026",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision (EU) 2025/1407; OJ L, 2025/1407, 14.7.2025",
+          "url": "https://eur-lex.europa.eu/eli/dec/2025/1407/oj/eng/pdf",
+          "passage": "Article 1: \"Bulgaria fulfils the necessary conditions for the adoption of the euro. The derogation referred to in Article 5 of the 2005 Act of Accession is abrogated with effect from 1 January 2026.\"",
+          "date_stated": "2026-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Bulgaria's own Council decision; the derogation is abrogated with effect from 2026-01-01."
     },
     {
       "club": "eurozone",
@@ -863,7 +1043,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The documents are Council Decisions 2007/503/EC (Cyprus) and 2007/504/EC (Malta) of 10 July 2007 (OJ L 186, 18.7.2007, pp. 29 and 32, as cited in Decision (EU) 2022/1211). Not read: the EUR-Lex pages tried were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
     },
     {
       "club": "eurozone",
@@ -874,7 +1054,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -885,7 +1065,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 2010/416/EU of 13 July 2010 (Estonia; OJ L 196, 28.7.2010, p. 24, as cited in Decision (EU) 2022/1211). Not read: the ELI tried served another document (local id E2010C0416), and its CELEX text and the OJ L 196/2010 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
     },
     {
       "club": "eurozone",
@@ -896,7 +1076,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -907,7 +1087,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -918,7 +1098,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -929,7 +1109,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 2000/427/EC of 19 June 2000 on the adoption by Greece of the single currency on 1 January 2001 (OJ L 167, 7.7.2000, p. 19, as cited in Decision (EU) 2022/1211). Not read: its ELI page was an empty stored copy and its other EUR-Lex pages were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
     },
     {
       "club": "eurozone",
@@ -937,10 +1117,20 @@
       "boundary": "from",
       "value": "2023-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The Council's press release on its final legal acts was located (12 July 2022, \"Croatia set to join the euro area on 1 January 2023\") but consilium.europa.eu refused the fetch, so it was not read; the Council decision itself is on EUR-Lex. Not adopted."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision (EU) 2022/1211 of 12 July 2022 on the adoption by Croatia of the euro on 1 January 2023",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision (EU) 2022/1211; OJ L 187, 14.7.2022, p. 31",
+          "url": "https://eur-lex.europa.eu/eli/dec/2022/1211/oj/eng",
+          "passage": "Article 1: \"Croatia fulfils the necessary conditions for the adoption of the euro. The derogation referred to in Article 5 of the 2012 Act of Accession is abrogated with effect from 1 January 2023.\"",
+          "date_stated": "2023-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Croatia's own Council decision; the derogation is abrogated with effect from 2023-01-01."
     },
     {
       "club": "eurozone",
@@ -951,7 +1141,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -962,7 +1152,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -970,10 +1160,20 @@
       "boundary": "from",
       "value": "2015-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "2014/509/EU: Council Decision of 23 July 2014 on the adoption by Lithuania of the euro on 1 January 2015",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2014/509/EU; CELEX 32014D0509; published 31.7.2014",
+          "url": "https://eur-lex.europa.eu/eli/dec/2014/509/oj/eng",
+          "passage": "Title: \"Council Decision of 23 July 2014 on the adoption by Lithuania of the euro on 1 January 2015\"",
+          "date_stated": "2015-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Lithuania's own Council decision. The date is read in the act's title as EUR-Lex gives it; the copy read did not include Article 1 (the abrogation of the derogation), which could not be fetched (the fetch service's rate limit)."
     },
     {
       "club": "eurozone",
@@ -984,7 +1184,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -992,10 +1192,20 @@
       "boundary": "from",
       "value": "2014-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "2013/387/EU: Council Decision of 9 July 2013 on the adoption by Latvia of the euro on 1 January 2014",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2013/387/EU; CELEX 32013D0387; published 18.7.2013",
+          "url": "https://eur-lex.europa.eu/eli/dec/2013/387/oj/eng",
+          "passage": "Title: \"Council Decision of 9 July 2013 on the adoption by Latvia of the euro on 1 January 2014\"",
+          "date_stated": "2014-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Latvia's own Council decision. The date is read in the act's title as EUR-Lex gives it; the copy read did not include Article 1 (the abrogation of the derogation), which could not be fetched (the fetch service's rate limit)."
     },
     {
       "club": "eurozone",
@@ -1006,7 +1216,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The documents are Council Decisions 2007/503/EC (Cyprus) and 2007/504/EC (Malta) of 10 July 2007 (OJ L 186, 18.7.2007, pp. 29 and 32, as cited in Decision (EU) 2022/1211). Not read: the EUR-Lex pages tried were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
     },
     {
       "club": "eurozone",
@@ -1017,7 +1227,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -1028,7 +1238,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
     },
     {
       "club": "eurozone",
@@ -1039,7 +1249,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 2006/495/EC of 11 July 2006 on the adoption by Slovenia of the single currency on 1 January 2007 (OJ L 195, 15.7.2006, p. 25, as cited in Decision (EU) 2022/1211). Not read: its EUR-Lex pages were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
     },
     {
       "club": "eurozone",
@@ -1050,7 +1260,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "The ECB's euro-area page gives the year only (no exact date). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Council Decision 2008/608/EC of 8 July 2008 on the adoption by Slovakia of the single currency on 1 January 2009 (OJ L 195, 24.7.2008, p. 24, as cited in Decision (EU) 2022/1211). Not read: its EUR-Lex pages were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
     },
     {
       "club": "customs_union",
