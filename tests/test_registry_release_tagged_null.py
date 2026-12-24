@@ -30,7 +30,7 @@ NAMES = ["VERSION", "README.md", "scripts/release.sh", "tools/release_claims.jso
          "iso3166.european.csv", "iso3166.tsv", "iso3166.parquet",
          "countries_by_region.parquet", "wrappers/python/iso3166/iso3166.json",
          "wrappers/javascript/iso3166.json", "wrappers/go/iso3166.json",
-         "wrappers/rust/iso3166.json"]
+         "wrappers/rust/iso3166.json", "datapackage.json", "tableschema.json"]
 
 
 def gen(root: Path, *args: str) -> subprocess.CompletedProcess:

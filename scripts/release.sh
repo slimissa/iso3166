@@ -186,6 +186,12 @@ gate() {
 # tables, not bytes (the bytes vary with the pyarrow version), and stage 1
 # has already run that comparison.
 #
+# datapackage.json and tableschema.json are checked in stage 1 only, like
+# registry_release.json: the descriptor carries the sha256 of
+# countries_by_region.parquet, whose bytes vary, so regenerating it here
+# would differ from HEAD on a machine with another pyarrow. Release step 2
+# regenerates it after the aggregate, so the release commit is consistent.
+#
 # A check that could not run is not a finding (v1.14.5). Every --check here
 # exits 1 when the committed file differs and 2 when it could not compare
 # (a usage, read or dependency error). Only exit 1 means "stale"; any other
@@ -208,7 +214,8 @@ artifact_freshness() {
         "python3 tools/export_aggregated.py --check" \
         "python3 tools/sync_wrappers.py --check" \
         "python3 tools/gen_consistency_fixture.py --check" \
-        "python3 tools/gen_withdrawn_doc.py --check"
+        "python3 tools/gen_withdrawn_doc.py --check" \
+        "python3 tools/gen_datapackage.py --check"
     do
         rc=0
         out=$($cmd 2>&1) || rc=$?
@@ -541,6 +548,7 @@ if [ "$DRY_RUN" = "0" ]; then
     python3 tools/gen_consistency_fixture.py
     python3 tools/gen_withdrawn_doc.py
     python3 tools/gen_state_doc.py
+    python3 tools/gen_datapackage.py
     python3 tools/gen_registry_release.py
 
     # Resume mode skips the commit step, so anything regeneration changed

@@ -373,14 +373,17 @@ NESTED
 )
 run_sh "$NEST_A" 0.0.1 --force
 REPORT_A="$NEST_A/docs/v0.0.1-verification.md"
-# The outer run records 8 freshness commands plus every gate line, once each.
+# The outer run records each freshness --check, the freshness git diff, and
+# every gate line, once each (all counted from release.sh).
 # A nested run that shares the file adds its own records (or truncates the
 # outer ones), so only an exact count shows the files are separate.
 EXPECTED="$(python3 - "$REAL_SH" <<'PY'
 import sys
 t = open(sys.argv[1], encoding="utf-8").read()
 gate = t.split("set -e\n", 1)[1].split(') > "$GATE_LOG"', 1)[0]
-print(8 + sum(1 for l in gate.splitlines() if l.strip()))
+fresh = t.split("# BEGIN artifact-freshness", 1)[1].split("# END artifact-freshness", 1)[0]
+checks = sum(1 for l in fresh.splitlines() if l.strip().startswith('"python3 tools/') and '--check"' in l)
+print(checks + 1 + sum(1 for l in gate.splitlines() if l.strip()))
 PY
 )"
 GOT="$(awk '/^Gate commands:/{f=1;next} /^Exit codes:/{f=0} f&&/^ *[0-9]+\. /{n++} END{print n+0}' "$REPORT_A" 2>/dev/null)"

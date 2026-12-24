@@ -36,6 +36,8 @@ NOT_CHANGED_BY_A_BUMP = {
     "iso3166.european.csv": "the CSV exports carry no version",
     "iso3166.tsv": "the CSV exports carry no version",
     "tests/cross_language_consistency.json": "the fixture carries no version",
+    "tableschema.json": ("gen_datapackage.py's Table Schema carries no version and "
+                         "changes only with the CSV columns"),
     "registry_release.schema.json": (
         "the contract gen_registry_release.py --check validates against; no step "
         "writes it (release_paths.py lists it as 'contract')"),

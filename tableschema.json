@@ -1,0 +1,172 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "constraints": {
+        "required": true
+      },
+      "description": "ISO 3166-1 alpha-2 code. Not unique on its own: a withdrawn code can repeat an assigned one.",
+      "name": "alpha_2",
+      "type": "string"
+    },
+    {
+      "constraints": {
+        "required": true
+      },
+      "description": "ISO 3166-1 alpha-3 code. Not unique on its own.",
+      "name": "alpha_3",
+      "type": "string"
+    },
+    {
+      "constraints": {
+        "pattern": "^[0-9]{3}$",
+        "required": true
+      },
+      "description": "ISO 3166-1 numeric code as three digits with leading zeros (`020`); a string, not an integer, so the zeros survive. Not unique on its own.",
+      "name": "numeric",
+      "type": "string"
+    },
+    {
+      "constraints": {
+        "required": true
+      },
+      "description": "English short name.",
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "constraints": {
+        "enum": [
+          "officially-assigned",
+          "withdrawn",
+          "exceptionally-reserved",
+          "user-assigned"
+        ],
+        "required": true
+      },
+      "description": "Assignment status of the code.",
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "constraints": {
+        "required": true
+      },
+      "description": "Whether the territory is an independent state.",
+      "name": "independent",
+      "type": "boolean"
+    },
+    {
+      "description": "English full (official) name.",
+      "name": "official_name",
+      "type": "string"
+    },
+    {
+      "description": "UN M49 region.",
+      "name": "region",
+      "type": "string"
+    },
+    {
+      "description": "UN M49 subregion.",
+      "name": "subregion",
+      "type": "string"
+    },
+    {
+      "description": "UN M49 intermediate region.",
+      "name": "intermediate_region",
+      "type": "string"
+    },
+    {
+      "description": "ISO 4217 currency codes in circulation. A list: items separated by `|` in one cell; an empty cell is an empty list. Typed `string`: the specification's `list` type (delimiter `|`) is not accepted by its own v2.0 Table Schema profile.",
+      "name": "currency_codes",
+      "type": "string"
+    },
+    {
+      "description": "International calling codes. A list: items separated by `|` in one cell; an empty cell is an empty list. Typed `string`: the specification's `list` type (delimiter `|`) is not accepted by its own v2.0 Table Schema profile.",
+      "name": "calling_codes",
+      "type": "string"
+    },
+    {
+      "description": "Country-code top-level domains. A list: items separated by `|` in one cell; an empty cell is an empty list. Typed `string`: the specification's `list` type (delimiter `|`) is not accepted by its own v2.0 Table Schema profile.",
+      "name": "tlds",
+      "type": "string"
+    },
+    {
+      "description": "ISO 639-3 language codes. A list: items separated by `|` in one cell; an empty cell is an empty list. Typed `string`: the specification's `list` type (delimiter `|`) is not accepted by its own v2.0 Table Schema profile.",
+      "name": "languages",
+      "type": "string"
+    },
+    {
+      "description": "alpha-2 codes of land neighbours. A list: items separated by `|` in one cell; an empty cell is an empty list. Typed `string`: the specification's `list` type (delimiter `|`) is not accepted by its own v2.0 Table Schema profile.",
+      "name": "borders",
+      "type": "string"
+    },
+    {
+      "description": "Free-text note; may contain line breaks.",
+      "name": "note",
+      "type": "string"
+    },
+    {
+      "constraints": {
+        "required": true
+      },
+      "description": "Date the entry was last checked against its sources.",
+      "name": "last_verified",
+      "type": "date"
+    },
+    {
+      "description": "Date ISO withdrew the code; withdrawn entries only.",
+      "name": "withdrawal_date",
+      "type": "date"
+    },
+    {
+      "description": "alpha-2 codes that succeeded a withdrawn code. A list: items separated by `|` in one cell; an empty cell is an empty list. Typed `string`: the specification's `list` type (delimiter `|`) is not accepted by its own v2.0 Table Schema profile.",
+      "name": "replaced_by",
+      "type": "string"
+    },
+    {
+      "description": "Date ISO 3166-1 added the code, where a source dates it.",
+      "name": "introduced",
+      "type": "date"
+    },
+    {
+      "description": "European Union. Membership periods, `start:end` (ISO dates; an empty end means still a member), several separated by `|` in one cell. Empty: never a member, and every withdrawn entry.",
+      "name": "eu_membership",
+      "type": "string"
+    },
+    {
+      "description": "European Economic Area. Membership periods, `start:end` (ISO dates; an empty end means still a member), several separated by `|` in one cell. Empty: never a member, and every withdrawn entry.",
+      "name": "eea_membership",
+      "type": "string"
+    },
+    {
+      "description": "Euro area. Membership periods, `start:end` (ISO dates; an empty end means still a member), several separated by `|` in one cell. Empty: never a member, and every withdrawn entry.",
+      "name": "eurozone_membership",
+      "type": "string"
+    },
+    {
+      "description": "EU customs union. Membership periods, `start:end` (ISO dates; an empty end means still a member), several separated by `|` in one cell. Empty: never a member, and every withdrawn entry.",
+      "name": "customs_union",
+      "type": "string"
+    },
+    {
+      "description": "ISO 3166-3 alpha-4 code; set on withdrawn entries only. With alpha_2 it forms the table's one unique key; there is no primary key, because no column is unique and alpha_4 is empty on every active entry (Table Schema excludes null values from a unique-key check).",
+      "name": "alpha_4",
+      "type": "string"
+    },
+    {
+      "description": "Reservation kind, for reserved codes.",
+      "name": "reservation",
+      "type": "string"
+    }
+  ],
+  "missingValues": [
+    ""
+  ],
+  "uniqueKeys": [
+    [
+      "alpha_2",
+      "alpha_4"
+    ]
+  ]
+}

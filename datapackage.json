@@ -1,0 +1,129 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "description": "ISO 3166-1 country codes with ISO 3166-3 withdrawn codes, currencies, calling codes, top-level domains, languages, borders, UN M49 regions and dated EU, EEA, euro area and customs-union membership. The SQL exports are not described here.",
+  "homepage": "https://github.com/slimissa/iso3166",
+  "licenses": [
+    {
+      "name": "Apache-2.0",
+      "path": "LICENSE",
+      "title": "Apache License 2.0"
+    }
+  ],
+  "name": "iso3166",
+  "resources": [
+    {
+      "bytes": 199868,
+      "dialect": {
+        "delimiter": ",",
+        "doubleQuote": true,
+        "header": true,
+        "lineTerminator": "\n",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:1796e985f0e93517201d6f53c35d7f54253eae8edd12bf84ace04acd601d7c35",
+      "mediatype": "text/csv",
+      "name": "iso3166-csv",
+      "path": "iso3166.csv",
+      "schema": "tableschema.json",
+      "title": "Registry rows, comma-separated (RFC 4180)",
+      "type": "table"
+    },
+    {
+      "bytes": 199848,
+      "dialect": {
+        "delimiter": ";",
+        "doubleQuote": true,
+        "header": true,
+        "lineTerminator": "\n",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:a8015250ea74308d94d8ca6cc6b8c78f3cedf8a45e5f59f9b846d5221723d6c3",
+      "mediatype": "text/csv",
+      "name": "iso3166-european-csv",
+      "path": "iso3166.european.csv",
+      "schema": "tableschema.json",
+      "title": "Registry rows, semicolon-separated",
+      "type": "table"
+    },
+    {
+      "bytes": 199871,
+      "description": "The same rows as iso3166.csv. The file begins with a UTF-8 byte order mark (EF BB BF) so that Windows Excel opens it as UTF-8; a reader that does not strip it sees it before the first header.",
+      "dialect": {
+        "delimiter": ",",
+        "doubleQuote": true,
+        "header": true,
+        "lineTerminator": "\n",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:ff7fc009416d2a590d575ee4c7fd1063bd9d38860f8711729dd288c0dbb1e0b7",
+      "mediatype": "text/csv",
+      "name": "iso3166-excel-csv",
+      "path": "iso3166.excel.csv",
+      "schema": "tableschema.json",
+      "title": "Registry rows, comma-separated, with a UTF-8 BOM",
+      "type": "table"
+    },
+    {
+      "bytes": 199848,
+      "dialect": {
+        "delimiter": "\t",
+        "doubleQuote": true,
+        "header": true,
+        "lineTerminator": "\n",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "tsv",
+      "hash": "sha256:aa9661047e996902e71499b0c3cc21214573b86e89e8a808152e7bd29747be20",
+      "mediatype": "text/tab-separated-values",
+      "name": "iso3166-tsv",
+      "path": "iso3166.tsv",
+      "schema": "tableschema.json",
+      "title": "Registry rows, tab-separated",
+      "type": "table"
+    },
+    {
+      "bytes": 418243,
+      "description": "Every entry with every field, and the registry's meta block. Its structure is described by the JSON Schema schema.json in the repository; a Data Package resource's `schema` is a Table Schema, so it is named here rather than referenced.",
+      "encoding": "utf-8",
+      "format": "json",
+      "hash": "sha256:7b6434780315295c0f4cfa74bd8ddd6ac32261868cebb1f49b84be5464bbf7a1",
+      "mediatype": "application/json",
+      "name": "iso3166-json",
+      "path": "iso3166.json",
+      "title": "The registry (source of truth)"
+    },
+    {
+      "bytes": 44754,
+      "description": "The registry rows as Apache Parquet; the schema is in the file's footer.",
+      "format": "parquet",
+      "hash": "sha256:78fcdd950ddd4eeb953429f1571e75b15ca46cb1f061ab89972eed4610432805",
+      "name": "iso3166-parquet",
+      "path": "iso3166.parquet",
+      "title": "Registry rows, Parquet"
+    },
+    {
+      "bytes": 3450,
+      "description": "An aggregate derived from iso3166.parquet; the schema is in the file's footer.",
+      "format": "parquet",
+      "hash": "sha256:9d272731221bb9309aa0bb8cb3a2b6bc3f87234d88cf107ef8013e3750559395",
+      "name": "countries-by-region-parquet",
+      "path": "countries_by_region.parquet",
+      "title": "Country counts by region and subregion, Parquet"
+    }
+  ],
+  "sources": [
+    {
+      "path": "https://github.com/slimissa/iso3166",
+      "title": "slimissa/iso3166"
+    }
+  ],
+  "title": "ISO 3166 country registry",
+  "version": "1.15.6"
+}

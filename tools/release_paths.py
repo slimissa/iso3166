@@ -190,7 +190,8 @@ def derive(root: Path = PROJECT_ROOT) -> dict[str, str]:
 ATTESTED_SITES = ("registry-meta-version",)
 ATTESTED_PRODUCERS = ("tools/export_csv.py", "tools/export_sql.py",
                       "tools/export_parquet.py", "tools/export_aggregated.py",
-                      "tools/sync_wrappers.py", "tools/gen_registry_release.py")
+                      "tools/sync_wrappers.py", "tools/gen_datapackage.py",
+                      "tools/gen_registry_release.py")
 REQUIRED_SUBJECTS = ("iso3166.json", "registry_release.json")
 
 

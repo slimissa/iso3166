@@ -1,7 +1,7 @@
 """registry_release.json: the manifest of a release, checked against the tree.
 
 Before v1.12.6 a consumer who wanted to verify a release had to hash every
-file by hand. The manifest lists 16 artifacts with their sizes and SHA-256
+file by hand. The manifest lists 18 artifacts with their sizes and SHA-256
 digests; tools/gen_registry_release.py --check regenerates it in memory and
 compares byte for byte.
 """
@@ -31,6 +31,7 @@ EXPECTED_PATHS = [
     "wrappers/javascript/iso3166.json",
     "wrappers/go/iso3166.json",
     "wrappers/rust/iso3166.json",
+    "datapackage.json", "tableschema.json",
 ]
 
 
@@ -59,7 +60,7 @@ def test_registry_release_schema():
 
 
 def test_registry_release_files_complete():
-    assert len(EXPECTED_PATHS) == 16
+    assert len(EXPECTED_PATHS) == 18
     assert [f["path"] for f in load()["files"]] == EXPECTED_PATHS
 
 

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 AXES = ROOT / "tools" / "version_axes.json"
 CHECK = ROOT / "tools" / "check_version_consistency.py"
 SITES = json.loads(AXES.read_text(encoding="utf-8"))["sites"]
-NUMBER_WORDS = {10: "ten", 11: "eleven"}
+NUMBER_WORDS = {10: "ten", 11: "eleven", 12: "twelve"}
 
 
 def run(*args):

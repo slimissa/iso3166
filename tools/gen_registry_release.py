@@ -36,7 +36,7 @@ Fields (registry_release.schema.json is the contract):
     source           {name, snapshot, sha256}: meta.source, and
                      meta.source_snapshot / meta.source_hash when the
                      registry carries them (it does not yet: null)
-    files            16 artifacts: path, layer, bytes, sha256
+    files            18 artifacts: path, layer, bytes, sha256
     counts           entries by status, introduced dated/null, tests per
                      suite (the README Tests table), gate commands
                      (scripts/release.sh), claims (tools/release_claims.json)
@@ -103,6 +103,8 @@ FILES: tuple[tuple[str, str], ...] = (
     ("wrappers/javascript/iso3166.json", "bundled"),
     ("wrappers/go/iso3166.json", "bundled"),
     ("wrappers/rust/iso3166.json", "bundled"),
+    ("datapackage.json", "curated"),
+    ("tableschema.json", "curated"),
 )
 VENDORS = (("iso4217", "tools/iso4217_snapshot.json"),)
 SCHEMA_NAME = "registry_release.schema.json"
