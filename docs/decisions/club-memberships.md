@@ -87,3 +87,19 @@ exports already use for lists): `1973-01-01:2020-01-31`, `2004-05-01:`. A countr
 member has an empty cell (CSV, TSV), `NULL` (SQL, Parquet); so does every withdrawn entry. The
 serializer is `tools/club_format.py`; the packaged CLI has a byte-identical copy so that its `--csv`
 and `--tsv` output still equals the root files.
+
+## Amendment (2026-12-24): a first-party evidence ledger
+The first-party ledger `tools/club_evidence.json` is the evidence for the club dates. It holds one
+record per range boundary of the four snapshots (every `from`, every non-null `to`), with the date
+the snapshot uses, the event the date marks, a class (`first_party`: the issuing institution's own
+publication, such as the Official Journal of the EU on EUR-Lex, the Council or the ECB, EFTA or the
+EEA Council and Joint Committee, a partner state's official journal; `lead`: located only by the
+transcription) and a verdict (`adopted`: a first-party document states this date for this event;
+`conflict`: it states another date, both kept; `unconfirmed`: no first-party document read).
+`tools/check_club_evidence.py` checks it in CI and in the release gate.
+
+Wikipedia remains the lead that located the dates; the snapshots, their `.meta.json` files and
+`tools/build_club_snapshots.py` are unchanged and still name it as the source of the transcription.
+A value changes only through `adopted` first-party evidence, in a later data release that the
+maintainer decides; a `conflict` changes nothing by itself. At this amendment 14 of the 115
+boundaries are adopted, none is in conflict and 101 are unconfirmed.

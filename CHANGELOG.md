@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+A first-party evidence ledger for the club membership dates: `tools/club_evidence.json` holds one record per range boundary of the four club snapshots, with the document that states each date when one has been read, and `tools/check_club_evidence.py` checks it in CI and in the release gate. 14 of the 115 boundaries are adopted on first-party text, none is in conflict, 101 are unconfirmed; the snapshots and their values are unchanged.
+
+Consumer impact: none. No data value changes; a new evidence ledger and its check.
+
+### Added
+
+- `tools/club_evidence.json`: one record per range boundary (every `from`, every non-null `to`) of `tools/{eu_membership,eea_membership,eurozone_membership,customs_union}_snapshot.json`: 29, 32, 21 and 33. Each record has `club`, `alpha_2`, `boundary`, `value` (the snapshot's date), `event`, `class` (`first_party` or `lead`), `verdict` (`adopted`, `conflict`, `unconfirmed`), `documents` (title, issuing body, identifier, URL, the passage, the date it states, the date read) and `note`.
+- The evidence read: 14 EEA boundaries adopted. The 2004 enlargement (10 states, entry into force 2005-12-06), the 2007 enlargement (Bulgaria and Romania, 2011-11-09) and the 2014 enlargement (Croatia, 2025-02-19) from the footnotes of the EEA Agreement's consolidated text published by EFTA, which give each enlargement agreement's Official Journal reference, provisional application and entry into force (each snapshot date is the entry into force); Liechtenstein (1995-05-01) from EEA Council Decision No 1/95, Articles 6 and 7(1), with the EFTA Annual Report 1995. Every other boundary is unconfirmed: its first-party text is on EUR-Lex, which could not be read; each record's note says so.
+- `tools/check_club_evidence.py`: exit 0 when every boundary has exactly one record, every value equals the snapshot, every `adopted` or `conflict` record is first-party with a passage and an identifier and (for `adopted`) a document stating its date, a `lead` record is `unconfirmed`, and no first-party record cites Wikipedia; exit 1 on a violation; exit 2 when a file is missing or malformed. It prints counts per club and verdict. In the release gate (37 checks) and in CI (`check-snapshots`). `tests/test_check_club_evidence.py` (24 tests: the invariants and a mutation per rule).
+
+### Changed
+
+- `docs/decisions/club-memberships.md`: a dated amendment (2026-12-24): the first-party ledger is the evidence for the club dates; Wikipedia remains the lead that located them; values change only through adopted first-party evidence in a later data release.
+- README (club provenance paragraph, the gate table and counts, the auxiliary checks, the CI table, the trees; section 24 item 1, whose evidence part has shipped), `docs/PROVENANCE.md`, `docs/AUDIT.md` and `docs/STATE.md` follow. The snapshots, their `.meta.json` files and `tools/build_club_snapshots.py` are unchanged.
+- Test counts: root suite 796 -> 820, README total 1132 -> 1156.
+
 ## [1.15.7] — 2026-12-24
 
 A Frictionless Data Package descriptor: `datapackage.json` describes the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256, and the delimited exports share one Table Schema, `tableschema.json`. Both are generated, checked byte for byte, listed in the release manifest and attested with each release. Integrity and hardening is complete and leaves the roadmap.

@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1155 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1156 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.7 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -537,7 +537,7 @@ Five committed snapshots feed the temporal fields. Each has a sibling `.meta.jso
 | `eurozone_membership_snapshot.json` | `eurozone_membership` | Wikipedia: Euro area, cross-checked against the Council of the EU timeline | 2026-10-29 | 2027-10-29 |
 | `customs_union_snapshot.json` | `customs_union` | Wikipedia: European Union Customs Union | 2026-10-29 | 2027-10-29 |
 
-Wikipedia is an explicit, documented exception to the registry's first-party rule. ISO 3166 does not publish club membership, so no first-party source exists for the clubs. For `introduced`, ISO's own documents date 44 active codes and the withdrawn `CS`. 30 are dated by the ISO 3166 newsletter that adds them, from No. 26 (1984) to IV-2 (1997), read on the page images of the Maintenance Agency's documents page; 8, and `CS`, by the ISO 3166-1 newsletter of series V that assigns them (1999–2006, read as Internet Archive captures of iso.org); 6 by the ISO 3166-1 newsletter of series VI that assigns them (2007–2011). The Online Browsing Platform's change history dates none: the Maintenance Agency Secretariat explained on 2026-12-15 that a code's change or validity date there is not necessarily the publication date of the newsletter that recorded it. The other 161 dated codes rest on the maintainer-supplied 1974 list, labelled `inference` in `tools/introduced_evidence.json`; no date comes from Wikipedia. ISO answered the request for its older documents on 2026-11-30: series III and IV are on the Maintenance Agency's documents page, and old editions are obtained through the national member body. The Maintenance Agency does not distribute its historical newsletters (its reply of 2026-12-01), so Newsletters No. 1 to 24 (1974–1984) will not arrive as documents; it offered to give, per code, the newsletter number and date where it can verify them, and was asked on 2026-12-15 for 20 codes (7 active, 13 withdrawn) and Newsletter III-39; its Secretariat answered the same day that it cannot confirm any of them without the original records, and asked that the original newsletter or edition remain the primary citation. INNORPI was asked on 2026-11-30 for the 1974, 1981 and 1988 editions and for the conditions to cite them; no answer yet ([`docs/introduced-reconnaissance.md`](./docs/introduced-reconnaissance.md)). Until an answer arrives, those 161 codes stay under the exception. The four club snapshots cite the page title URL, not an `oldid` permalink; the ADR records this as a known deviation to fix at the first review.
+Wikipedia is an explicit, documented exception to the registry's first-party rule. ISO 3166 does not publish club membership; the clubs' first-party sources are the treaties, agreements and decisions themselves. A first-party ledger, [`tools/club_evidence.json`](./tools/club_evidence.json), now backs 14 of the 115 range boundaries of the four club snapshots (the EEA enlargements of 2004, 2007 and 2014, and Liechtenstein), with no conflict; the other 101 are `unconfirmed` and still rest on the Wikipedia transcription. `tools/check_club_evidence.py` checks the ledger in CI and in the release gate. For `introduced`, ISO's own documents date 44 active codes and the withdrawn `CS`. 30 are dated by the ISO 3166 newsletter that adds them, from No. 26 (1984) to IV-2 (1997), read on the page images of the Maintenance Agency's documents page; 8, and `CS`, by the ISO 3166-1 newsletter of series V that assigns them (1999–2006, read as Internet Archive captures of iso.org); 6 by the ISO 3166-1 newsletter of series VI that assigns them (2007–2011). The Online Browsing Platform's change history dates none: the Maintenance Agency Secretariat explained on 2026-12-15 that a code's change or validity date there is not necessarily the publication date of the newsletter that recorded it. The other 161 dated codes rest on the maintainer-supplied 1974 list, labelled `inference` in `tools/introduced_evidence.json`; no date comes from Wikipedia. ISO answered the request for its older documents on 2026-11-30: series III and IV are on the Maintenance Agency's documents page, and old editions are obtained through the national member body. The Maintenance Agency does not distribute its historical newsletters (its reply of 2026-12-01), so Newsletters No. 1 to 24 (1974–1984) will not arrive as documents; it offered to give, per code, the newsletter number and date where it can verify them, and was asked on 2026-12-15 for 20 codes (7 active, 13 withdrawn) and Newsletter III-39; its Secretariat answered the same day that it cannot confirm any of them without the original records, and asked that the original newsletter or edition remain the primary citation. INNORPI was asked on 2026-11-30 for the 1974, 1981 and 1988 editions and for the conditions to cite them; no answer yet ([`docs/introduced-reconnaissance.md`](./docs/introduced-reconnaissance.md)). Until an answer arrives, those 161 codes stay under the exception. The four club snapshots cite the page title URL, not an `oldid` permalink; the ADR records this as a known deviation to fix at the first review.
 
 ### EEA: provisional application is modeled
 
@@ -1027,7 +1027,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (819 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (820 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1042,12 +1042,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 819 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 820 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1155** |
+| **Total** | | **1156** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1690,7 +1690,7 @@ Apache 2.0. See [`LICENSE`](./LICENSE). The country data in this registry is fac
 
 The planned work, in order. No item carries a version number until it ships; the `CHANGELOG.md` entry of the release that takes it names it.
 
-1. **Club memberships from first-party sources:** the EU, EEA, eurozone and customs-union arrays rebuilt from EUR-Lex, the ECB and EFTA, in place of the Wikipedia snapshots.
+1. **Club memberships from first-party sources:** the evidence part has shipped: `tools/club_evidence.json` records, for each range boundary of the four snapshots, the first-party document (EUR-Lex, the Council or ECB, EFTA) that states its date, and `tools/check_club_evidence.py` checks it. What remains: reading the documents for the unconfirmed boundaries, changing a value where adopted evidence differs (a data release decided by the maintainer), and a Wikidata cross-check.
 2. **Geography:** a `timezones[]` field from the IANA tz database (tzdb).
 3. **Historical currencies:** currency history from Unicode CLDR `currencyData`, reconciled with ISO 4217, so `currency_at` can answer with the currency in force on a past date.
 4. **Ecosystem documentation:** a release that documents the six registries together as a platform. It is not this README, which documents ISO 3166 alone. It starts when the six registries are stable enough to be documented as a platform.

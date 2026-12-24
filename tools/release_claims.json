@@ -2981,5 +2981,39 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.7]"
     }
+  ],
+  "1.15.8": [
+    {
+      "file": "tools/check_club_evidence.py",
+      "contains": "LEDGER = \"tools/club_evidence.json\""
+    },
+    {
+      "file": "tools/club_evidence.json",
+      "contains": "\"identifier\": \"EEA Council Decision No 1/95\""
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "        gate python3 tools/check_club_evidence.py\n"
+    },
+    {
+      "file": ".github/workflows/validate.yml",
+      "contains": "run: python3 tools/check_club_evidence.py"
+    },
+    {
+      "file": "docs/decisions/club-memberships.md",
+      "contains": "## Amendment (2026-12-24): a first-party evidence ledger"
+    },
+    {
+      "file": "README.md",
+      "contains": "now backs 14 of the 115 range boundaries of the four club snapshots"
+    },
+    {
+      "file": "README.md",
+      "contains": "### The release gate: 37 checks"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.8]"
+    }
   ]
 }

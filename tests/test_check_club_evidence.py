@@ -167,3 +167,17 @@ def test_bad_json_is_exit_2(tmp_path):
     root = tree(tmp_path)
     (root / LEDGER).write_text("{")
     assert run(root).returncode == 2
+
+
+def test_readme_provenance_and_the_adr_state_the_ledger_counts():
+    records = ledger()["records"]
+    adopted = sum(r["verdict"] == "adopted" for r in records)
+    unconfirmed = sum(r["verdict"] == "unconfirmed" for r in records)
+    total = len(records)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    prov = (ROOT / "docs" / "PROVENANCE.md").read_text(encoding="utf-8")
+    adr = (ROOT / "docs" / "decisions" / "club-memberships.md").read_text(encoding="utf-8")
+    assert f"now backs {adopted} of the {total} range boundaries of the four club snapshots" in readme
+    assert f"the other {unconfirmed} are `unconfirmed`" in readme
+    assert f"now backs {adopted} of the {total} range boundaries" in " ".join(prov.split())
+    assert "## Amendment (2026-12-24): a first-party evidence ledger" in adr

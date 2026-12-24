@@ -66,7 +66,12 @@ recorded exceptions. Each is justified in its ADR under `docs/decisions/`.
 
 - The four club-membership arrays (`eu_membership`, `eea_membership`,
   `eurozone_membership`, `customs_union`) come from Wikipedia, because ISO
-  does not publish those facts.
+  does not publish those facts. A first-party ledger,
+  `tools/club_evidence.json`, now backs 14 of the 115 range boundaries
+  (adopted on the issuing institution's own text); the other 101 are
+  unconfirmed and rest on the transcription
+  ([club-memberships](decisions/club-memberships.md), amendment of
+  2026-12-24).
 - `introduced`, narrowed: the exception covers only the rows of
   `tools/introduced_evidence.json` that are still `lead_only` or `inference`
   (ADR [introduced-evidence](decisions/introduced-evidence.md)). Of the 205
