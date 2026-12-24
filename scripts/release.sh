@@ -183,13 +183,14 @@ gate() {
 # tools/check_release_diff.py in the gate takes over there.
 #
 # countries_by_region.parquet is not in the byte diff: its --check compares
-# tables, not bytes (the bytes vary with the pyarrow version), and stage 1
+# tables, not bytes (the bytes vary with the pandas version, which pandas
+# records in the footer; constraints.txt pins pandas and pyarrow), and stage 1
 # has already run that comparison.
 #
 # datapackage.json and tableschema.json are checked in stage 1 only, like
 # registry_release.json: the descriptor carries the sha256 of
 # countries_by_region.parquet, whose bytes vary, so regenerating it here
-# would differ from HEAD on a machine with another pyarrow. Release step 2
+# would differ from HEAD on a machine with another pandas. Release step 2
 # regenerates it after the aggregate, so the release commit is consistent.
 #
 # A check that could not run is not a finding (v1.14.5). Every --check here

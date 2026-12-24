@@ -1,5 +1,5 @@
 {
-  "total": 795,
+  "total": 796,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -41,7 +41,7 @@
     "tests/test_list_one_meta.py": 12,
     "tests/test_malformed_date_contract.py": 6,
     "tests/test_no_unshipped_versions_in_docs.py": 32,
-    "tests/test_pip_pins.py": 7,
+    "tests/test_pip_pins.py": 8,
     "tests/test_python_datetime_conversion.py": 7,
     "tests/test_readme_introduced_counts.py": 3,
     "tests/test_readme_vendored_iso4217.py": 5,

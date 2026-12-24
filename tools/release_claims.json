@@ -2970,6 +2970,14 @@
       "contains": "1. **Club memberships from first-party sources:**"
     },
     {
+      "file": "constraints.txt",
+      "contains": "pandas==3.0.6"
+    },
+    {
+      "file": "README.md",
+      "contains": "frictionless validate datapackage.json --resource-name \"$r\""
+    },
+    {
       "file": "CHANGELOG.md",
       "contains": "## [1.15.7]"
     }

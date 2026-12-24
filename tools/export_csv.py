@@ -8,10 +8,10 @@ Generate four delimited exports from iso3166.json:
     iso3166.european.csv   semicolon-delimited, no BOM (FR/DE/ES/IT Excel)
     iso3166.tsv            tab-delimited, no BOM
 
-All four have the same 24 columns in the same order. List fields
+All four have the same 26 columns in the same order. List fields
 (calling_codes, tlds, languages, borders, currency_codes, replaced_by)
 are pipe-delimited in a single cell. Empty lists render as empty cells.
-The last four columns are the club membership arrays (eu_membership,
+After `introduced` come the four club membership arrays (eu_membership,
 eea_membership, eurozone_membership, customs_union), one string per
 cell: "1973-01-01:2020-01-31", ranges joined with "|", an empty end
 meaning still a member; see tools/club_format.py. Never a member, and

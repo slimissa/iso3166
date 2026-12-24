@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1131 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1132 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.6 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -566,8 +566,8 @@ All nine flat exports are CURATED. They are regenerated from `iso3166.json`, com
 | Artifact | Columns | Rows | Generator |
 |----------|--------:|-----:|-----------|
 | `iso3166.sql`, `.postgresql.sql`, `.mysql.sql`, `.sqlite.sql` | 24 (`countries`) + 2 (`country_currencies`) | 282 + 249 | `tools/export_sql.py` |
-| `iso3166.csv`, `.excel.csv`, `.european.csv`, `.tsv` | 25 | 282 | `tools/export_csv.py` |
-| `iso3166.parquet` | 25 | 282 | `tools/export_parquet.py` |
+| `iso3166.csv`, `.excel.csv`, `.european.csv`, `.tsv` | 26 | 282 | `tools/export_csv.py` |
+| `iso3166.parquet` | 26 | 282 | `tools/export_parquet.py` |
 
 Rows are active and withdrawn entries together (252 + 25). Filter on `status` (`<> 'withdrawn'`) for active only.
 
@@ -630,7 +630,9 @@ The four delimited exports share one Table Schema, [`tableschema.json`](./tables
 
 ```bash
 pip install frictionless
-frictionless validate datapackage.json
+for r in iso3166-csv iso3166-european-csv iso3166-excel-csv iso3166-tsv iso3166-json; do
+  frictionless validate datapackage.json --resource-name "$r"
+done
 ```
 
 ```python
@@ -638,11 +640,11 @@ from frictionless import Package
 rows = Package("datapackage.json").get_resource("iso3166-csv").read_rows()   # 282 rows, typed
 ```
 
-`frictionless` (5.21) reads every resource except `iso3166.parquet`, whose list columns its Parquet reader cannot infer; `pyarrow` reads that file as shown above.
+Validate resource by resource, as above: each of those five is VALID. `frictionless validate datapackage.json` on the whole package exits 1 with frictionless 5.21, because of two defects in its Parquet support, not in the files: its type detection fails on the list columns of `iso3166.parquet`, and it cannot measure a Parquet file's size, so it reports `countries_by_region.parquet` (3450 bytes, matching its `hash`) with a `byte-count` error. `pyarrow` reads both Parquet files as shown above.
 
 ### Comparison semantics and the build pin
 
-`export_sql.py --check`, `export_csv.py --check` and `export_parquet.py --check` regenerate in memory and compare with the committed file; `export_aggregated.py --check` compares logical content. Parquet bytes depend on the `pyarrow` version, so [`requirements-dev.txt`](./requirements-dev.txt) pins `pyarrow==26.0.0`, and [`constraints.txt`](./constraints.txt) repeats the pin. `tests/test_pip_pins.py` fails, naming file, job and line, when a workflow install line that mentions `pyarrow` lacks `-c constraints.txt` or names another version.
+`export_sql.py --check`, `export_csv.py --check` and `export_parquet.py --check` regenerate in memory and compare with the committed file; `export_aggregated.py --check` compares logical content. Parquet bytes depend on the `pyarrow` version, so [`requirements-dev.txt`](./requirements-dev.txt) pins `pyarrow==26.0.0`, and [`constraints.txt`](./constraints.txt) repeats the pin. `countries_by_region.parquet` is written through pandas, which records its own version in the file's footer, so `constraints.txt` also pins `pandas==3.0.6`, the version that wrote the committed file; with another pandas the aggregate regenerates with different bytes, and its `hash` in `datapackage.json` and `registry_release.json` would change. `tests/test_pip_pins.py` fails, naming file, job and line, when a workflow install line that mentions `pyarrow` lacks `-c constraints.txt` or names another version.
 
 ---
 
@@ -1024,7 +1026,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (795 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (796 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1039,12 +1041,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 795 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 796 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1131** |
+| **Total** | | **1132** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 

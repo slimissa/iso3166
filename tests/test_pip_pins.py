@@ -112,6 +112,19 @@ def test_requirements_dev_and_constraints_pin_the_same_pyarrow():
     assert pins == [PIN], pins
 
 
+def test_constraints_pin_the_pandas_that_wrote_the_aggregate():
+    # countries_by_region.parquet is written through pandas, which records its
+    # version in the footer; another pandas regenerates different bytes, and
+    # the file's hash in datapackage.json and registry_release.json changes.
+    pq = pytest.importorskip("pyarrow.parquet")
+    import json
+    meta = pq.read_metadata(ROOT / "countries_by_region.parquet").metadata
+    wrote = json.loads(meta[b"pandas"])["pandas_version"]
+    lines = [ln.strip() for ln in (ROOT / "constraints.txt").read_text(encoding="utf-8").splitlines()
+             if ln.strip() and not ln.lstrip().startswith("#")]
+    assert f"pandas=={wrote}" in lines, (wrote, lines)
+
+
 # --------------------------------------------- the walker can fail (support)
 
 def _wf(tmp_path: Path, run_block: str, strategy: str = "") -> Path:
