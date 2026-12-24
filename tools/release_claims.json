@@ -2931,5 +2931,47 @@
       "file": "README.md",
       "contains": "--signer-workflow $W"
     }
+  ],
+  "1.15.7": [
+    {
+      "file": "tools/gen_datapackage.py",
+      "contains": "PACKAGE_PROFILE = \"https://datapackage.org/profiles/2.0/datapackage.json\""
+    },
+    {
+      "file": "datapackage.json",
+      "contains": "\"name\": \"iso3166\""
+    },
+    {
+      "file": "tools/version_axes.json",
+      "contains": "\"name\": \"datapackage-version\""
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "    python3 tools/gen_datapackage.py\n    python3 tools/gen_registry_release.py\n"
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "\"python3 tools/gen_datapackage.py --check\""
+    },
+    {
+      "file": "tools/release_paths.py",
+      "contains": "\"tools/sync_wrappers.py\", \"tools/gen_datapackage.py\","
+    },
+    {
+      "file": "tools/schemas/datapackage-2.0.meta.json",
+      "contains": "\"license\": \"Unlicense\""
+    },
+    {
+      "file": "README.md",
+      "contains": "### Data Package"
+    },
+    {
+      "file": "README.md",
+      "contains": "1. **Club memberships from first-party sources:**"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.7]"
+    }
   ]
 }

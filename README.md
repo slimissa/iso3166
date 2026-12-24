@@ -622,6 +622,24 @@ import pyarrow.parquet as pq
 print(pq.read_table("iso3166.parquet").schema.metadata[b"iso3166.version"])   # b'1.15.6'
 ```
 
+### Data Package
+
+[`datapackage.json`](./datapackage.json) is a [Frictionless Data Package](https://datapackage.org/) (2.0) descriptor of the files above: the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256 (`hash`), the registry's version and licence. The SQL exports are not described. `tools/gen_datapackage.py` writes it in release step 2, after the exports; its `--check` runs in the release preflight and in `tests/test_datapackage.py`. It validates against the vendored Data Package 2.0 profiles in `tools/schemas/` (`tests/test_datapackage_profile.py`).
+
+The four delimited exports share one Table Schema, [`tableschema.json`](./tableschema.json), each with its own dialect. It has no primary key: no column is unique (a withdrawn `alpha_2` can repeat an assigned one, `alpha_3` repeats for `ATF`, `numeric` repeats), and the `(alpha_2, alpha_4)` key of the withdrawn list belongs to the next major version. It declares one unique key, `(alpha_2, alpha_4)`: Table Schema excludes null values from a unique-key check, so it constrains the 30 withdrawn rows, and the data also satisfies it with nulls counted. `numeric` is a string with the pattern `^[0-9]{3}$`. List and club columns are typed `string`, with the `|` separator in each field's description: the specification's text defines a `list` type with a delimiter, but its own 2.0 Table Schema profile does not accept it.
+
+```bash
+pip install frictionless
+frictionless validate datapackage.json
+```
+
+```python
+from frictionless import Package
+rows = Package("datapackage.json").get_resource("iso3166-csv").read_rows()   # 282 rows, typed
+```
+
+`frictionless` (5.21) reads every resource except `iso3166.parquet`, whose list columns its Parquet reader cannot infer; `pyarrow` reads that file as shown above.
+
 ### Comparison semantics and the build pin
 
 `export_sql.py --check`, `export_csv.py --check` and `export_parquet.py --check` regenerate in memory and compare with the committed file; `export_aggregated.py --check` compares logical content. Parquet bytes depend on the `pyarrow` version, so [`requirements-dev.txt`](./requirements-dev.txt) pins `pyarrow==26.0.0`, and [`constraints.txt`](./constraints.txt) repeats the pin. `tests/test_pip_pins.py` fails, naming file, job and line, when a workflow install line that mentions `pyarrow` lacks `-c constraints.txt` or names another version.
@@ -1665,12 +1683,11 @@ Apache 2.0. See [`LICENSE`](./LICENSE). The country data in this registry is fac
 
 The planned work, in order. No item carries a version number until it ships; the `CHANGELOG.md` entry of the release that takes it names it.
 
-1. **Integrity and hardening:** `datapackage.json`.
-2. **Club memberships from first-party sources:** the EU, EEA, eurozone and customs-union arrays rebuilt from EUR-Lex, the ECB and EFTA, in place of the Wikipedia snapshots.
-3. **Geography:** a `timezones[]` field from the IANA tz database (tzdb).
-4. **Historical currencies:** currency history from Unicode CLDR `currencyData`, reconciled with ISO 4217, so `currency_at` can answer with the currency in force on a past date.
-5. **Ecosystem documentation:** a release that documents the six registries together as a platform. It is not this README, which documents ISO 3166 alone. It starts when the six registries are stable enough to be documented as a platform.
-6. **CSHH and the `(alpha_2, alpha_4)` withdrawn key (the next major version):** the withdrawn list is keyed by `(alpha_2, alpha_4)`, and Czechoslovakia (`CSHH`) joins as a second withdrawn `CS`. It breaks every lookup keyed by alpha-2 alone ([`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md)).
+1. **Club memberships from first-party sources:** the EU, EEA, eurozone and customs-union arrays rebuilt from EUR-Lex, the ECB and EFTA, in place of the Wikipedia snapshots.
+2. **Geography:** a `timezones[]` field from the IANA tz database (tzdb).
+3. **Historical currencies:** currency history from Unicode CLDR `currencyData`, reconciled with ISO 4217, so `currency_at` can answer with the currency in force on a past date.
+4. **Ecosystem documentation:** a release that documents the six registries together as a platform. It is not this README, which documents ISO 3166 alone. It starts when the six registries are stable enough to be documented as a platform.
+5. **CSHH and the `(alpha_2, alpha_4)` withdrawn key (the next major version):** the withdrawn list is keyed by `(alpha_2, alpha_4)`, and Czechoslovakia (`CSHH`) joins as a second withdrawn `CS`. It breaks every lookup keyed by alpha-2 alone ([`withdrawn-alpha4.md`](./docs/decisions/withdrawn-alpha4.md)).
 
 Not scheduled, in no order:
 

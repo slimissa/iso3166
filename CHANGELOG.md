@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+A Frictionless Data Package descriptor: `datapackage.json` describes the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256, and the delimited exports share one Table Schema, `tableschema.json`. Both are generated, checked byte for byte, listed in the release manifest and attested with each release. Integrity and hardening is complete and leaves the roadmap.
+
+Consumer impact: none to existing files. A new file, datapackage.json, describes the exports; no data value changes.
+
+### Added
+
+- `tools/gen_datapackage.py` writes `datapackage.json` (Data Package 2.0: `$schema` `https://datapackage.org/profiles/2.0/datapackage.json`, `name` `iso3166`, title, description, `version` = VERSION, `homepage`, `licenses` Apache-2.0 with `LICENSE`, `sources`) and `tableschema.json`. Resources: `iso3166-csv`, `iso3166-european-csv`, `iso3166-excel-csv`, `iso3166-tsv` (`type` `table`, the shared schema by path, each with its own dialect; the excel file's BOM is named in its description, the specification having no dialect property for it), `iso3166-json` (its JSON Schema, `schema.json`, named in the description, a resource's `schema` being a Table Schema), `iso3166-parquet` and `countries-by-region-parquet` (format `parquet`, no hand-written schema); every resource with `bytes` and `hash` (`sha256:<hex>`). No SQL resources. `--check` exits 0 when both files match, 1 when either is stale, 2 when a described file or VERSION is missing. Deterministic: sorted keys, two-space indent, trailing newline, no timestamp.
+- `tableschema.json`: 26 fields in CSV order; `string`, `boolean` (`independent`) and `date` (`last_verified`, `withdrawal_date`, `introduced`); `numeric` a string with the pattern `^[0-9]{3}$`; `constraints.enum` on `status`; `required` on the seven columns with no empty cell; `missingValues` `[""]`; no `primaryKey`; `uniqueKeys` `[["alpha_2", "alpha_4"]]` (null values are excluded from a unique-key check, and the data satisfies it either way). The ten list and club columns are `string`, the `|` separator named in their descriptions: the specification's `list` type is not accepted by its own 2.0 Table Schema profile.
+- Release integration: `scripts/release.sh` step 2 runs the generator after `gen_state_doc.py` and before `gen_registry_release.py`, and its `--check` joins the preflight's artifact-freshness checks (stage 1 only: the descriptor carries the sha256 of `countries_by_region.parquet`, whose bytes vary across pyarrow builds); `datapackage.json`'s `version` is the site `datapackage-version` in `tools/version_axes.json` (`generated_by` the generator); `release_paths.py` derives both files, `registry_release.json` lists them (18 artifacts), and `ATTESTED_PRODUCERS` gains the generator (18 attested subjects).
+- `tools/schemas/`: the Data Package 2.0 package and Table Schema profiles (JSON Schema draft-07), vendored byte for byte from the specification's repository at its 2.0 tag (Unlicense), each with a `.meta.json` (source URL, commit, retrieval date, sha256, licence).
+- Tests: `tests/test_datapackage.py` (22: the check, the resources, every `bytes` and `hash`, the shared schema against the header of all four files and every cell of `iso3166.csv`, the unique key, a one-byte mutation that makes `--check` exit 1, a missing file that makes it exit 2), `tests/test_datapackage_profile.py` (7: both files against the vendored profiles, each profile against its meta).
+
+### Changed
+
+- README: a "Data Package" subsection in section 8, the trees, the version-site table (twelve sites), the manifest count (18); section 24 loses its first item, integrity and hardening, and the other five keep their order. `docs/LAYERS.md` and `docs/AUDIT.md` list the generator. `tests/test_release_force.sh` scenario 10 counts the freshness checks from `release.sh` instead of a fixed 8.
+- Test counts: root suite 766 -> 795, README total 1102 -> 1131.
+
 ## [1.15.6] — 2026-12-23
 
 Integrity and hardening, second part: each release's data files are attested in CI with GitHub artifact attestations (Sigstore), and `release.sh` verifies two of them before writing the release's report; OpenSSF Scorecard runs weekly with results in code scanning; Dependabot opens grouped weekly version updates for five ecosystems.

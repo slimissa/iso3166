@@ -100,7 +100,7 @@ def test_no_tracked_document_numbers_unshipped_work():
 def test_section_24_carries_no_version_above_VERSION():
     version = current_version()
     section = readme_section_24()
-    assert "1. **Integrity and hardening:**" in section
+    assert "1. **Club memberships from first-party sources:**" in section
     above = [m.group(0) for m in VERSION_RE.finditer(section)
              if (int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)) > version]
     assert not above, f"README section 24 numbers unshipped work: {above}"
