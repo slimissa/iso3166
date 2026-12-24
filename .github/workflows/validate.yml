@@ -496,6 +496,9 @@ jobs:
       - name: Withdrawal evidence ledger agrees with the tree
         run: python3 tools/check_withdrawal_evidence.py
 
+      - name: Club evidence ledger agrees with the snapshots
+        run: python3 tools/check_club_evidence.py
+
   # =================================================================
   # 10c. release.sh --force. tests/test_release_force.sh runs the
   #      resume mode and the gate's fail-closed behavior in a throwaway
