@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.7] — 2026-12-24
+
 A Frictionless Data Package descriptor: `datapackage.json` describes the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256, and the delimited exports share one Table Schema, `tableschema.json`. Both are generated, checked byte for byte, listed in the release manifest and attested with each release. Integrity and hardening is complete and leaves the roadmap.
 
 Consumer impact: none to existing files. A new file, datapackage.json, describes the exports; no data value changes.
