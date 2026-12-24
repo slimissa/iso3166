@@ -142,7 +142,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The last day of membership; the Withdrawal Agreement entered into force the next day (1 February 2020 as a lead: the entry-into-force notice in OJ L 29, 31.1.2020, p. 189, was located by search, not read). The checker requires an adopted document to state the snapshot's date, so the entry-into-force notice, which states the day after this inclusive `to`, cannot back this record as the checker stands; a document stating 31 January 2020 as the end of the Article 50(3) TEU period would. Not adopted; reported to the maintainer."
     },
     {
       "club": "eu",
@@ -581,7 +581,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "End of the EEA Agreement's application to the United Kingdom (end of the transition period). Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "End of the EEA Agreement's application to the United Kingdom, at the end of the transition period. The document is the Withdrawal Agreement, Article 126 (the transition period ends on 31 December 2020). Not read: its ELI page, two CELEX pages and the OJ L 29/2020 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
     },
     {
       "club": "eea",
@@ -1271,7 +1271,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is the EEC-Andorra Agreement in the form of an exchange of letters and its entry into force. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1282,7 +1282,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1293,7 +1293,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1304,7 +1304,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1315,7 +1315,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1326,7 +1326,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1337,7 +1337,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1348,7 +1348,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1359,7 +1359,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1370,7 +1370,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1381,7 +1381,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1392,7 +1392,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1403,7 +1403,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1414,7 +1414,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is the Withdrawal Agreement, Article 126 (the transition period ends on 31 December 2020). Not read: its ELI page, two CELEX pages and the OJ L 29/2020 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
     },
     {
       "club": "customs_union",
@@ -1425,7 +1425,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1436,7 +1436,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1447,7 +1447,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1458,7 +1458,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1469,7 +1469,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1480,7 +1480,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1491,7 +1491,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1502,7 +1502,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1513,7 +1513,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1524,7 +1524,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1535,7 +1535,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Still to identify: the act that completed the customs union on that date for the six founders (the common customs tariff and the abolition of intra-Community duties). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1546,7 +1546,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1557,7 +1557,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1568,7 +1568,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1579,7 +1579,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1590,7 +1590,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1601,7 +1601,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room. Still to settle when read: whether the snapshot's date is the accession date or the end of the tariff transition the act of accession sets."
     },
     {
       "club": "customs_union",
@@ -1612,7 +1612,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is the Agreement on cooperation and customs union between the EEC and San Marino and its entry-into-force notice. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     },
     {
       "club": "customs_union",
@@ -1623,7 +1623,7 @@
       "class": "lead",
       "verdict": "unconfirmed",
       "documents": [],
-      "note": "Not adopted this session: the first-party text is on EUR-Lex (Official Journal of the EU), which could not be read (the fetch service's rate limit on eur-lex.europa.eu; the shell has no access)."
+      "note": "The document is Decision No 1/95 of the EC-Turkey Association Council. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
     }
   ]
 }
