@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1124 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 36 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1131 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.6 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1006,7 +1006,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 26 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 27 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 28 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 29 | `python3 -m pytest tests/ -v` | The root suite (788 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 29 | `python3 -m pytest tests/ -v` | The root suite (795 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 30 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 31 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 32 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1021,12 +1021,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 788 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 795 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1124** |
+| **Total** | | **1131** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1291,6 +1291,7 @@ iso3166/
     test_cli_docstring_counts.py            # Each CLI's docstring states the subcommands argparse registers
     test_counts.json                        # Pinned count of collected tests, per file and in total
     test_datapackage.py                     # datapackage.json matches the tree: hashes, the shared Table Schema against every CSV cell, stale and cannot-run
+    test_datapackage_profile.py             # datapackage.json and tableschema.json validate against the vendored Data Package 2.0 profiles; each matches its meta
     test_dependabot.py                      # dependabot.yml: five ecosystems and their directories, weekly, grouped, 5 PRs each
     iso4217_list_one.json                   # ISO 4217 List One facts: publication date and alpha codes (tools/gen_iso4217_list_one.py)
     test_counts.py                          # Fails when pytest collects a different number of tests than the pin
@@ -1422,6 +1423,11 @@ iso3166/
     iso3166_cli.py                          # The repo CLI (26 subcommands)
     iso4217_snapshot.json                   # Snapshot: ISO 4217 codes, v1.9.7
     iso4217_snapshot.meta.json              # Vendoring metadata (Sentinel CC-2): source, vendored_at, quarterly review_by
+    schemas/                                # Vendored Data Package 2.0 profiles (JSON Schema draft-07, Unlicense), byte for byte from the spec's repository
+      datapackage-2.0.json                  # The package profile; datapackage.json validates against it (tests/test_datapackage_profile.py)
+      datapackage-2.0.meta.json             # Source URL, the spec's 2.0 tag commit, retrieval date, sha256, licence
+      tableschema-2.0.json                  # The Table Schema profile; tableschema.json validates against it
+      tableschema-2.0.meta.json             # Source URL, the spec's 2.0 tag commit, retrieval date, sha256, licence
     iso639_3_snapshot.json                  # Snapshot: ISO 639-3 languages (7,927 codes)
     itu_calling_code_snapshot.json          # Snapshot: ITU calling codes (204)
     m49_intermediate_region_snapshot.json   # Snapshot: UN M49 intermediate regions (7, closed)

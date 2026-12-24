@@ -1,0 +1,12 @@
+{
+  "$comment": "Vendored copy of the official Data Package v2.0 tableschema profile (JSON Schema draft-07), byte for byte as published in the specification's repository at tag v2.0. tests/test_datapackage_profile.py validates tableschema.json against it with jsonschema and checks sha256 against the file. Redistribution: the repository is released under the Unlicense (public domain dedication), LICENSE.md at the same tag.",
+  "profile": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "source": "frictionlessdata/datapackage",
+  "source_version": "v2.0",
+  "source_commit": "0a00d02ac9d5e5e5d84d2d45734a220b86cad2ab",
+  "source_url": "https://raw.githubusercontent.com/frictionlessdata/datapackage/v2.0/profiles/target/2.0/tableschema.json",
+  "license": "Unlicense",
+  "license_url": "https://github.com/frictionlessdata/datapackage/blob/v2.0/LICENSE.md",
+  "retrieved": "2026-12-23",
+  "sha256": "a67779642acc7f51031d2e881166d31ef8dd90cd8a92c9ff8821d7a8821d0490"
+}
