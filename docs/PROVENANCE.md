@@ -67,8 +67,8 @@ recorded exceptions. Each is justified in its ADR under `docs/decisions/`.
 - The four club-membership arrays (`eu_membership`, `eea_membership`,
   `eurozone_membership`, `customs_union`) come from Wikipedia, because ISO
   does not publish those facts. A first-party ledger,
-  `tools/club_evidence.json`, now backs 56 of the 115 range boundaries
-  (adopted on the issuing institution's own text); the other 59 are
+  `tools/club_evidence.json`, now backs 59 of the 115 range boundaries
+  (adopted on the issuing institution's own text); the other 56 are
   unconfirmed and rest on the transcription
   ([club-memberships](decisions/club-memberships.md), amendment of
   2026-12-24).

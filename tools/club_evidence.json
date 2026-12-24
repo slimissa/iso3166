@@ -158,11 +158,30 @@
       "alpha_2": "GB",
       "boundary": "to",
       "value": "2020-01-31",
-      "event": "Entry into force of the withdrawal agreement",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The last day of membership; the Withdrawal Agreement entered into force the next day (1 February 2020 as a lead: the entry-into-force notice in OJ L 29, 31.1.2020, p. 189, was located by search, not read). The checker requires an adopted document to state the snapshot's date, so the entry-into-force notice, which states the day after this inclusive `to`, cannot back this record as the checker stands; a document stating 31 January 2020 as the end of the Article 50(3) TEU period would. Not adopted; reported to the maintainer."
+      "event": "Last day of membership: the end of the Article 50(3) TEU period as extended by European Council Decision (EU) 2019/1810",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "European Council Decision (EU) 2019/1810 taken in agreement with the United Kingdom of 29 October 2019 extending the period under Article 50(3) TEU",
+          "issuing_body": "European Council (Official Journal of the European Union)",
+          "identifier": "European Council Decision (EU) 2019/1810; OJ L 278 I, 30.10.2019, p. 1; CELEX 32019D1810; PDF sha256 69d696544cbab4eb0aededfc62ad95cbb5ddea409fabd1a32bd00a88b858e5a9",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32019D1810",
+          "passage": "Article 1(1): \"The period provided for in Article 50(3) TEU, as extended by the European Council Decision (EU) 2019/584, is hereby further extended until 31 January 2020.\"",
+          "date_stated": "2020-01-31",
+          "read_date": "2026-12-24"
+        },
+        {
+          "title": "Notice concerning the entry into force of the Agreement on the Withdrawal of the United Kingdom of Great Britain and Northern Ireland from the European Union and the European Atomic Energy Community",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "OJ L 29, 31.1.2020, p. 189 (in the full issue OJ L 29, 31.1.2020; PDF sha256 e26d423e230aac6d854944df75368fcedb2f9a9dc8dccb46575e51d6d8278301)",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L:2020:029:FULL",
+          "passage": "\"The Agreement on the Withdrawal of the United Kingdom of Great Britain and Northern Ireland from the European Union and the European Atomic Energy Community, signed at Brussels and London on 24 January 2020, will enter into force on 1 February 2020 in accordance with the first paragraph of Article 185 thereof.\"",
+          "date_stated": "2020-02-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The snapshot's `to` is the last day of membership (inclusive). European Council Decision (EU) 2019/1810, Article 1(1), extends the Article 50(3) TEU period until 31 January 2020; the second document, the OJ notice, gives the Withdrawal Agreement's entry into force on 1 February 2020, the day after."
     },
     {
       "club": "eu",
@@ -618,10 +637,20 @@
       "boundary": "to",
       "value": "2020-12-31",
       "event": "End of the EEA Agreement's application to the state",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "End of the EEA Agreement's application to the United Kingdom, at the end of the transition period. The document is the Withdrawal Agreement, Article 126 (the transition period ends on 31 December 2020). Not read: its ELI page, two CELEX pages and the OJ L 29/2020 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Agreement on the withdrawal of the United Kingdom of Great Britain and Northern Ireland from the European Union and the European Atomic Energy Community",
+          "issuing_body": "European Union and the United Kingdom (Official Journal of the European Union)",
+          "identifier": "Withdrawal Agreement, OJ L 29, 31.1.2020, p. 7 (Article 126 on p. 65); PDF sha256 e26d423e230aac6d854944df75368fcedb2f9a9dc8dccb46575e51d6d8278301",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L:2020:029:FULL",
+          "passage": "Article 126: \"There shall be a transition or implementation period, which shall start on the date of entry into force of this Agreement and end on 31 December 2020.\" Article 129(1): \"Without prejudice to Article 127(2), during the transition period, the United Kingdom shall be bound by the obligations stemming from the international agreements concluded by the Union, by Member States acting on its behalf, or by the Union and its Member States acting jointly, as referred to in point (a)(iv) of Article 2.\"",
+          "date_stated": "2020-12-31",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The event is the end of the EEA Agreement's application to the United Kingdom, not the end of its status as a Contracting Party (which ended with EU membership on 31 January 2020). During the transition period the United Kingdom stayed bound by the Union's international agreements (Article 129(1)), the EEA Agreement among them; Article 126 ends that period on 31 December 2020. If the snapshot is meant as 'Contracting Party', this record becomes a conflict (2020-01-31)."
     },
     {
       "club": "eea",
@@ -1638,11 +1667,21 @@
       "alpha_2": "GB",
       "boundary": "to",
       "value": "2020-12-31",
-      "event": "Date the state left the EU customs union",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the Withdrawal Agreement, Article 126 (the transition period ends on 31 December 2020). Not read: its ELI page, two CELEX pages and the OJ L 29/2020 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "End of the transition period (Withdrawal Agreement, Article 126), during which Union law, including the customs union, applied to and in the United Kingdom (Article 127(1))",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Agreement on the withdrawal of the United Kingdom of Great Britain and Northern Ireland from the European Union and the European Atomic Energy Community",
+          "issuing_body": "European Union and the United Kingdom (Official Journal of the European Union)",
+          "identifier": "Withdrawal Agreement, OJ L 29, 31.1.2020, p. 7 (Article 126 on p. 65); PDF sha256 e26d423e230aac6d854944df75368fcedb2f9a9dc8dccb46575e51d6d8278301",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L:2020:029:FULL",
+          "passage": "Article 126: \"There shall be a transition or implementation period, which shall start on the date of entry into force of this Agreement and end on 31 December 2020.\" Article 127(1): \"Unless otherwise provided in this Agreement, Union law shall be applicable to and in the United Kingdom during the transition period.\"",
+          "date_stated": "2020-12-31",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The United Kingdom left the European Union on 31 January 2020 but stayed in the customs union until the end of the transition period: Article 127(1) keeps Union law applicable to and in the United Kingdom during that period, and Article 126 ends it on 31 December 2020."
     },
     {
       "club": "customs_union",
