@@ -1,2 +1,2 @@
 pyarrow==26.0.0
-pandas==3.0.6
+pandas==3.1.2
