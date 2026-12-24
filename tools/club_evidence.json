@@ -73,10 +73,20 @@
       "boundary": "from",
       "value": "1973-01-01",
       "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1972 Treaty of Accession, as adjusted by Council Decision of 1 January 1973 (73/101). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty between the Member States of the European Communities and the Kingdom of Denmark, Ireland, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland concerning the accession to the European Economic Community and to the European Atomic Energy Community",
+          "issuing_body": "Member States of the European Communities and the acceding states (Official Journal of the European Communities)",
+          "identifier": "1972 Treaty of Accession; Official Journal of the European Communities, 27.3.1972, p. 5; CELEX 11972B/TXT; PDF sha256 584bdeb8d1be865d23b913561f2691d5f6f5a3ea3e3daa8bbe75abdb3710be83",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:11972B/TXT",
+          "passage": "Article 2: \"This Treaty will enter into force on 1 January 1973, provided that all the instruments of ratification have been deposited before that date and that all the instruments of accession to the European Coal and Steel Community are deposited on that date.\"",
+          "date_stated": "1973-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The 1972 Treaty, Article 2, sets entry into force on 1 January 1973 subject to ratification; Norway did not ratify, and the Treaty entered into force for Denmark, Ireland and the United Kingdom on that date (the Council's adjusting decision is not cited here)."
     },
     {
       "club": "eu",
@@ -128,10 +138,20 @@
       "boundary": "from",
       "value": "1973-01-01",
       "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1972 Treaty of Accession, as adjusted by Council Decision of 1 January 1973 (73/101). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty between the Member States of the European Communities and the Kingdom of Denmark, Ireland, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland concerning the accession to the European Economic Community and to the European Atomic Energy Community",
+          "issuing_body": "Member States of the European Communities and the acceding states (Official Journal of the European Communities)",
+          "identifier": "1972 Treaty of Accession; Official Journal of the European Communities, 27.3.1972, p. 5; CELEX 11972B/TXT; PDF sha256 584bdeb8d1be865d23b913561f2691d5f6f5a3ea3e3daa8bbe75abdb3710be83",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:11972B/TXT",
+          "passage": "Article 2: \"This Treaty will enter into force on 1 January 1973, provided that all the instruments of ratification have been deposited before that date and that all the instruments of accession to the European Coal and Steel Community are deposited on that date.\"",
+          "date_stated": "1973-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The 1972 Treaty, Article 2, sets entry into force on 1 January 1973 subject to ratification; Norway did not ratify, and the Treaty entered into force for Denmark, Ireland and the United Kingdom on that date (the Council's adjusting decision is not cited here)."
     },
     {
       "club": "eu",
@@ -150,10 +170,20 @@
       "boundary": "from",
       "value": "1981-01-01",
       "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1979 Treaty of Accession of Greece. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Hellenic Republic to the European Economic Community and to the European Atomic Energy Community",
+          "issuing_body": "Member States of the European Communities and the Hellenic Republic (Official Journal of the European Communities)",
+          "identifier": "1979 Treaty of Accession of Greece; Official Journal of the European Communities, 19.11.1979, p. 9; CELEX 11979H/TXT; PDF sha256 2b7a84cdb9deeb0ca35dc9ae66b8e0e12ac942234f2f857006cb619dd221df85",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:11979H/TXT",
+          "passage": "Article 2: \"This Treaty will enter into force on 1 January 1981, provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "1981-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The 1979 Treaty, Article 2. The OJ scan's text layer has no word spacing; the sentence is quoted with spacing restored."
     },
     {
       "club": "eu",
@@ -183,10 +213,20 @@
       "boundary": "from",
       "value": "1973-01-01",
       "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1972 Treaty of Accession, as adjusted by Council Decision of 1 January 1973 (73/101). Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty between the Member States of the European Communities and the Kingdom of Denmark, Ireland, the Kingdom of Norway and the United Kingdom of Great Britain and Northern Ireland concerning the accession to the European Economic Community and to the European Atomic Energy Community",
+          "issuing_body": "Member States of the European Communities and the acceding states (Official Journal of the European Communities)",
+          "identifier": "1972 Treaty of Accession; Official Journal of the European Communities, 27.3.1972, p. 5; CELEX 11972B/TXT; PDF sha256 584bdeb8d1be865d23b913561f2691d5f6f5a3ea3e3daa8bbe75abdb3710be83",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:11972B/TXT",
+          "passage": "Article 2: \"This Treaty will enter into force on 1 January 1973, provided that all the instruments of ratification have been deposited before that date and that all the instruments of accession to the European Coal and Steel Community are deposited on that date.\"",
+          "date_stated": "1973-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "The 1972 Treaty, Article 2, sets entry into force on 1 January 1973 subject to ratification; Norway did not ratify, and the Treaty entered into force for Denmark, Ireland and the United Kingdom on that date (the Council's adjusting decision is not cited here)."
     },
     {
       "club": "eu",
@@ -997,10 +1037,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1008,10 +1058,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1040,10 +1100,20 @@
       "boundary": "from",
       "value": "2008-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The documents are Council Decisions 2007/503/EC (Cyprus) and 2007/504/EC (Malta) of 10 July 2007 (OJ L 186, 18.7.2007, pp. 29 and 32, as cited in Decision (EU) 2022/1211). Not read: the EUR-Lex pages tried were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 2007/503/EC of 10 July 2007 in accordance with Article 122(2) of the Treaty on the adoption by Cyprus of the single currency on 1 January 2008",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2007/503/EC; OJ L 186, 18.7.2007, p. 29; CELEX 32007D0503; PDF sha256 e88450d64cf2b84ec5b0fd85032630967cdee2a29b976837195e1208cd92e9b4",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32007D0503",
+          "passage": "Article 1: \"The derogation in favour of Cyprus referred to in Article 4 of the 2003 Act of Accession shall be abrogated with effect from 1 January 2008.\"",
+          "date_stated": "2008-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Cyprus's own Council decision, Article 1."
     },
     {
       "club": "eurozone",
@@ -1051,10 +1121,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1062,10 +1142,20 @@
       "boundary": "from",
       "value": "2011-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 2010/416/EU of 13 July 2010 (Estonia; OJ L 196, 28.7.2010, p. 24, as cited in Decision (EU) 2022/1211). Not read: the ELI tried served another document (local id E2010C0416), and its CELEX text and the OJ L 196/2010 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 2010/416/EU of 13 July 2010 in accordance with Article 140(2) of the Treaty on the adoption by Estonia of the euro on 1 January 2011",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2010/416/EU; OJ L 196, 28.7.2010, p. 24; CELEX 32010D0416; PDF sha256 da7749e0dc933e5914a605a2fe14dfbebf9f9e1db24e0762a28152a650ee66a1",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32010D0416",
+          "passage": "Article 1: \"The derogation in favour of Estonia referred to in Article 4 of the 2003 Act of Accession is abrogated with effect from 1 January 2011.\"",
+          "date_stated": "2011-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Estonia's own Council decision, Article 1."
     },
     {
       "club": "eurozone",
@@ -1073,10 +1163,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1084,10 +1184,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1095,10 +1205,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1106,10 +1226,20 @@
       "boundary": "from",
       "value": "2001-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 2000/427/EC of 19 June 2000 on the adoption by Greece of the single currency on 1 January 2001 (OJ L 167, 7.7.2000, p. 19, as cited in Decision (EU) 2022/1211). Not read: its ELI page was an empty stored copy and its other EUR-Lex pages were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 2000/427/EC of 19 June 2000 in accordance with Article 122(2) of the Treaty on the adoption by Greece of the single currency on 1 January 2001",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 2000/427/EC; OJ L 167, 7.7.2000, p. 19; CELEX 32000D0427; PDF sha256 420c403bcca8e835656cd63bdc86e3e575f283a22cc5d8000556b7059364bba2",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32000D0427",
+          "passage": "Article 1: \"The derogation in favour of Greece laid down in recital 4 of Decision 98/317/EC shall be abrogated with effect from 1 January 2001.\"",
+          "date_stated": "2001-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Greece's own Council decision, Article 1."
     },
     {
       "club": "eurozone",
@@ -1138,10 +1268,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1149,10 +1289,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1164,6 +1314,15 @@
       "verdict": "adopted",
       "documents": [
         {
+          "title": "Council Decision 2014/509/EU of 23 July 2014 on the adoption by Lithuania of the euro on 1 January 2015",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2014/509/EU; OJ L 228, 31.7.2014, p. 29; CELEX 32014D0509; PDF sha256 041718daf272557b633f9cf4171361e1bb29bb0190b99dec1eddb48b01234aa3",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32014D0509",
+          "passage": "Article 1: \"The derogation in favour of Lithuania referred to in Article 4 of the 2003 Act of Accession is abrogated with effect from 1 January 2015.\"",
+          "date_stated": "2015-01-01",
+          "read_date": "2026-12-24"
+        },
+        {
           "title": "2014/509/EU: Council Decision of 23 July 2014 on the adoption by Lithuania of the euro on 1 January 2015",
           "issuing_body": "Council of the European Union (Official Journal of the European Union)",
           "identifier": "Council Decision 2014/509/EU; CELEX 32014D0509; published 31.7.2014",
@@ -1173,7 +1332,7 @@
           "read_date": "2026-12-24"
         }
       ],
-      "note": "Lithuania's own Council decision. The date is read in the act's title as EUR-Lex gives it; the copy read did not include Article 1 (the abrogation of the derogation), which could not be fetched (the fetch service's rate limit)."
+      "note": "Lithuania's own Council decision, Article 1 (read in the Official Journal PDF; the title, read in part 2, is kept as the second document)."
     },
     {
       "club": "eurozone",
@@ -1181,10 +1340,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1196,6 +1365,15 @@
       "verdict": "adopted",
       "documents": [
         {
+          "title": "Council Decision 2013/387/EU of 9 July 2013 on the adoption by Latvia of the euro on 1 January 2014",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2013/387/EU; OJ L 195, 18.7.2013, p. 24; CELEX 32013D0387; PDF sha256 54ddff2e55d928b9f5ff0a3ffcf32c46ade80b14d7c172ab5d8b15baa7064713",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32013D0387",
+          "passage": "Article 1: \"The derogation in favour of Latvia referred to in Article 4 of the 2003 Act of Accession is abrogated with effect from 1 January 2014.\"",
+          "date_stated": "2014-01-01",
+          "read_date": "2026-12-24"
+        },
+        {
           "title": "2013/387/EU: Council Decision of 9 July 2013 on the adoption by Latvia of the euro on 1 January 2014",
           "issuing_body": "Council of the European Union (Official Journal of the European Union)",
           "identifier": "Council Decision 2013/387/EU; CELEX 32013D0387; published 18.7.2013",
@@ -1205,7 +1383,7 @@
           "read_date": "2026-12-24"
         }
       ],
-      "note": "Latvia's own Council decision. The date is read in the act's title as EUR-Lex gives it; the copy read did not include Article 1 (the abrogation of the derogation), which could not be fetched (the fetch service's rate limit)."
+      "note": "Latvia's own Council decision, Article 1 (read in the Official Journal PDF; the title, read in part 2, is kept as the second document)."
     },
     {
       "club": "eurozone",
@@ -1213,10 +1391,20 @@
       "boundary": "from",
       "value": "2008-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The documents are Council Decisions 2007/503/EC (Cyprus) and 2007/504/EC (Malta) of 10 July 2007 (OJ L 186, 18.7.2007, pp. 29 and 32, as cited in Decision (EU) 2022/1211). Not read: the EUR-Lex pages tried were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 2007/504/EC of 10 July 2007 in accordance with Article 122(2) of the Treaty on the adoption by Malta of the single currency on 1 January 2008",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2007/504/EC; OJ L 186, 18.7.2007, p. 32; CELEX 32007D0504; PDF sha256 9e517a8162f75508171a1dac991487a8985520a4422fd0cca6e7fa96675322cf",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32007D0504",
+          "passage": "Article 1: \"The derogation in favour of Malta referred to in Article 4 of the 2003 Act of Accession shall be abrogated with effect from 1 January 2008.\"",
+          "date_stated": "2008-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Malta's own Council decision, Article 1."
     },
     {
       "club": "eurozone",
@@ -1224,10 +1412,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1235,10 +1433,20 @@
       "boundary": "from",
       "value": "1999-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 98/317/EC of 3 May 1998 (OJ L 139, 11.5.1998, p. 30). Not read: its ELI page, CELEX text and document page and the OJ L 139/1998 issue were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24. The recitals of Decisions (EU) 2022/1211 and 2025/1407, read this session, describe it; a recital describing another act is not used as the only document."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 98/317/EC of 3 May 1998 in accordance with Article 109j(4) of the Treaty",
+          "issuing_body": "Council of the European Union (Official Journal of the European Communities)",
+          "identifier": "Council Decision 98/317/EC; OJ L 139, 11.5.1998, p. 30; CELEX 31998D0317; PDF sha256 b265e3cac6348ebdf373a07c838a84cba355a3532e1abd01be10b158539ea18b",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:31998D0317",
+          "passage": "Article 1: \"Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, Portugal and Finland fulfil the necessary conditions for the adoption of the single currency on 1 January 1999.\"",
+          "date_stated": "1999-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Council Decision 98/317/EC, Article 1, names this state among the eleven that adopt the single currency on 1 January 1999. The sentence spans a column and page break of the OJ page (L 139/34-35); it is quoted as joined."
     },
     {
       "club": "eurozone",
@@ -1246,10 +1454,20 @@
       "boundary": "from",
       "value": "2007-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 2006/495/EC of 11 July 2006 on the adoption by Slovenia of the single currency on 1 January 2007 (OJ L 195, 15.7.2006, p. 25, as cited in Decision (EU) 2022/1211). Not read: its EUR-Lex pages were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 2006/495/EC of 11 July 2006 in accordance with Article 122(2) of the Treaty on the adoption by Slovenia of the single currency on 1 January 2007",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2006/495/EC; OJ L 195, 15.7.2006, p. 25; CELEX 32006D0495; PDF sha256 5b337e1b21fcc375cff76ae1bf0d0cb3e6fd4edbc7a25ff1fde817827804700f",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32006D0495",
+          "passage": "Article 1: \"The derogation in favour of Slovenia referred to in Article 4 of the 2003 Act of Accession is abrogated with effect from 1 January 2007.\"",
+          "date_stated": "2007-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Slovenia's own Council decision, Article 1."
     },
     {
       "club": "eurozone",
@@ -1257,10 +1475,20 @@
       "boundary": "from",
       "value": "2009-01-01",
       "event": "Date the state adopted the euro, set by a Council decision",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is Council Decision 2008/608/EC of 8 July 2008 on the adoption by Slovakia of the single currency on 1 January 2009 (OJ L 195, 24.7.2008, p. 24, as cited in Decision (EU) 2022/1211). Not read: its EUR-Lex pages were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24."
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Council Decision 2008/608/EC of 8 July 2008 in accordance with Article 122(2) of the Treaty on the adoption by Slovakia of the single currency on 1 January 2009",
+          "issuing_body": "Council of the European Union (Official Journal of the European Union)",
+          "identifier": "Council Decision 2008/608/EC; OJ L 195, 24.7.2008, p. 24; CELEX 32008D0608; PDF sha256 ef9c1d27ce64c80238788734ae52bf7d5d7142d7c122cf468e89c50f251ebb84",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32008D0608",
+          "passage": "Article 1: \"The derogation in favour of Slovakia referred to in Article 4 of the 2003 Act of Accession shall be abrogated with effect from 1 January 2009.\"",
+          "date_stated": "2009-01-01",
+          "read_date": "2026-12-24"
+        }
+      ],
+      "note": "Slovakia's own Council decision, Article 1."
     },
     {
       "club": "customs_union",
