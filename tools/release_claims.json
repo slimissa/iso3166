@@ -3012,6 +3012,14 @@
       "contains": "### The release gate: 37 checks"
     },
     {
+      "file": "tools/club_evidence.json",
+      "contains": "\"identifier\": \"OJ L 1, 3.1.1994, p. 606\""
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "the 17 EEA boundaries of 1994-01-01 from the notice"
+    },
+    {
       "file": "CHANGELOG.md",
       "contains": "## [1.15.8]"
     }
