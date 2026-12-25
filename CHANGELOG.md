@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.8] — 2026-12-25
+
 A first-party evidence ledger for the club membership dates: `tools/club_evidence.json` holds one record per range boundary of the four club snapshots, with the document that states each date when one has been read, and `tools/check_club_evidence.py` checks it in CI and in the release gate. 77 of the 115 boundaries are adopted on first-party text, none is in conflict, 38 are unconfirmed; the snapshots and their values are unchanged.
 
 Consumer impact: none. No data value changes; a new evidence ledger and its check.
