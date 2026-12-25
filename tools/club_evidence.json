@@ -6,11 +6,21 @@
       "alpha_2": "AT",
       "boundary": "from",
       "value": "1995-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1994 Treaty of Accession, as adjusted by Council Decision 95/1. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Kingdom of Norway, the Republic of Austria, the Republic of Finland and the Kingdom of Sweden to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ C 241, 29.8.1994, p. 13; CELEX 11994N/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_1994/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 d908919bdbc7b696710f0956b286279583b2c921a803062fa09651ae6cd6ed2f",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_1994/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 January 1995 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "1995-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 1994 Treaty of Accession, Article 2(2), sets entry into force on 1 January 1995 subject to ratification. Norway did not ratify; the Treaty entered into force for Austria, Finland and Sweden on that date (the Council's adjusting decision is not cited here)."
     },
     {
       "club": "eu",
@@ -28,33 +38,63 @@
       "alpha_2": "BG",
       "boundary": "from",
       "value": "2007-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2005 Treaty of Accession of Bulgaria and Romania. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Republic of Bulgaria and Romania to the European Union - Article 4",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 157, 21.6.2005, p. 18; CELEX 12005S/TTE/04; ELI http://data.europa.eu/eli/treaty/acc_2005/art_4/sign; EUR-Lex HTML page saved by the maintainer, sha256 fa1ebd33ef5fdc0e0d4f31db848ec1f2dfea1d4ab3cb9927cb1e6afc6f836414",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2005/art_4/sign/eng",
+          "passage": "Article 4(2): \"This Treaty shall enter into force on 1 January 2007 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2007-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2005 Treaty of Accession, Article 4(2), sets entry into force on 1 January 2007 subject to ratification; the same paragraph allowed a postponement to 1 January 2008 by a Council decision under the safeguard clause, which was not taken."
     },
     {
       "club": "eu",
       "alpha_2": "CY",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "CZ",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
@@ -93,33 +133,63 @@
       "alpha_2": "EE",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "ES",
       "boundary": "from",
       "value": "1986-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1985 Treaty of Accession of Spain and Portugal. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty (signed on 12 June 1985) concerning the accession of the Kingdom of Spain and the Portuguese Republic to the European Economic Community and to the European Atomic Energy Community - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 302, 15.11.1985, p. 13; CELEX 11985I/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_1985/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 a7db21bb0d3fd45ced43f700a04a4582851885875fc3efc9de0598462289574a",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_1985/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty will enter into force on 1 January 1986, provided that all the instruments of ratification have been deposited before that date and that all the instruments of accession to the European Coal and Steel Community are deposited on that date.\"",
+          "date_stated": "1986-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 1985 Treaty of Accession, Article 2(2), sets entry into force on 1 January 1986 subject to ratification; both acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "FI",
       "boundary": "from",
       "value": "1995-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1994 Treaty of Accession, as adjusted by Council Decision 95/1. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Kingdom of Norway, the Republic of Austria, the Republic of Finland and the Kingdom of Sweden to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ C 241, 29.8.1994, p. 13; CELEX 11994N/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_1994/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 d908919bdbc7b696710f0956b286279583b2c921a803062fa09651ae6cd6ed2f",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_1994/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 January 1995 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "1995-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 1994 Treaty of Accession, Article 2(2), sets entry into force on 1 January 1995 subject to ratification. Norway did not ratify; the Treaty entered into force for Austria, Finland and Sweden on that date (the Council's adjusting decision is not cited here)."
     },
     {
       "club": "eu",
@@ -209,22 +279,42 @@
       "alpha_2": "HR",
       "boundary": "from",
       "value": "2013-07-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2012 Treaty of Accession of Croatia (Article 3(3), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Republic of Croatia to the European Union - Article 3",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 112, 24.4.2012, p. 14; CELEX 12012J/TTE/03; ELI http://data.europa.eu/eli/treaty/acc_2012/art_3/sign; EUR-Lex HTML page saved by the maintainer, sha256 abc00aa900e6eff8c6fc0dccfc5bf99227a2d0c44fb30b07a3d92ac3592284c6",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2012/art_3/sign/eng",
+          "passage": "Article 3(3): \"This Treaty shall enter into force on 1 July 2013 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2013-07-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2012 Treaty of Accession, Article 3(3), sets entry into force on 1 July 2013 subject to ratification."
     },
     {
       "club": "eu",
       "alpha_2": "HU",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
@@ -263,11 +353,21 @@
       "alpha_2": "LT",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
@@ -285,22 +385,42 @@
       "alpha_2": "LV",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "MT",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
@@ -318,66 +438,126 @@
       "alpha_2": "PL",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "PT",
       "boundary": "from",
       "value": "1986-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1985 Treaty of Accession of Spain and Portugal. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty (signed on 12 June 1985) concerning the accession of the Kingdom of Spain and the Portuguese Republic to the European Economic Community and to the European Atomic Energy Community - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 302, 15.11.1985, p. 13; CELEX 11985I/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_1985/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 a7db21bb0d3fd45ced43f700a04a4582851885875fc3efc9de0598462289574a",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_1985/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty will enter into force on 1 January 1986, provided that all the instruments of ratification have been deposited before that date and that all the instruments of accession to the European Coal and Steel Community are deposited on that date.\"",
+          "date_stated": "1986-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 1985 Treaty of Accession, Article 2(2), sets entry into force on 1 January 1986 subject to ratification; both acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "RO",
       "boundary": "from",
       "value": "2007-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2005 Treaty of Accession of Bulgaria and Romania. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Republic of Bulgaria and Romania to the European Union - Article 4",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 157, 21.6.2005, p. 18; CELEX 12005S/TTE/04; ELI http://data.europa.eu/eli/treaty/acc_2005/art_4/sign; EUR-Lex HTML page saved by the maintainer, sha256 fa1ebd33ef5fdc0e0d4f31db848ec1f2dfea1d4ab3cb9927cb1e6afc6f836414",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2005/art_4/sign/eng",
+          "passage": "Article 4(2): \"This Treaty shall enter into force on 1 January 2007 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2007-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2005 Treaty of Accession, Article 4(2), sets entry into force on 1 January 2007 subject to ratification; the same paragraph allowed a postponement to 1 January 2008 by a Council decision under the safeguard clause, which was not taken."
     },
     {
       "club": "eu",
       "alpha_2": "SE",
       "boundary": "from",
       "value": "1995-01-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 1994 Treaty of Accession, as adjusted by Council Decision 95/1. Not attempted on 2026-12-24: the fetch service's rate limit on eur-lex.europa.eu left no room after the higher-coverage documents."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Kingdom of Norway, the Republic of Austria, the Republic of Finland and the Kingdom of Sweden to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ C 241, 29.8.1994, p. 13; CELEX 11994N/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_1994/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 d908919bdbc7b696710f0956b286279583b2c921a803062fa09651ae6cd6ed2f",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_1994/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 January 1995 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "1995-01-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 1994 Treaty of Accession, Article 2(2), sets entry into force on 1 January 1995 subject to ratification. Norway did not ratify; the Treaty entered into force for Austria, Finland and Sweden on that date (the Council's adjusting decision is not cited here)."
     },
     {
       "club": "eu",
       "alpha_2": "SI",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eu",
       "alpha_2": "SK",
       "boundary": "from",
       "value": "2004-05-01",
-      "event": "Entry into force of the treaty under which the state became a member",
-      "class": "lead",
-      "verdict": "unconfirmed",
-      "documents": [],
-      "note": "The document is the 2003 Treaty of Accession (Article 2(2), entry into force). Not read: the EUR-Lex pages of the accession treaty (its ELI page, CELEX text and Official Journal issue) were refused by the fetch service's rate limit on eur-lex.europa.eu on 2026-12-24 or came back empty."
+      "event": "Entry into force of the treaty of accession",
+      "class": "first_party",
+      "verdict": "adopted",
+      "documents": [
+        {
+          "title": "Treaty concerning the accession of the Czech Republic, the Republic of Estonia, the Republic of Cyprus, the Republic of Latvia, the Republic of Lithuania, the Republic of Hungary, the Republic of Malta, the Republic of Poland, the Republic of Slovenia and the Slovak Republic to the European Union - Article 2",
+          "issuing_body": "Member States of the European Union and the acceding states (EUR-Lex, Publications Office of the European Union)",
+          "identifier": "OJ L 236, 23.9.2003, p. 22; CELEX 12003T/TTE/02; ELI http://data.europa.eu/eli/treaty/acc_2003/art_2/sign; EUR-Lex HTML page saved by the maintainer, sha256 55c1f4fe5c1c1c63ab7f0a81da8fc1e71840fc9cc8b552480e0e93d12d5aec46",
+          "url": "https://eur-lex.europa.eu/eli/treaty/acc_2003/art_2/sign/eng",
+          "passage": "Article 2(2): \"This Treaty shall enter into force on 1 May 2004 provided that all the instruments of ratification have been deposited before that date.\"",
+          "date_stated": "2004-05-01",
+          "read_date": "2026-12-25"
+        }
+      ],
+      "note": "The 2003 Treaty of Accession, Article 2(2), sets entry into force on 1 May 2004 subject to ratification; all ten acceding states ratified."
     },
     {
       "club": "eea",
