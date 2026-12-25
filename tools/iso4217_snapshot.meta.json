@@ -13,6 +13,8 @@
     "source_version": "1.9.7",
     "vendored_at": "2026-11-29",
     "review_by": "2027-02-28",
-    "refresh_cadence": "quarterly"
+    "refresh_cadence": "quarterly",
+    "terms_url": "https://github.com/slimissa/iso4217#license",
+    "terms_note": "slimissa/iso4217 states the Apache License 2.0; ISO's statement on ISO 4217 codes: https://www.iso.org/iso-3166-country-codes.html. See ATTRIBUTION.md, section ISO 4217."
   }
 }

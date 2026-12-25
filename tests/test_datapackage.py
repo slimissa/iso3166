@@ -66,8 +66,10 @@ def test_the_package():
     assert DESCRIPTOR["$schema"] == "https://datapackage.org/profiles/2.0/datapackage.json"
     assert DESCRIPTOR["name"] == "iso3166"
     assert DESCRIPTOR["version"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    assert DESCRIPTOR["licenses"] == [{"name": "Apache-2.0", "path": "LICENSE",
-                                       "title": "Apache License 2.0"}]
+    [lic] = DESCRIPTOR["licenses"]
+    assert (lic["name"], lic["path"]) == ("Apache-2.0", "LICENSE")
+    assert lic["title"].startswith("Apache License 2.0: the repository's code, documentation, tests")
+    assert "remain subject to those sources' terms (ATTRIBUTION.md)" in lic["title"]
     assert (ROOT / "LICENSE").is_file()
     assert DESCRIPTOR["homepage"] == "https://github.com/slimissa/iso3166"
     assert "contributors" not in DESCRIPTOR

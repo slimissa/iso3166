@@ -114,8 +114,8 @@
     {
       "path": "datapackage.json",
       "layer": "curated",
-      "bytes": 4514,
-      "sha256": "54b89948b45039baab66e2adff28fb7f229028ca9893103161a6a4db7211dd4a"
+      "bytes": 6344,
+      "sha256": "f1a35f41d4b15142b8416773935f6695164ce80bd56c27c00db040be5a2836f5"
     },
     {
       "path": "tableschema.json",
@@ -131,12 +131,12 @@
     "introduced_dated": 205,
     "introduced_null": 47,
     "tests": {
-      "root": 820,
+      "root": 829,
       "python_wrapper": 126,
       "javascript": 113,
       "rust": 43,
       "go": 54,
-      "total": 1156
+      "total": 1165
     },
     "gates": 37,
     "claims": 10

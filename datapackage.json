@@ -6,13 +6,14 @@
     {
       "name": "Apache-2.0",
       "path": "LICENSE",
-      "title": "Apache License 2.0"
+      "title": "Apache License 2.0: the repository's code, documentation, tests and its own compilation work (selection, arrangement, evidence ledgers); values taken from upstream sources remain subject to those sources' terms (ATTRIBUTION.md)"
     }
   ],
   "name": "iso3166",
   "resources": [
     {
       "bytes": 199868,
+      "description": "Sources and their terms of use: ATTRIBUTION.md.",
       "dialect": {
         "delimiter": ",",
         "doubleQuote": true,
@@ -32,6 +33,7 @@
     },
     {
       "bytes": 199848,
+      "description": "Sources and their terms of use: ATTRIBUTION.md.",
       "dialect": {
         "delimiter": ";",
         "doubleQuote": true,
@@ -51,7 +53,7 @@
     },
     {
       "bytes": 199871,
-      "description": "The same rows as iso3166.csv. The file begins with a UTF-8 byte order mark (EF BB BF) so that Windows Excel opens it as UTF-8; a reader that does not strip it sees it before the first header.",
+      "description": "The same rows as iso3166.csv. The file begins with a UTF-8 byte order mark (EF BB BF) so that Windows Excel opens it as UTF-8; a reader that does not strip it sees it before the first header. Sources and their terms of use: ATTRIBUTION.md.",
       "dialect": {
         "delimiter": ",",
         "doubleQuote": true,
@@ -71,6 +73,7 @@
     },
     {
       "bytes": 199848,
+      "description": "Sources and their terms of use: ATTRIBUTION.md.",
       "dialect": {
         "delimiter": "\t",
         "doubleQuote": true,
@@ -90,7 +93,7 @@
     },
     {
       "bytes": 418243,
-      "description": "Every entry with every field, and the registry's meta block. Its structure is described by the JSON Schema schema.json in the repository; a Data Package resource's `schema` is a Table Schema, so it is named here rather than referenced.",
+      "description": "Every entry with every field, and the registry's meta block. Its structure is described by the JSON Schema schema.json in the repository; a Data Package resource's `schema` is a Table Schema, so it is named here rather than referenced. Sources and their terms of use: ATTRIBUTION.md.",
       "encoding": "utf-8",
       "format": "json",
       "hash": "sha256:3882cce68d4ec6fc3468246467ae614479542388509536a9f6ac08e99d501cd0",
@@ -101,7 +104,7 @@
     },
     {
       "bytes": 44754,
-      "description": "The registry rows as Apache Parquet; the schema is in the file's footer.",
+      "description": "The registry rows as Apache Parquet; the schema is in the file's footer. Sources and their terms of use: ATTRIBUTION.md.",
       "format": "parquet",
       "hash": "sha256:540127437f06848cef8b0186f5756c0ddd9083678c1c21be81cfc37c3eae9dea",
       "name": "iso3166-parquet",
@@ -110,7 +113,7 @@
     },
     {
       "bytes": 3450,
-      "description": "An aggregate derived from iso3166.parquet; the schema is in the file's footer.",
+      "description": "An aggregate derived from iso3166.parquet; the schema is in the file's footer. Sources and their terms of use: ATTRIBUTION.md.",
       "format": "parquet",
       "hash": "sha256:9d272731221bb9309aa0bb8cb3a2b6bc3f87234d88cf107ef8013e3750559395",
       "name": "countries-by-region-parquet",
@@ -121,7 +124,51 @@
   "sources": [
     {
       "path": "https://github.com/slimissa/iso3166",
-      "title": "slimissa/iso3166"
+      "title": "This repository (slimissa/iso3166)"
+    },
+    {
+      "path": "https://www.iso.org/obp/ui/",
+      "title": "ISO 3166-1 (ISO 3166 Maintenance Agency, Online Browsing Platform)"
+    },
+    {
+      "path": "https://github.com/slimissa/iso4217",
+      "title": "ISO 4217 (via slimissa/iso4217)"
+    },
+    {
+      "path": "https://www.itu.int/oth/T02020000E8/en",
+      "title": "ITU-T E.164 (ITU)"
+    },
+    {
+      "path": "https://data.iana.org/TLD/tlds-alpha-by-domain.txt",
+      "title": "IANA"
+    },
+    {
+      "path": "https://www.cia.gov/the-world-factbook/",
+      "title": "CIA World Factbook"
+    },
+    {
+      "path": "https://uis.unesco.org/",
+      "title": "UNESCO Institute for Statistics (UIS)"
+    },
+    {
+      "path": "https://unstats.un.org/unsd/methodology/m49/",
+      "title": "UN M49 (United Nations Statistics Division)"
+    },
+    {
+      "path": "https://iso639-3.sil.org/",
+      "title": "ISO 639-3 (SIL International)"
+    },
+    {
+      "path": "https://en.wikipedia.org/",
+      "title": "Wikipedia"
+    },
+    {
+      "path": "https://eur-lex.europa.eu/",
+      "title": "EUR-Lex and the Publications Office of the EU"
+    },
+    {
+      "path": "https://www.efta.int/",
+      "title": "EFTA"
     }
   ],
   "title": "ISO 3166 country registry",

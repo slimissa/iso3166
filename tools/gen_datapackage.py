@@ -10,6 +10,13 @@ delimited exports share by path.
                        homepage, licenses, sources, and one resource per
                        described file, each with bytes and hash ("sha256:<hex>")
                        of the file as committed
+
+`licenses` is the Apache-2.0 entry with a `title` that states its scope;
+`sources` has one entry per section of ATTRIBUTION.md (SOURCES), the
+repository first; every resource's `description` ends with ATTRIBUTION_NOTE.
+Only properties Data Package 2.0 defines: a License is name/path/title, a
+Source is title/path/email/version (https://datapackage.org/standard/data-package/).
+No per-field licence property is used: Table Schema defines none.
     tableschema.json   the Table Schema of iso3166.csv, iso3166.european.csv,
                        iso3166.excel.csv and iso3166.tsv: one field per column
                        in CSV order, missingValues [""], no primaryKey,
@@ -57,6 +64,26 @@ TARGETS = (OUTPUT, TABLESCHEMA)
 PACKAGE_PROFILE = "https://datapackage.org/profiles/2.0/datapackage.json"
 TABLESCHEMA_PROFILE = "https://datapackage.org/profiles/2.0/tableschema.json"
 REPOSITORY = "https://github.com/slimissa/iso3166"
+LICENSE_TITLE = ("Apache License 2.0: the repository's code, documentation, tests and its own "
+                 "compilation work (selection, arrangement, evidence ledgers); values taken from "
+                 "upstream sources remain subject to those sources' terms (ATTRIBUTION.md)")
+ATTRIBUTION_NOTE = "Sources and their terms of use: ATTRIBUTION.md."
+# One per "## " section of ATTRIBUTION.md, in its order; tests/test_attribution.py
+# checks that the titles and the headings agree.
+SOURCES: tuple[tuple[str, str], ...] = (
+    ("This repository (slimissa/iso3166)", REPOSITORY),
+    ("ISO 3166-1 (ISO 3166 Maintenance Agency, Online Browsing Platform)", "https://www.iso.org/obp/ui/"),
+    ("ISO 4217 (via slimissa/iso4217)", "https://github.com/slimissa/iso4217"),
+    ("ITU-T E.164 (ITU)", "https://www.itu.int/oth/T02020000E8/en"),
+    ("IANA", "https://data.iana.org/TLD/tlds-alpha-by-domain.txt"),
+    ("CIA World Factbook", "https://www.cia.gov/the-world-factbook/"),
+    ("UNESCO Institute for Statistics (UIS)", "https://uis.unesco.org/"),
+    ("UN M49 (United Nations Statistics Division)", "https://unstats.un.org/unsd/methodology/m49/"),
+    ("ISO 639-3 (SIL International)", "https://iso639-3.sil.org/"),
+    ("Wikipedia", "https://en.wikipedia.org/"),
+    ("EUR-Lex and the Publications Office of the EU", "https://eur-lex.europa.eu/"),
+    ("EFTA", "https://www.efta.int/"),
+)
 STATUSES = ["officially-assigned", "withdrawn", "exceptionally-reserved", "user-assigned"]
 
 LIST_NOTE = ("A list: items separated by `|` in one cell; an empty cell is an empty list. "
@@ -170,7 +197,9 @@ def descriptor(root: Path) -> dict[str, Any]:
             res["description"] = ("The same rows as iso3166.csv. The file begins with a UTF-8 "
                                   "byte order mark (EF BB BF) so that Windows Excel opens it "
                                   "as UTF-8; a reader that does not strip it sees it before the "
-                                  "first header.")
+                                  "first header. " + ATTRIBUTION_NOTE)
+        else:
+            res["description"] = ATTRIBUTION_NOTE
         resources.append(res)
     resources.append({
         "name": "iso3166-json", "path": "iso3166.json",
@@ -179,19 +208,21 @@ def descriptor(root: Path) -> dict[str, Any]:
         "description": ("Every entry with every field, and the registry's meta block. Its "
                         "structure is described by the JSON Schema schema.json in the "
                         "repository; a Data Package resource's `schema` is a Table Schema, "
-                        "so it is named here rather than referenced."),
+                        "so it is named here rather than referenced. " + ATTRIBUTION_NOTE),
         **_stat(root, "iso3166.json"),
     })
     resources.append({
         "name": "iso3166-parquet", "path": "iso3166.parquet",
         "title": "Registry rows, Parquet", "format": "parquet",
-        "description": "The registry rows as Apache Parquet; the schema is in the file's footer.",
+        "description": ("The registry rows as Apache Parquet; the schema is in the file's footer. "
+                        + ATTRIBUTION_NOTE),
         **_stat(root, "iso3166.parquet"),
     })
     resources.append({
         "name": "countries-by-region-parquet", "path": "countries_by_region.parquet",
         "title": "Country counts by region and subregion, Parquet", "format": "parquet",
-        "description": "An aggregate derived from iso3166.parquet; the schema is in the file's footer.",
+        "description": ("An aggregate derived from iso3166.parquet; the schema is in the file's "
+                        "footer. " + ATTRIBUTION_NOTE),
         **_stat(root, "countries_by_region.parquet"),
     })
     return {
@@ -204,8 +235,8 @@ def descriptor(root: Path) -> dict[str, Any]:
                         "exports are not described here."),
         "version": version,
         "homepage": REPOSITORY,
-        "licenses": [{"name": "Apache-2.0", "path": "LICENSE", "title": "Apache License 2.0"}],
-        "sources": [{"title": "slimissa/iso3166", "path": REPOSITORY}],
+        "licenses": [{"name": "Apache-2.0", "path": "LICENSE", "title": LICENSE_TITLE}],
+        "sources": [{"title": t, "path": u} for t, u in SOURCES],
         "resources": resources,
     }
 

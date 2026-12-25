@@ -4,6 +4,8 @@
     "source_permalink": "https://en.wikipedia.org/wiki/European_Economic_Area",
     "vendored_at": "2026-10-29",
     "review_by": "2027-10-29",
-    "refresh_cadence": "yearly"
+    "refresh_cadence": "yearly",
+    "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "terms_note": "Values transcribed from Wikipedia; the provisional-application dates also from EFTA (https://www.efta.int/disclaimer). See ATTRIBUTION.md, sections Wikipedia and EFTA."
   }
 }

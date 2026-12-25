@@ -37,6 +37,10 @@ CADENCE = "yearly"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 WP = "https://en.wikipedia.org/wiki/"
+# The sibling .meta.json names the source's terms page (ATTRIBUTION.md, section
+# Wikipedia); the embedded snapshot meta does not carry it.
+TERMS_URL = "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+TERMS_NOTE = "Values transcribed from Wikipedia; see ATTRIBUTION.md, section Wikipedia."
 PERMALINK_NOTE = (
     "Canonical title URL, not an oldid permalink: the research tool "
     "returned page text without revision ids. Pin an oldid at the next review."
@@ -170,6 +174,9 @@ SNAPSHOTS = {
         "build": build_eea,
         "source": "Wikipedia: European Economic Area (state table, 'Entered into force' column); provisional-application dates from EFTA, EEA Legal Texts (EEA Enlargement) and Wikipedia, EEA Agreement",
         "page": "European_Economic_Area",
+        "terms_note": ("Values transcribed from Wikipedia; the provisional-application dates "
+                       "also from EFTA (https://www.efta.int/disclaimer). See ATTRIBUTION.md, "
+                       "sections Wikipedia and EFTA."),
         "extra": {
             "semantics": "data: from = formal entry into force of the EEA Agreement for that state; to = last day, inclusive",
             "gb_end_note": "State table says Exit 31 January 2020; the page prose and the 'United Kingdom membership of the EEA' page say the EEA Agreement applied to the UK until 31 December 2020. 2020-12-31 used. [Likely]",
@@ -256,6 +263,8 @@ def render(stem, spec, active):
             "vendored_at": ACCESSED_AT,
             "review_by": REVIEW_BY,
             "refresh_cadence": CADENCE,
+            "terms_url": TERMS_URL,
+            "terms_note": spec.get("terms_note", TERMS_NOTE),
         }
     }
     return (json.dumps(snap, indent=2, ensure_ascii=False) + "\n",

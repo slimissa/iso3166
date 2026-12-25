@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1156 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1165 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.8 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -624,7 +624,7 @@ print(pq.read_table("iso3166.parquet").schema.metadata[b"iso3166.version"])   # 
 
 ### Data Package
 
-[`datapackage.json`](./datapackage.json) is a [Frictionless Data Package](https://datapackage.org/) (2.0) descriptor of the files above: the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256 (`hash`), the registry's version and licence. The SQL exports are not described. `tools/gen_datapackage.py` writes it in release step 2, after the exports; its `--check` runs in the release preflight and in `tests/test_datapackage.py`. It validates against the vendored Data Package 2.0 profiles in `tools/schemas/` (`tests/test_datapackage_profile.py`).
+[`datapackage.json`](./datapackage.json) is a [Frictionless Data Package](https://datapackage.org/) (2.0) descriptor of the files above: the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256 (`hash`), the registry's version and licence. Its `licenses` entry is Apache-2.0 with a `title` stating that scope, `sources` has one entry per section of [`ATTRIBUTION.md`](./ATTRIBUTION.md), and every resource's `description` points there. The SQL exports are not described. `tools/gen_datapackage.py` writes it in release step 2, after the exports; its `--check` runs in the release preflight and in `tests/test_datapackage.py`. It validates against the vendored Data Package 2.0 profiles in `tools/schemas/` (`tests/test_datapackage_profile.py`).
 
 The four delimited exports share one Table Schema, [`tableschema.json`](./tableschema.json), each with its own dialect. It has no primary key: no column is unique (a withdrawn `alpha_2` can repeat an assigned one, `alpha_3` repeats for `ATF`, `numeric` repeats), and the `(alpha_2, alpha_4)` key of the withdrawn list belongs to the next major version. It declares one unique key, `(alpha_2, alpha_4)`: Table Schema excludes null values from a unique-key check, so it constrains the 30 withdrawn rows, and the data also satisfies it with nulls counted. `numeric` is a string with the pattern `^[0-9]{3}$`. List and club columns are typed `string`, with the `|` separator in each field's description: the specification's text defines a `list` type with a delimiter, but its own 2.0 Table Schema profile does not accept it.
 
@@ -1027,7 +1027,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (820 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (829 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1042,12 +1042,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 820 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 829 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1156** |
+| **Total** | | **1165** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1219,6 +1219,7 @@ Every tracked file is named below. The 69 verification reports are collapsed int
 iso3166/
   .gitattributes                            # LF endings for text artifacts; parquet is binary
   .gitignore                                # Ignore rules
+  ATTRIBUTION.md                            # Per-source attribution: what each source feeds, its terms page and what it says
   CHANGELOG.md                              # Release history (version site)
   CONTRIBUTING.md                           # Rules, change workflows, CI job list
   LICENSE                                   # Apache 2.0
@@ -1308,6 +1309,7 @@ iso3166/
     cross_language_consistency.json         # Shared fixture for all four wrappers (generated)
     test_api_misuse.py                      # The malformed-input contract: dated queries raise on a malformed date, per surface
     test_architecture.py                    # AST guardrail: export_aggregated.py must not read RAW JSON
+    test_attribution.py                     # ATTRIBUTION.md names every ENRICHMENT source, snapshot meta and datapackage source; terms_url kept by the generators
     test_attest_release.py                  # attest-release.yml, its derived subjects, and release.sh's attest-verify block against a fake gh
     test_cli.py                             # --raw prints one line for a null or empty-list value, in both CLIs
     test_cli_docstring_counts.py            # Each CLI's docstring states the subcommands argparse registers
@@ -1565,6 +1567,7 @@ iso3166/
 | `docs/SPEC-phase1.md`, `docs/SPEC-v1.12.0-phase1.md` | What did the Phase 1 research of the `introduced` and club-membership snapshots find? |
 | `docs/v<version>-verification.md` | What did the gate print when this version shipped? |
 | [`examples/`](./examples) | Which claims in the documentation run as programs, with pinned output? |
+| [`ATTRIBUTION.md`](./ATTRIBUTION.md) | Where does each value come from, and what do that source's terms say? |
 | [`CHANGELOG.md`](./CHANGELOG.md) | What changed in each release? |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How do I correct data, add a code, or change a tool? |
 | [`SECURITY.md`](./SECURITY.md) | How do I report a vulnerability, what is in scope, and how can I check what I hold? |
@@ -1680,7 +1683,7 @@ No external adopter is recorded. *Using this registry in your project? Open a pu
 
 ## 23. License and author
 
-Apache 2.0. See [`LICENSE`](./LICENSE). The country data in this registry is factual information sourced from public standards. The compilation, schema, tooling, wrappers and documentation are licensed works.
+Apache 2.0. See [`LICENSE`](./LICENSE). The licence covers the repository's code, documentation and tests, and its own compilation work: the selection and arrangement of the data, and the evidence ledgers. Values taken from the upstream sources (ISO 3166, ISO 4217 through slimissa/iso4217, ITU, IANA, the CIA World Factbook, UNESCO UIS, UN M49, ISO 639-3, Wikipedia, EUR-Lex and EFTA) remain subject to those sources' terms. [`ATTRIBUTION.md`](./ATTRIBUTION.md) gives each source, the columns and files it feeds, its terms page and what that page says, and the attribution it asks for; ISO's statement on the use of ISO 3166 codes is quoted there in ISO's words. `datapackage.json` lists the same sources.
 
 **Le P'tit**, [github.com/slimissa](https://github.com/slimissa)
 

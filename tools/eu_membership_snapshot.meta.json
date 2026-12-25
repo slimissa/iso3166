@@ -4,6 +4,8 @@
     "source_permalink": "https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
     "vendored_at": "2026-10-29",
     "review_by": "2027-10-29",
-    "refresh_cadence": "yearly"
+    "refresh_cadence": "yearly",
+    "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "terms_note": "Values transcribed from Wikipedia; see ATTRIBUTION.md, section Wikipedia."
   }
 }

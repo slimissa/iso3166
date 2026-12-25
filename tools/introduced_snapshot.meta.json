@@ -4,6 +4,8 @@
     "source_permalink": "https://en.wikipedia.org/w/index.php?title=ISO_3166-1&oldid=1258392980",
     "vendored_at": "2026-10-28",
     "review_by": "2027-10-28",
-    "refresh_cadence": "yearly"
+    "refresh_cadence": "yearly",
+    "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+    "terms_note": "The Wikipedia table read for this snapshot dates no code; the dates come from ISO documents and the maintainer-supplied 1974 list. See ATTRIBUTION.md, sections Wikipedia and ISO 3166-1."
   }
 }
