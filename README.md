@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1165 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1172 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.8 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -1027,7 +1027,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (829 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (836 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1042,12 +1042,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 829 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 836 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1165** |
+| **Total** | | **1172** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1094,13 +1094,15 @@ The [`Makefile`](./Makefile) at the repository root names the commands that alre
 
 ## 14. Continuous integration
 
-Four workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
+Five workflows. [`.github/workflows/validate.yml`](./.github/workflows/validate.yml) is CI, with 23 CI jobs. It runs on pushes to `main` and to `v*` branches, on pull requests to `main`, and on manual dispatch, and ignores pushes that touch only `.gitignore`, `.gitattributes` or `LICENSE`. It has read-only `contents` permission and cancels an in-progress run for the same ref.
 
 [`.github/workflows/attest-release.yml`](./.github/workflows/attest-release.yml) runs when a release is published (and on manual dispatch with a `tag` input, to attest an existing tag again): it attests the tag's data files with GitHub artifact attestations (`actions/attest-build-provenance`, Sigstore-backed). Its subjects are `tools/release_paths.py --attest-subjects`: `iso3166.json`, every export, the four wrapper copies and `registry_release.json`, each named by its path; a missing subject fails the run. Only its job has permissions (`contents: read`, `id-token: write`, `attestations: write`). `release.sh` waits for it after step 6 (see [Verify a release](#verify-a-release)).
 
-[`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission by default, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. A last job, `escalate`, is the only one with a write permission (`issues`): a failing scheduled run opens the issue "Scheduled checks failing" or comments on it, listing each failing job and the run, and the next run in which every non-advisory job passes comments and closes it. `consumers-current` is listed as advisory in that issue and never opens or keeps it; a manual run never touches issues. The decision is `tools/scheduled_escalate.py`'s, tested offline; the job only runs `gh`. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity.
+[`.github/workflows/scheduled-checks.yml`](./.github/workflows/scheduled-checks.yml) is advisory and never a release gate (Rule 35). It runs daily at 05:41 UTC and on manual dispatch, with read-only `contents` permission by default, and holds the checks that can turn red without a commit: snapshot review dates 30 days ahead, the vendored ISO 4217 tag (`--check --at-tag`), ISO 4217 content at the latest tag (`--check --at-latest`), SIX's List One, the consumers' vendored versions, and `cargo audit`, `pip-audit`, `govulncheck` and `npm audit`. Each job writes one line to the run summary. A last job, `escalate`, is the only one with a write permission (`issues`): a failing scheduled run opens the issue "Scheduled checks failing" or comments on it, listing each failing job and the run, and the next run in which every non-advisory job passes comments and closes it. `consumers-current` is listed as advisory in that issue and never opens or keeps it; a manual run never touches issues. The decision is `tools/scheduled_escalate.py`'s, tested offline; the job only runs `gh`. `release.sh` never waits for it: preflight prints the conclusion of its latest run on `main`. GitHub disables a schedule after 60 days without repository activity; `scheduled-keepalive.yml` enables it again each month.
 
 [`.github/workflows/scheduled-scorecard.yml`](./.github/workflows/scheduled-scorecard.yml) runs OpenSSF Scorecard (`ossf/scorecard-action`) weekly and on manual dispatch, never on push and never as a release gate, and uploads its results as SARIF to GitHub code scanning (the repository's Security tab). It does not publish them to the Scorecard API, so its job holds one permission, `security-events: write`, and there is no Scorecard badge.
+
+[`.github/workflows/scheduled-keepalive.yml`](./.github/workflows/scheduled-keepalive.yml) exists because GitHub disables the scheduled workflows of a public repository after 60 days without repository activity. Monthly (the 9th, 06:37 UTC) and on manual dispatch, it enables every workflow file in `.github/workflows/` that has a `schedule:` trigger, itself included, through the REST endpoint `PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable`, and prints each result to the log and the run summary. The list is derived from the files, not written by hand; `tests/test_keepalive_workflow.py` checks that it selects exactly the workflows whose parsed `on:` has `schedule`. Its job holds one permission, `actions: write`; it commits and pushes nothing, and is never a release gate.
 
 [`.github/dependabot.yml`](./.github/dependabot.yml) opens version updates weekly for the Rust, Go and JavaScript wrappers, the root `requirements-dev.txt` and the workflows' actions: one grouped pull request of minor and patch updates per ecosystem, at most 5 open per ecosystem. How one is handled is in [`CONTRIBUTING.md`](./CONTRIBUTING.md#dependabot-pull-requests).
 
@@ -1250,6 +1252,7 @@ iso3166/
     workflows/
       attest-release.yml                    # Release provenance attestations for the tag's data files (release: published, manual)
       scheduled-checks.yml                  # Advisory network checks, daily; never a release gate (Rule 35)
+      scheduled-keepalive.yml               # Monthly: enables every workflow with a schedule trigger (actions: write only)
       scheduled-scorecard.yml               # OpenSSF Scorecard, weekly; SARIF to code scanning, results not published
       validate.yml                          # CI: 23 CI jobs
   bin/
@@ -1351,6 +1354,7 @@ iso3166/
     test_export_aggregated.py               # Aggregated export tests
     test_docs_version_sites.py              # The README version sites are checked, and each check fails when its site is broken
     test_export_check_order.py              # The artifact freshness block fails at --check, before regeneration
+    test_keepalive_workflow.py              # scheduled-keepalive.yml: monthly and manual, actions: write only, the derived list covers every scheduled workflow
     test_index_matches_fixture.py           # docs/QUERIES.md worked-examples index equals the fixture's derived_queries
     test_release_force.sh                   # Shell test of release.sh --force resume mode (release gate and CI)
     test_pip_pins.py                        # Every workflow pip install line that mentions pyarrow carries -c constraints.txt

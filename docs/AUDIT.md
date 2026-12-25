@@ -30,6 +30,12 @@ verify` on `iso3166.json` and `registry_release.json` from the tag
 and uploads SARIF to code scanning. It checks the repository's practices,
 not a tool's output, and is never a gate.
 
+`.github/workflows/scheduled-keepalive.yml` runs monthly and enables every
+workflow with a `schedule:` trigger, itself included, through the REST
+enable endpoint, because GitHub disables the schedules of a public
+repository after 60 days without activity. It checks nothing and is never a
+gate.
+
 ## Category A — Producers
 
 Tools that write committed artifacts.

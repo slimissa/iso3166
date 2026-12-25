@@ -1,0 +1,61 @@
+name: scheduled-keepalive
+
+# GitHub disables the scheduled workflows of a public repository after 60
+# days without repository activity. Monthly and on manual dispatch, this
+# workflow enables every workflow file in .github/workflows/ that has a
+# `schedule:` trigger, itself included, through the REST endpoint
+# PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable (the file
+# name is the workflow_id), and prints each result. The list is derived from
+# the files: a file whose `on:` mapping has a `schedule:` key, written as
+# `  schedule:` at two spaces (tests/test_keepalive_workflow.py checks that
+# this selection agrees with a YAML parse of every workflow). It commits
+# nothing and pushes nothing. Its job's one permission is actions: write.
+# The `schedule` prefix keeps it out of release.sh's POLLED_WORKFLOWS
+# (check_workflows_covered).
+
+on:
+  schedule:
+    - cron: "37 6 9 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: scheduled-keepalive
+  cancel-in-progress: true
+
+jobs:
+  enable:
+    name: Enable the scheduled workflows
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Enable every workflow with a schedule trigger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(grep -l -E '^  schedule:' .github/workflows/*.yml | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "no workflow with a schedule trigger found" >&2
+            exit 1
+          fi
+          status=0
+          for f in "${files[@]}"; do
+            name="$(basename "$f")"
+            if out="$(gh api -X PUT "repos/$REPO/actions/workflows/$name/enable" 2>&1)"; then
+              echo "enabled: $name"
+              echo "- $name: enabled" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAILED: $name: $out"
+              echo "- $name: FAILED ($out)" >> "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+          done
+          exit "$status"
