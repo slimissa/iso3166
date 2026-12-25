@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Per-source licensing and attribution, a keepalive for the scheduled workflows, and the club memberships as a long-format file. `ATTRIBUTION.md` gives each source the registry draws on, the columns and files it feeds, its terms page and what that page says, and the attribution it asks for; `datapackage.json` lists the same sources. `scheduled-keepalive.yml` enables every scheduled workflow each month, because GitHub disables the schedules of a public repository after 60 days without activity. `club_memberships.csv` gives one row per club membership range with the evidence ledger's verdict on each boundary.
+
+Consumer impact: none to existing values. New files: ATTRIBUTION.md, club_memberships.csv; datapackage.json gains sources and one resource.
+
+### Added
+
+- `ATTRIBUTION.md`: one section per source: this repository, ISO 3166-1 (Maintenance Agency, Online Browsing Platform), ISO 4217 via slimissa/iso4217, ITU-T E.164, IANA, the CIA World Factbook, UNESCO UIS, UN M49, ISO 639-3 (SIL International), Wikipedia, EUR-Lex and the Publications Office, EFTA. Each states what the source feeds, its terms page (read on 2026-12-25) and what it says about reuse and attribution, quoted briefly. Where a page states no terms or could not be read (the CIA World Factbook, discontinued; the United Nations Terms of Use; the Wikimedia Terms of Use), it says so and infers no licence. It opens with the scope of the Apache License 2.0: the repository's code, documentation, tests and its own compilation work (selection, arrangement, evidence ledgers); values taken from the sources remain subject to their terms; ISO's statements on the use of ISO 3166 codes are quoted in ISO's words. `tests/test_attribution.py` checks that every source in `docs/ENRICHMENT.md`, every snapshot meta and every `datapackage.json` source has a section.
+- `meta.terms_url` and `meta.terms_note` in every `tools/*.meta.json`: metadata only, no snapshot value changes. `tools/build_club_snapshots.py` writes them for the four club metas; `tools/revendor_iso4217.py` keeps them (it carries the meta object over).
+- `.github/workflows/scheduled-keepalive.yml`: monthly and on manual dispatch, one job with `actions: write` only; it enables every workflow file with a `schedule:` trigger, itself included, through `PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable`, the list derived from the files, and prints each result. No commit, no push. `tests/test_keepalive_workflow.py`.
+- `tools/gen_club_memberships.py` writes `club_memberships.csv`: `alpha_2, club, from, to, from_verdict, to_verdict`, one row per range of the four club snapshots (112 rows), the verdicts from `tools/club_evidence.json`, sorted by club, `alpha_2`, `from`; `--check` exits 0, 1 or 2. Release step 2 runs it after `gen_state_doc.py` and before `gen_datapackage.py`; its `--check` joins the artifact freshness checks. It is attested (19 subjects) and listed in `registry_release.json` (19 artifacts). `tests/test_club_memberships.py`.
+- `datapackage.json`: the resource `club-memberships-csv`, with an inline Table Schema (enums for `club` and the verdicts, `required` where never empty, `primaryKey` `alpha_2`, `club`, `from`).
+
+### Changed
+
+- `datapackage.json`: the Apache-2.0 `licenses` entry's `title` states its scope; `sources` has one entry per `ATTRIBUTION.md` section, the repository first; every resource's `description` points to `ATTRIBUTION.md`. Only Data Package 2.0 properties.
+- README (section 23, the licence's scope and `ATTRIBUTION.md`; section 7, a `club_memberships.csv` subsection; section 8, the Data Package paragraph; section 14, five workflows; section 15, step 2; the layer table, `make package`, the contributing steps, the documentation index, the trees), `docs/AUDIT.md`, `docs/LAYERS.md` and the Makefile follow.
+- Test counts: root suite 820 -> 848, README total 1156 -> 1184.
+
 ## [1.15.8] — 2026-12-25
 
 A first-party evidence ledger for the club membership dates: `tools/club_evidence.json` holds one record per range boundary of the four club snapshots, with the document that states each date when one has been read, and `tools/check_club_evidence.py` checks it in CI and in the release gate. 77 of the 115 boundaries are adopted on first-party text, none is in conflict, 38 are unconfirmed; the snapshots and their values are unchanged.

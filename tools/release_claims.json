@@ -3023,5 +3023,59 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.8]"
     }
+  ],
+  "1.15.9": [
+    {
+      "file": "ATTRIBUTION.md",
+      "contains": "**Scope.** The Apache License 2.0 in [`LICENSE`](./LICENSE) covers this repository's code,"
+    },
+    {
+      "file": "ATTRIBUTION.md",
+      "contains": "## ISO 639-3 (SIL International)"
+    },
+    {
+      "file": "tools/gen_datapackage.py",
+      "contains": "ATTRIBUTION_NOTE = \"Sources and their terms of use: ATTRIBUTION.md.\""
+    },
+    {
+      "file": "tools/eu_membership_snapshot.meta.json",
+      "contains": "\"terms_url\": \"https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use\""
+    },
+    {
+      "file": "README.md",
+      "contains": "[`ATTRIBUTION.md`](./ATTRIBUTION.md) gives each source, the columns and files it feeds"
+    },
+    {
+      "file": ".github/workflows/scheduled-keepalive.yml",
+      "contains": "grep -l -E '^  schedule:' .github/workflows/*.yml"
+    },
+    {
+      "file": "README.md",
+      "contains": "Five workflows. [`.github/workflows/validate.yml`]"
+    },
+    {
+      "file": "tools/gen_club_memberships.py",
+      "contains": "OUTPUT = \"club_memberships.csv\""
+    },
+    {
+      "file": "scripts/release.sh",
+      "contains": "    python3 tools/gen_club_memberships.py\n    python3 tools/gen_datapackage.py\n"
+    },
+    {
+      "file": "tools/release_paths.py",
+      "contains": "\"tools/gen_club_memberships.py\""
+    },
+    {
+      "file": "README.md",
+      "contains": "### `club_memberships.csv`: the club columns in long format"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "Consumer impact: none to existing values. New files: ATTRIBUTION.md, club_memberships.csv; datapackage.json gains sources and one resource."
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.9]"
+    }
   ]
 }
