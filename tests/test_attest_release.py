@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import release_paths  # noqa: E402
 
 SUBJECTS = [
-    "countries_by_region.parquet", "datapackage.json", "iso3166.csv", "iso3166.european.csv",
+    "club_memberships.csv", "countries_by_region.parquet", "datapackage.json", "iso3166.csv", "iso3166.european.csv",
     "iso3166.excel.csv", "iso3166.json", "iso3166.mysql.sql", "iso3166.parquet",
     "iso3166.postgresql.sql", "iso3166.sql", "iso3166.sqlite.sql", "iso3166.tsv",
     "registry_release.json", "tableschema.json", "wrappers/go/iso3166.json",

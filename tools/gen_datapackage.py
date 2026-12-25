@@ -23,7 +23,8 @@ No per-field licence property is used: Table Schema defines none.
                        uniqueKeys [["alpha_2", "alpha_4"]]
 
 Resources: the four delimited exports (type "table", each with its own
-dialect), iso3166.json (its JSON Schema, schema.json, is named in the
+dialect), club_memberships.csv (type "table", its Table Schema inline:
+CLUB_SCHEMA, with primaryKey alpha_2, club, from), iso3166.json (its JSON Schema, schema.json, is named in the
 description: a Data Package resource's `schema` is a Table Schema), and the
 two Parquet files (format "parquet", no hand-written schema). The SQL exports
 are not described.
@@ -140,6 +141,33 @@ TABULAR = (
 )
 
 
+CLUB_VERDICTS = ["adopted", "conflict", "unconfirmed"]
+CLUB_SCHEMA: dict[str, Any] = {
+    "$schema": TABLESCHEMA_PROFILE,
+    "fields": [
+        {"name": "alpha_2", "type": "string", "description": "ISO 3166-1 alpha-2 code.",
+         "constraints": {"required": True, "pattern": "^[A-Z]{2}$"}},
+        {"name": "club", "type": "string",
+         "description": "eu, eea, eurozone or customs_union.",
+         "constraints": {"required": True,
+                         "enum": ["eu", "eea", "eurozone", "customs_union"]}},
+        {"name": "from", "type": "date", "description": "First day of the range (inclusive).",
+         "constraints": {"required": True}},
+        {"name": "to", "type": "date",
+         "description": "Last day of the range (inclusive); empty while the membership is open."},
+        {"name": "from_verdict", "type": "string",
+         "description": "The evidence ledger's verdict on the from boundary "
+                        "(tools/club_evidence.json).",
+         "constraints": {"required": True, "enum": CLUB_VERDICTS}},
+        {"name": "to_verdict", "type": "string",
+         "description": "The evidence ledger's verdict on the to boundary; empty when to is.",
+         "constraints": {"enum": CLUB_VERDICTS}},
+    ],
+    "missingValues": [""],
+    "primaryKey": ["alpha_2", "club", "from"],
+}
+
+
 class InputError(Exception):
     """A described file or an input is missing or unreadable: exit 2."""
 
@@ -201,6 +229,18 @@ def descriptor(root: Path) -> dict[str, Any]:
         else:
             res["description"] = ATTRIBUTION_NOTE
         resources.append(res)
+    resources.append({
+        "name": "club-memberships-csv", "path": "club_memberships.csv", "type": "table",
+        "title": "Club membership ranges, one row per range (long format)",
+        "format": "csv", "mediatype": "text/csv", "encoding": "utf-8",
+        "dialect": {"delimiter": ",", "header": True, "lineTerminator": "\n",
+                    "quoteChar": "\"", "doubleQuote": True},
+        "schema": CLUB_SCHEMA,
+        "description": ("The four club snapshots (EU, EEA, euro area, EU customs union) as one "
+                        "row per membership range, with the evidence ledger's verdict on each "
+                        "boundary. " + ATTRIBUTION_NOTE),
+        **_stat(root, "club_memberships.csv"),
+    })
     resources.append({
         "name": "iso3166-json", "path": "iso3166.json",
         "title": "The registry (source of truth)", "format": "json",

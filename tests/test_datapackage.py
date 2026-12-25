@@ -33,6 +33,7 @@ RESOURCES = [
     ("iso3166-european-csv", "iso3166.european.csv"),
     ("iso3166-excel-csv", "iso3166.excel.csv"),
     ("iso3166-tsv", "iso3166.tsv"),
+    ("club-memberships-csv", "club_memberships.csv"),
     ("iso3166-json", "iso3166.json"),
     ("iso3166-parquet", "iso3166.parquet"),
     ("countries-by-region-parquet", "countries_by_region.parquet"),
@@ -89,7 +90,8 @@ def test_bytes_and_hash_are_the_files(name, path):
 
 
 def test_tabular_resources_share_one_schema_by_path_with_their_own_dialect():
-    tabular = [r for r in DESCRIPTOR["resources"] if r.get("type") == "table"]
+    tabular = [r for r in DESCRIPTOR["resources"]
+               if r.get("type") == "table" and r["path"] != "club_memberships.csv"]
     assert [r["path"] for r in tabular] == [p for _, p in RESOURCES[:4]]
     assert {r["schema"] for r in tabular} == {"tableschema.json"}
     assert [r["dialect"]["delimiter"] for r in tabular] == [",", ";", ",", "\t"]
@@ -98,9 +100,9 @@ def test_tabular_resources_share_one_schema_by_path_with_their_own_dialect():
     excel = tabular[2]
     assert (ROOT / excel["path"]).read_bytes()[:3] == b"\xef\xbb\xbf"
     assert "byte order mark" in excel["description"]
-    for r in DESCRIPTOR["resources"][4:]:
+    for r in DESCRIPTOR["resources"][5:]:
         assert "schema" not in r and "type" not in r
-    assert "schema.json" in DESCRIPTOR["resources"][4]["description"]
+    assert "schema.json" in DESCRIPTOR["resources"][5]["description"]
 
 
 def test_the_output_is_deterministic(tmp_path):

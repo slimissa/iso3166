@@ -36,7 +36,7 @@ Fields (registry_release.schema.json is the contract):
     source           {name, snapshot, sha256}: meta.source, and
                      meta.source_snapshot / meta.source_hash when the
                      registry carries them (it does not yet: null)
-    files            18 artifacts: path, layer, bytes, sha256
+    files            19 artifacts: path, layer, bytes, sha256
     counts           entries by status, introduced dated/null, tests per
                      suite (the README Tests table), gate commands
                      (scripts/release.sh), claims (tools/release_claims.json)
@@ -99,6 +99,7 @@ FILES: tuple[tuple[str, str], ...] = (
     ("iso3166.tsv", "raw"),
     ("iso3166.parquet", "raw"),
     ("countries_by_region.parquet", "aggregated"),
+    ("club_memberships.csv", "aggregated"),
     ("wrappers/python/iso3166/iso3166.json", "bundled"),
     ("wrappers/javascript/iso3166.json", "bundled"),
     ("wrappers/go/iso3166.json", "bundled"),

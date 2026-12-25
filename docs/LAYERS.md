@@ -34,8 +34,9 @@ Every CURATED artifact is regenerable from RAW by a single command, producing by
 | `tests/cross_language_consistency.json` | `tools/gen_consistency_fixture.py` | ✅ |
 | `docs/WITHDRAWN.md` | `tools/gen_withdrawn_doc.py` | ✅ |
 | `docs/STATE.md` (also reads the CI workflow, release script and snapshots) | `tools/gen_state_doc.py` | via `tools/check_state_doc.py`, which compares numbers, not bytes |
+| `club_memberships.csv` (the club snapshots in long format, one row per membership range, with the evidence ledger's verdicts) | `tools/gen_club_memberships.py` | ✅ (byte comparison; release preflight) |
 | `datapackage.json`, `tableschema.json` (Data Package descriptor of the exports and the JSON, with each file's size and SHA-256) | `tools/gen_datapackage.py` | ✅ (byte comparison; release preflight) |
-| `registry_release.json` (manifest: size and SHA-256 of 18 artifacts) | `tools/gen_registry_release.py` | ✅ (byte comparison; run by the release gate) |
+| `registry_release.json` (manifest: size and SHA-256 of 19 artifacts) | `tools/gen_registry_release.py` | ✅ (byte comparison; run by the release gate) |
 
 **Determinism rules:**
 

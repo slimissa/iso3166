@@ -1,7 +1,7 @@
 """registry_release.json: the manifest of a release, checked against the tree.
 
 Before v1.12.6 a consumer who wanted to verify a release had to hash every
-file by hand. The manifest lists 18 artifacts with their sizes and SHA-256
+file by hand. The manifest lists 19 artifacts with their sizes and SHA-256
 digests; tools/gen_registry_release.py --check regenerates it in memory and
 compares byte for byte.
 """
@@ -26,7 +26,7 @@ EXPECTED_PATHS = [
     "iso3166.sql", "iso3166.postgresql.sql", "iso3166.mysql.sql",
     "iso3166.sqlite.sql",
     "iso3166.csv", "iso3166.excel.csv", "iso3166.european.csv", "iso3166.tsv",
-    "iso3166.parquet", "countries_by_region.parquet",
+    "iso3166.parquet", "countries_by_region.parquet", "club_memberships.csv",
     "wrappers/python/iso3166/iso3166.json",
     "wrappers/javascript/iso3166.json",
     "wrappers/go/iso3166.json",
@@ -60,7 +60,7 @@ def test_registry_release_schema():
 
 
 def test_registry_release_files_complete():
-    assert len(EXPECTED_PATHS) == 18
+    assert len(EXPECTED_PATHS) == 19
     assert [f["path"] for f in load()["files"]] == EXPECTED_PATHS
 
 

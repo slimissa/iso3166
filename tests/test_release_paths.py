@@ -36,6 +36,8 @@ NOT_CHANGED_BY_A_BUMP = {
     "iso3166.european.csv": "the CSV exports carry no version",
     "iso3166.tsv": "the CSV exports carry no version",
     "tests/cross_language_consistency.json": "the fixture carries no version",
+    "club_memberships.csv": ("gen_club_memberships.py's rows come from the club snapshots "
+                             "and the evidence ledger and carry no version"),
     "tableschema.json": ("gen_datapackage.py's Table Schema carries no version and "
                          "changes only with the CSV columns"),
     "registry_release.schema.json": (

@@ -204,6 +204,7 @@ FRESHNESS_ARTIFACTS=(
     wrappers/go/iso3166.json wrappers/javascript/iso3166.json
     wrappers/python/iso3166/iso3166.json wrappers/rust/iso3166.json
     tests/cross_language_consistency.json docs/WITHDRAWN.md
+    club_memberships.csv
 )
 artifact_freshness() {
     local mode="${1:-full}" cmd out gen rc
@@ -216,6 +217,7 @@ artifact_freshness() {
         "python3 tools/sync_wrappers.py --check" \
         "python3 tools/gen_consistency_fixture.py --check" \
         "python3 tools/gen_withdrawn_doc.py --check" \
+        "python3 tools/gen_club_memberships.py --check" \
         "python3 tools/gen_datapackage.py --check"
     do
         rc=0
@@ -237,7 +239,8 @@ artifact_freshness() {
     fi
     echo "  [2/3] regenerating the artifacts"
     for gen in export_sql export_csv export_parquet export_aggregated \
-               sync_wrappers gen_consistency_fixture gen_withdrawn_doc; do
+               sync_wrappers gen_consistency_fixture gen_withdrawn_doc \
+               gen_club_memberships; do
         python3 "tools/$gen.py" >/dev/null || die "tools/$gen.py failed"
     done
     echo "  [3/3] git diff --exit-code: regenerated artifacts against HEAD"
@@ -549,6 +552,7 @@ if [ "$DRY_RUN" = "0" ]; then
     python3 tools/gen_consistency_fixture.py
     python3 tools/gen_withdrawn_doc.py
     python3 tools/gen_state_doc.py
+    python3 tools/gen_club_memberships.py
     python3 tools/gen_datapackage.py
     python3 tools/gen_registry_release.py
 

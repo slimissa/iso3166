@@ -88,6 +88,12 @@
       "sha256": "9d272731221bb9309aa0bb8cb3a2b6bc3f87234d88cf107ef8013e3750559395"
     },
     {
+      "path": "club_memberships.csv",
+      "layer": "aggregated",
+      "bytes": 3781,
+      "sha256": "4db8175afcaba440d4e775709eca30ce22c29da8c2dca028206808b7b744045b"
+    },
+    {
       "path": "wrappers/python/iso3166/iso3166.json",
       "layer": "bundled",
       "bytes": 418243,
@@ -114,8 +120,8 @@
     {
       "path": "datapackage.json",
       "layer": "curated",
-      "bytes": 6344,
-      "sha256": "f1a35f41d4b15142b8416773935f6695164ce80bd56c27c00db040be5a2836f5"
+      "bytes": 9158,
+      "sha256": "11b09f1a36405cca03c03ec897146c77247da5357910fa01d4f36aaf9db8d358"
     },
     {
       "path": "tableschema.json",
@@ -131,12 +137,12 @@
     "introduced_dated": 205,
     "introduced_null": 47,
     "tests": {
-      "root": 836,
+      "root": 848,
       "python_wrapper": 126,
       "javascript": 113,
       "rust": 43,
       "go": 54,
-      "total": 1172
+      "total": 1184
     },
     "gates": 37,
     "claims": 10

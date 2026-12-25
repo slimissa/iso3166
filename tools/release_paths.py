@@ -28,7 +28,8 @@ The list is derived from the tree, never kept by hand:
 --attest-subjects prints the subset .github/workflows/attest-release.yml
 attests for a tag: the registry (the bumped site registry-meta-version) and
 the outputs of the producers in ATTESTED_PRODUCERS (the exports, the four
-wrapper copies, registry_release.json). It is selected from the same
+wrapper copies, club_memberships.csv, datapackage.json, tableschema.json,
+registry_release.json). It is selected from the same
 derivation, so a new export is attested without a second list. Every subject
 must exist under --root, and iso3166.json and registry_release.json (the two
 files release.sh verifies) must be among them; otherwise it exits 1.
@@ -190,8 +191,8 @@ def derive(root: Path = PROJECT_ROOT) -> dict[str, str]:
 ATTESTED_SITES = ("registry-meta-version",)
 ATTESTED_PRODUCERS = ("tools/export_csv.py", "tools/export_sql.py",
                       "tools/export_parquet.py", "tools/export_aggregated.py",
-                      "tools/sync_wrappers.py", "tools/gen_datapackage.py",
-                      "tools/gen_registry_release.py")
+                      "tools/sync_wrappers.py", "tools/gen_club_memberships.py",
+                      "tools/gen_datapackage.py", "tools/gen_registry_release.py")
 REQUIRED_SUBJECTS = ("iso3166.json", "registry_release.json")
 
 

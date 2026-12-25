@@ -1,6 +1,6 @@
 """A check that could not run is not a finding (v1.14.5).
 
-The eight --check commands of release.sh's artifact freshness block follow
+The nine --check commands of release.sh's artifact freshness block follow
 one convention: exit 1 when the committed file differs, exit 2 when nothing
 could be compared (a usage, read or dependency error). The block reports
 exit 1 as "committed artifact is stale" and any other non-zero exit as
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RELEASE = (ROOT / "scripts" / "release.sh").read_text(encoding="utf-8")
 TOOLS = ("export_sql", "export_csv", "export_parquet", "export_aggregated",
          "sync_wrappers", "gen_consistency_fixture", "gen_withdrawn_doc",
-         "gen_datapackage")
+         "gen_club_memberships", "gen_datapackage")
 
 
 def freshness_block() -> str:
@@ -51,7 +51,7 @@ def _tool(name: str, *args: str, pythonpath: Path | None = None, root: Path = RO
 
 # --- the tools: exit 2 when nothing was compared ------------------------------
 
-def test_the_block_runs_exactly_these_eight_checks():
+def test_the_block_runs_exactly_these_nine_checks():
     block = freshness_block()
     for t in TOOLS:
         assert f'"python3 tools/{t}.py --check"' in block

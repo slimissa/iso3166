@@ -46,6 +46,7 @@ package:
 	$(PYTHON) tools/gen_consistency_fixture.py
 	$(PYTHON) tools/gen_withdrawn_doc.py
 	$(PYTHON) tools/gen_state_doc.py
+	$(PYTHON) tools/gen_club_memberships.py
 	@if [ -f "$(CURRENCY_SOURCE)" ]; then \
 		echo "$(PYTHON) tools/gen_iso4217_snapshot.py --source $(CURRENCY_SOURCE)"; \
 		$(PYTHON) tools/gen_iso4217_snapshot.py --source "$(CURRENCY_SOURCE)"; \

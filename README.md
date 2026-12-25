@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1172 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1184 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.8 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -265,8 +265,9 @@ The repository follows a three-layer model, documented in [`docs/LAYERS.md`](./d
 | `docs/WITHDRAWN.md` | CURATED | `tools/gen_withdrawn_doc.py` | yes |
 | `docs/STATE.md` | CURATED | `tools/gen_state_doc.py` | `tools/check_state_doc.py` (numbers, not bytes) |
 | `countries_by_region.parquet` | AGGREGATED | `tools/export_aggregated.py` | yes (logical content) |
+| `club_memberships.csv` | AGGREGATED | `tools/gen_club_memberships.py` (from the club snapshots and `tools/club_evidence.json`) | yes |
 
-The release script regenerates in layer order: SQL, CSV, Parquet, aggregated, wrapper copies, fixture, `WITHDRAWN.md`, `STATE.md`.
+The release script regenerates in layer order: SQL, CSV, Parquet, aggregated, wrapper copies, fixture, `WITHDRAWN.md`, `STATE.md`, `club_memberships.csv`.
 
 ---
 
@@ -525,6 +526,10 @@ is_eurozone_member_at("GR", "2000-01-01")  -> false   Greece adopted the euro on
 
 The start of each club in the data: the EU from `1958-01-01` (the founding six), the EU customs union from `1968-07-01`, the EEA from `1994-01-01`, the eurozone from `1999-01-01`. The 1974 boundary applies to `introduced` and `is_active_on`, not to the club arrays.
 
+### `club_memberships.csv`: the club columns in long format
+
+[`club_memberships.csv`](./club_memberships.csv) holds the same membership ranges as the four club columns, one row per range: `alpha_2, club, from, to, from_verdict, to_verdict`. `club` is `eu`, `eea`, `eurozone` or `customs_union`; `from` and `to` are the snapshot's dates, inclusive, and `to` is empty while the membership is open. The two verdict columns come from the evidence ledger, [`tools/club_evidence.json`](./tools/club_evidence.json): `adopted` (a first-party document states the date), `conflict` or `unconfirmed` (the date still rests on the Wikipedia transcription); `to_verdict` is empty when `to` is. Rows follow the snapshots' `data` ranges, so the EEA's provisional-application periods, which `eea_membership` unions in, are not rows. They are sorted by club in the order above, then `alpha_2`, then `from`. `tools/gen_club_memberships.py` writes it in release step 2; `datapackage.json` describes it as the resource `club-memberships-csv`, with a Table Schema whose primary key is `alpha_2`, `club`, `from`.
+
 ### The five snapshots
 
 Five committed snapshots feed the temporal fields. Each has a sibling `.meta.json`, and `tools/check_snapshot_freshness.py` fails the release gate when a `review_by` date passes. A date cannot see a sibling that shipped ten releases: `check_snapshot_freshness.py --check-upstream` (opt-in, network, warns only) compares `meta.source_version` with the source repository's stable tags, and `tools/check_consumers_current.py` does the same for the registries that vendor this one.
@@ -624,7 +629,7 @@ print(pq.read_table("iso3166.parquet").schema.metadata[b"iso3166.version"])   # 
 
 ### Data Package
 
-[`datapackage.json`](./datapackage.json) is a [Frictionless Data Package](https://datapackage.org/) (2.0) descriptor of the files above: the four CSV/TSV exports, `iso3166.json` and the two Parquet files, each with its size and SHA-256 (`hash`), the registry's version and licence. Its `licenses` entry is Apache-2.0 with a `title` stating that scope, `sources` has one entry per section of [`ATTRIBUTION.md`](./ATTRIBUTION.md), and every resource's `description` points there. The SQL exports are not described. `tools/gen_datapackage.py` writes it in release step 2, after the exports; its `--check` runs in the release preflight and in `tests/test_datapackage.py`. It validates against the vendored Data Package 2.0 profiles in `tools/schemas/` (`tests/test_datapackage_profile.py`).
+[`datapackage.json`](./datapackage.json) is a [Frictionless Data Package](https://datapackage.org/) (2.0) descriptor of the files above: the four CSV/TSV exports, `club_memberships.csv` (with its own Table Schema, inline), `iso3166.json` and the two Parquet files, each with its size and SHA-256 (`hash`), the registry's version and licence. Its `licenses` entry is Apache-2.0 with a `title` stating that scope, `sources` has one entry per section of [`ATTRIBUTION.md`](./ATTRIBUTION.md), and every resource's `description` points there. The SQL exports are not described. `tools/gen_datapackage.py` writes it in release step 2, after the exports; its `--check` runs in the release preflight and in `tests/test_datapackage.py`. It validates against the vendored Data Package 2.0 profiles in `tools/schemas/` (`tests/test_datapackage_profile.py`).
 
 The four delimited exports share one Table Schema, [`tableschema.json`](./tableschema.json), each with its own dialect. It has no primary key: no column is unique (a withdrawn `alpha_2` can repeat an assigned one, `alpha_3` repeats for `ATF`, `numeric` repeats), and the `(alpha_2, alpha_4)` key of the withdrawn list belongs to the next major version. It declares one unique key, `(alpha_2, alpha_4)`: Table Schema excludes null values from a unique-key check, so it constrains the 30 withdrawn rows, and the data also satisfies it with nulls counted. `numeric` is a string with the pattern `^[0-9]{3}$`. List and club columns are typed `string`, with the `|` separator in each field's description: the specification's text defines a `list` type with a delimiter, but its own 2.0 Table Schema profile does not accept it.
 
@@ -1027,7 +1032,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (836 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (848 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1042,12 +1047,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 836 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 848 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1172** |
+| **Total** | | **1184** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1082,7 +1087,7 @@ The [`Makefile`](./Makefile) at the repository root names the commands that alre
 | Target | What it runs |
 |--------|--------------|
 | `make dev-install` | `pip install -r requirements-dev.txt -c constraints.txt`, then `pip install -e wrappers/python`: the installs CI makes. Run it inside a virtualenv. |
-| `make package` | The eight generators of `release.sh` step 2 other than `gen_registry_release.py`: `export_sql`, `export_csv`, `export_parquet`, `export_aggregated`, `sync_wrappers`, `gen_consistency_fixture`, `gen_withdrawn_doc`, `gen_state_doc`. Then `gen_iso4217_snapshot.py --source iso4217.json` if that file is present; if not, it prints a skip line and leaves `tools/iso4217_snapshot.json` as is. |
+| `make package` | Nine generators of `release.sh` step 2: `export_sql`, `export_csv`, `export_parquet`, `export_aggregated`, `sync_wrappers`, `gen_consistency_fixture`, `gen_withdrawn_doc`, `gen_state_doc`, `gen_club_memberships` (not `gen_datapackage.py` or `gen_registry_release.py`). Then `gen_iso4217_snapshot.py --source iso4217.json` if that file is present; if not, it prints a skip line and leaves `tools/iso4217_snapshot.json` as is. |
 | `make build-wheel` | `python3 -m build --wheel --sdist` in `wrappers/python`. Needs the `build` package (`pip install build`). |
 | `make test` | The root and Python-wrapper pytest suites, `npm test`, `cargo test`, `go test ./...`, and `tools/check_cross_language.sh --probe-list`. It stops at the first failing command, and needs Node, Cargo and Go installed. |
 | `make registry-release` | `python3 tools/gen_registry_release.py`, which rewrites `registry_release.json`. |
@@ -1152,7 +1157,7 @@ It requires bash 4+, git, `gh`, python3 and cargo, runs on Linux only (it uses G
 
 0. **Preflight.** Before anything runs Python (only the `CURRENCY_SOURCE` refusal below comes earlier), the interpreter: `python3` on `PATH` must be the repository's `.venv/bin/python3` (its directory and `sys.prefix`, symlinks resolved; `ISO3166_ALLOW_SYSTEM_PYTHON=1` accepts another one with a `WARN:`), and `pyarrow`, `pandas`, `jsonschema` and `yaml` must import; otherwise the run stops, naming the interpreter or the module. Next, the GitHub CLI must offer `gh attestation verify --signer-workflow` (2.49 or later), which step 6 needs after the tag exists; otherwise a real run stops and a `--dry-run` warns. Then: inside a git repository, tree clean, branch `main`, `HEAD` equal to `origin/main`, CI on `HEAD` complete and green (then one line, never a stop: the conclusion of the latest `scheduled-checks.yml` run on `main`, `WARN:` on a failure, `unavailable` when there is none; Rule 35), a `## [<version>]` section in `CHANGELOG.md`, the tag free locally and on `origin`, `VERSION` different from the target, the heading dated with the release date, today (Rule 34; a `--dry-run` only warns), `CURRENCY_SOURCE` unset (retired: gate line 7 fetches the ISO 4217 source at the vendored tag), and the committed artifacts equal to what the tree generates: every export `--check` runs first (exit 1 is a stale artifact; any other non-zero exit stops the run as `TOOL ERROR: <cmd> (exit N): could not run; nothing was compared`), then the generators run, then `git diff --exit-code` compares the regenerated files with `HEAD` (in `--force` mode this runs at the start of step 2, where `HEAD` is the release commit). The release's entry in `tools/release_claims.json` is checked at gate line 2 (`check_release_claims.py`), not in preflight: that check exits 2 when the entry is missing. A `--check` after regeneration would compare a file with itself, so the gate has none; `tools/check_release_diff.py` checks the bumped, regenerated tree against `HEAD` instead.
 1. **Bump the version sites** (below).
-2. **Regenerate and gate.** Regenerates SQL, CSV, Parquet, aggregated, wrapper copies, the fixture, `WITHDRAWN.md` and `STATE.md`, then runs the gate: 37 checks run in sequence, listed in [Section 13](#13-validation). The first failure stops the release.
+2. **Regenerate and gate.** Regenerates SQL, CSV, Parquet, aggregated, wrapper copies, the fixture, `WITHDRAWN.md`, `STATE.md`, `club_memberships.csv`, `datapackage.json` and `registry_release.json`, then runs the gate: 37 checks run in sequence, listed in [Section 13](#13-validation). The first failure stops the release.
 3. **Commit** `chore: release v<version>`, after checking that staged paths are not all ignored by the workflow's `paths-ignore`.
 4. **Push and wait for CI.** Every workflow run for the release SHA must complete with `success`. `release.sh` polls at a 20s interval for at most 90 iterations (30 minutes), and waits at most 180s for a run to start (`CI_POLL_INTERVAL`, `CI_POLL_MAX` and `CI_START_TIMEOUT` in `scripts/release.sh`). A run that does not start within the 180s start timeout, a failed run, or a poll timeout stops the release before the tag exists.
 5. **Tag** `v<version>` only on green. The tag message is read from the changelog section, checked for a header and body, written with `git tag -a -F ... --cleanup=verbatim`, read back with git and compared with the file; a mismatch or a wrong target deletes the local tag and pushes nothing. Then `git push origin v<version>`.
@@ -1228,9 +1233,10 @@ iso3166/
   README.md                                 # This file (version badge is a version site)
   SECURITY.md                               # How to report a vulnerability; scope; data-integrity mechanisms and their limits
   VERSION                                   # Registry version, source of truth
+  club_memberships.csv                      # The club snapshots in long format: one row per membership range, with the ledger's verdicts (generated)
   constraints.txt                           # pip constraint: pyarrow==26.0.0 (Parquet bytes depend on it)
   datapackage.json                          # Data Package (v2) descriptor: the exports and the JSON, with sizes and SHA-256 (generated; version site 12)
-  registry_release.json                     # Release manifest: 18 artifacts with sizes and SHA-256 digests (generated; version site 11)
+  registry_release.json                     # Release manifest: 19 artifacts with sizes and SHA-256 digests (generated; version site 11)
   registry_release.schema.json              # JSON Schema (draft 2020-12) for registry_release.json
   countries_by_region.parquet               # AGGREGATED: 30 rows, grain (region, subregion)
   iso3166.csv                               # CURATED: CSV, RFC 4180, 26 columns
@@ -1334,6 +1340,7 @@ iso3166/
     test_succession_invariant.py            # One ISO document dates both ends of a succession: withdrawal_date = successor introduced; the generated boundary table
     test_changelog_dates.py                 # A released CHANGELOG heading reads '## [x.y.z] — YYYY-MM-DD' with a real date
     test_check_release_diff.py              # check_release_diff.py allows only version and date changes after a bump
+    test_club_memberships.py                # club_memberships.csv: rows and dates equal the snapshots, verdicts the ledger; --check exits 1 on a changed verdict
     test_club_ranges.py                     # validate.py rejects overlapping, touching and misordered club ranges
     test_release_evidence_unique.py         # release.sh uses per-run temp files; the v1.12.3 report is known incomplete
     test_consumers_json.py                  # consumers.json is well formed and agrees with JOINS.md and README section 22
@@ -1344,7 +1351,7 @@ iso3166/
     test_scheduled_workflow.py              # scheduled-checks.yml: schedule and dispatch only, read-only but escalate (issues), nine checks, the escalate job; release.sh exempts it
     test_scheduled_escalate.py              # scheduled_escalate.py's decision table, and the escalate step run against a fake gh
     test_security_policy.py                 # SECURITY.md: advisory URL, every path it names exists; the List One parser refuses external entities and amplification
-    test_tool_error_not_stale.py            # The seven freshness --check tools exit 2 when nothing was compared; release.sh reports that as TOOL ERROR, never stale
+    test_tool_error_not_stale.py            # The nine freshness --check tools exit 2 when nothing was compared; release.sh reports that as TOOL ERROR, never stale
     test_check_doc_status.py                # check_doc_status.py: past, due-today, missing and malformed recheck dates
     test_check_snapshot_upstream.py         # check_snapshot_freshness.py --check-upstream against a local repository
     test_cross_language_derived_sort.py     # cross_language_derived.py rejects an active_on map whose keys are out of order
@@ -1363,7 +1370,7 @@ iso3166/
     test_registry_release_released_at.py    # released is the data date, released_at the tag date (stamped after the tag, ignored by --check)
     test_registry_release_tagged_null.py    # released_at is null in every tagged tree: releases on different days and the same day; the 95b020a regression
     test_registry_release_schema_check.py   # --check validates registry_release.json against its schema first; one test per mutation class
-    test_gen_registry_release.py            # registry_release.json matches the tree, validates, and lists 18 artifacts with matching SHA-256
+    test_gen_registry_release.py            # registry_release.json matches the tree, validates, and lists 19 artifacts with matching SHA-256
     test_validate_require_schema.py         # validate.py --require-schema exits 2 without jsonschema
     test_validate_snapshot_value.py         # validate.py's snapshot-value layer fails on one wrong value in each of seven fields
     test_verification_report_evidence.py    # The report records every gate command, exit code and the log hash
@@ -1441,6 +1448,7 @@ iso3166/
     export_csv.py                           # Generate the four CSV/TSV files (--check)
     export_parquet.py                       # Generate iso3166.parquet (--check, bytes)
     export_sql.py                           # Generate the four SQL files (--check)
+    gen_club_memberships.py                 # Writes club_memberships.csv from the club snapshots and the evidence ledger (--check)
     gen_consistency_fixture.py              # Regenerate the cross-language fixture (--check)
     gen_iso4217_list_one.py                 # Generate tests/iso4217_list_one.json from SIX's ISO 4217 List One XML (--check)
     gen_iso4217_snapshot.py                 # Generate iso4217_snapshot.json from an ISO 4217 registry file (--check --source PATH, or --check --at-tag: fetch the vendored tag; --check --at-latest: content drift at the latest tag, advisory)
@@ -1587,8 +1595,8 @@ Open an issue before starting a large change; report a vulnerability privately, 
 2. Change the data through its tool (`tools/enrich_*.py`), or change the tool.
 3. Validate; it must exit 0: `python3 tools/validate.py iso3166.json --strict-count --strict-independent`
 4. Regenerate the derived files, in layer order:
-   `python3 tools/export_sql.py && python3 tools/export_csv.py && python3 tools/export_parquet.py && python3 tools/export_aggregated.py && python3 tools/sync_wrappers.py && python3 tools/gen_consistency_fixture.py && python3 tools/gen_withdrawn_doc.py && python3 tools/gen_state_doc.py`
-5. Check for drift: `for t in export_sql export_csv export_parquet export_aggregated sync_wrappers gen_consistency_fixture gen_withdrawn_doc enrich_club_memberships; do python3 tools/$t.py --check || break; done`
+   `python3 tools/export_sql.py && python3 tools/export_csv.py && python3 tools/export_parquet.py && python3 tools/export_aggregated.py && python3 tools/sync_wrappers.py && python3 tools/gen_consistency_fixture.py && python3 tools/gen_withdrawn_doc.py && python3 tools/gen_state_doc.py && python3 tools/gen_club_memberships.py`
+5. Check for drift: `for t in export_sql export_csv export_parquet export_aggregated sync_wrappers gen_consistency_fixture gen_withdrawn_doc gen_club_memberships enrich_club_memberships; do python3 tools/$t.py --check || break; done`
 6. Check the conventions: `python3 tools/check_version_consistency.py && python3 tools/check_mojibake.py && python3 tools/check_docs_match_tree.py && python3 tools/check_doc_status.py && python3 tools/check_state_doc.py --strict`
 7. Run the tests: `python3 -m pytest tests/ -q && python3 -m pytest wrappers/python/tests/ -q`
 8. Run the cross-language check: `bash tools/check_cross_language.sh --probe-list` (needs `node`, `cargo` and `go`).

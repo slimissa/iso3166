@@ -49,6 +49,7 @@ Tools that write committed artifacts.
 | `sync_wrappers.py` | yes | yes | yes |
 | `gen_consistency_fixture.py` | yes | yes | yes |
 | `gen_withdrawn_doc.py` | yes | yes | yes |
+| `gen_club_memberships.py` | yes | yes (`tests/test_club_memberships.py` runs `--check`) | yes (release preflight) |
 | `gen_datapackage.py` | yes | yes (`tests/test_datapackage.py` runs `--check`) | yes (release preflight) |
 | `build_introduced_snapshot.py` | yes | yes | yes |
 | `build_club_snapshots.py` | yes | yes | yes |

@@ -92,6 +92,99 @@
       "type": "table"
     },
     {
+      "bytes": 3781,
+      "description": "The four club snapshots (EU, EEA, euro area, EU customs union) as one row per membership range, with the evidence ledger's verdict on each boundary. Sources and their terms of use: ATTRIBUTION.md.",
+      "dialect": {
+        "delimiter": ",",
+        "doubleQuote": true,
+        "header": true,
+        "lineTerminator": "\n",
+        "quoteChar": "\""
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:4db8175afcaba440d4e775709eca30ce22c29da8c2dca028206808b7b744045b",
+      "mediatype": "text/csv",
+      "name": "club-memberships-csv",
+      "path": "club_memberships.csv",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {
+            "constraints": {
+              "pattern": "^[A-Z]{2}$",
+              "required": true
+            },
+            "description": "ISO 3166-1 alpha-2 code.",
+            "name": "alpha_2",
+            "type": "string"
+          },
+          {
+            "constraints": {
+              "enum": [
+                "eu",
+                "eea",
+                "eurozone",
+                "customs_union"
+              ],
+              "required": true
+            },
+            "description": "eu, eea, eurozone or customs_union.",
+            "name": "club",
+            "type": "string"
+          },
+          {
+            "constraints": {
+              "required": true
+            },
+            "description": "First day of the range (inclusive).",
+            "name": "from",
+            "type": "date"
+          },
+          {
+            "description": "Last day of the range (inclusive); empty while the membership is open.",
+            "name": "to",
+            "type": "date"
+          },
+          {
+            "constraints": {
+              "enum": [
+                "adopted",
+                "conflict",
+                "unconfirmed"
+              ],
+              "required": true
+            },
+            "description": "The evidence ledger's verdict on the from boundary (tools/club_evidence.json).",
+            "name": "from_verdict",
+            "type": "string"
+          },
+          {
+            "constraints": {
+              "enum": [
+                "adopted",
+                "conflict",
+                "unconfirmed"
+              ]
+            },
+            "description": "The evidence ledger's verdict on the to boundary; empty when to is.",
+            "name": "to_verdict",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "alpha_2",
+          "club",
+          "from"
+        ]
+      },
+      "title": "Club membership ranges, one row per range (long format)",
+      "type": "table"
+    },
+    {
       "bytes": 418243,
       "description": "Every entry with every field, and the registry's meta block. Its structure is described by the JSON Schema schema.json in the repository; a Data Package resource's `schema` is a Table Schema, so it is named here rather than referenced. Sources and their terms of use: ATTRIBUTION.md.",
       "encoding": "utf-8",
