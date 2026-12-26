@@ -137,12 +137,12 @@
     "introduced_dated": 205,
     "introduced_null": 47,
     "tests": {
-      "root": 849,
+      "root": 863,
       "python_wrapper": 126,
       "javascript": 113,
       "rust": 43,
       "go": 54,
-      "total": 1185
+      "total": 1199
     },
     "gates": 37,
     "claims": 13
@@ -154,7 +154,7 @@
       "review_by": "2027-03-26",
       "source": "slimissa/iso4217",
       "path": "tools/iso4217_snapshot.json",
-      "sha256": "c2f9f476e8321b0b2fc556965c34ed38f47bb7b6ee5dcf7f3699ee9183ef9fd2"
+      "sha256": "37d65c065c7256502a5180b930fe7f6429668a64bc8d5685d17d3ed66660de83"
     }
   ]
 }

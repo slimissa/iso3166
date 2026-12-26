@@ -6,7 +6,7 @@
   "vendored_from": "https://github.com/slimissa/iso4217/blob/v2.0.0/iso4217.json",
   "source_commit": "3b2135bc51ba6516013f408a0a02bf4746c48430",
   "source_sha256": "434303a6cf6eec1384ff2535f7aa8521735318e201e1097dac5808575d1b977c",
-  "snapshot_sha256": "c2f9f476e8321b0b2fc556965c34ed38f47bb7b6ee5dcf7f3699ee9183ef9fd2",
+  "snapshot_sha256": "37d65c065c7256502a5180b930fe7f6429668a64bc8d5685d17d3ed66660de83",
   "meta": {
     "source": "slimissa/iso4217",
     "source_repo": "slimissa/iso4217",

@@ -12,6 +12,14 @@ ISO 4217 snapshot re-vendored from v2.0.0. `tools/iso4217_snapshot.json` follows
 
 Consumer impact: none to `iso3166.json` or its exports. The vendored snapshot and its meta change; `registry_release.json`'s `vendors` entry and `docs/STATE.md` follow.
 
+The pin moves; the guarantees do not. Since v2.0.0 iso4217's `active` list is all of List One, funds and X-codes included, so `currency_codes` would have accepted XAU, XTS or XXX. The snapshot now keeps each active code's classification, and `tools/validate.py` accepts only `circulating` codes.
+
+### Added
+
+- `classification` in `tools/iso4217_snapshot.json`: every active code mapped to the `classification` of its iso4217 entry (the nine values of iso4217's schema 2.0.0; 154 of the 178 are `circulating`). `tools/gen_iso4217_snapshot.py` writes it and refuses (exit 2) a source active entry without one or with an unknown value; `tools/check_iso4217_snapshot.py` checks that it names exactly the active codes with known values; `--check --at-latest` names a changed classification.
+- `tools/validate.py` layer 4: a `currency_codes` value whose classification is not `circulating` is an error naming the code and its class, and a snapshot without the map is an error. All 153 codes `iso3166.json` uses are `circulating`: no data change.
+- `tests/test_currency_circulating.py`: one mutation per class (XAU `precious_metal`, XTS `testing`, XXX `no_currency`, BOV `fund`) is rejected, by the layer and by the CLI; a missing map fails; the checker refuses a partial, extended or unknown-valued map; the generator refuses a source without classification.
+
 ### Changed
 
 - `tools/iso4217_snapshot.json` and `tools/iso4217_snapshot.meta.json`, written by `tools/revendor_iso4217.py --tag v2.0.0`: `source_version` 2.0.0, `source_commit`, `source_sha256`, `snapshot_sha256`, `vendored_from`, `vendored_at` (the commit's date) and `review_by` (`vendored_at` + 3 months, `tools/cadence.py`); `refresh_cadence` stays `quarterly`. The three code groups, each with the reason iso4217's CHANGELOG 2.0.0 section gives at the tag:
@@ -21,7 +29,7 @@ Consumer impact: none to `iso3166.json` or its exports. The vendored snapshot an
 - The tests that pinned v1.9.7 move to the new pin. The fake upstreams of `tests/test_gen_iso4217_at_tag.py`, `tests/test_gen_iso4217_at_latest.py` and `tests/test_revendor_iso4217.py` now read the vendored tag, its date and the next and older releases from `tools/iso4217_snapshot.meta.json` (`tests/_iso4217_upstream.py`), so the next re-vendor does not break them. The literal pins move (`tests/test_snapshot_meta.py`, `tests/test_gen_registry_release.py`, `tests/test_currency_codes_in_list_one.py`, the anchor of the XCG mutant in `tests/test_xcg_mutants.py`, `tests/test_gen_iso4217_at_tag.py`'s committed pins); the facts they guard do not.
 - README: the snapshot's counts, the re-vendor command, the tree comments and the reverse-edge row name v2.0.0.
 - `tests/test_no_unshipped_versions_in_docs.py` reads `v<source_version>` of the vendored ISO 4217 snapshot, on a line that names ISO 4217, as slimissa/iso4217's release and not this registry's version (the README now names `v2.0.0` of iso4217 on three such lines); a new test shows that the same tag on another line, and any other number on that line, is still refused.
-- Test counts: root suite 848 -> 849, README total 1184 -> 1185.
+- Test counts: root suite 848 -> 863, README total 1184 -> 1199.
 
 ## [1.15.9] — 2026-12-26
 

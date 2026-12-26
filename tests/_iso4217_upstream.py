@@ -59,14 +59,19 @@ def git(cwd: Path, *args: str) -> str:
 def source_from_snapshot(snapshot: dict, extra_active: tuple[str, ...] = ()) -> str:
     """An iso4217.json from which gen_iso4217_snapshot.py makes SNAPSHOT again.
 
-    The generator keeps only the alpha codes and meta.version/meta.updated,
-    so the committed snapshot determines a source that reproduces it.
+    The generator keeps only the alpha codes, each active code's
+    classification and meta.version/meta.updated, so the committed snapshot
+    determines a source that reproduces it. EXTRA_ACTIVE codes are
+    `circulating`.
     """
     meta = snapshot["meta"]
+    cls = dict(snapshot.get("classification") or {})
+    cls.update({c: "circulating" for c in extra_active})
     doc = {
         "meta": {"version": meta["iso4217_version"], "updated": meta["iso4217_updated"]},
         "currencies": {
-            "active": [{"code": c} for c in list(snapshot["active"]) + list(extra_active)],
+            "active": [{"code": c, "classification": cls[c]}
+                       for c in list(snapshot["active"]) + list(extra_active)],
             "withdrawn": [{"code": c} for c in snapshot["withdrawn"]],
         },
     }

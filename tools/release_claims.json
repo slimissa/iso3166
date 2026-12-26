@@ -3104,6 +3104,30 @@
       "contains": "# Snapshot: ISO 4217 codes, v2.0.0"
     },
     {
+      "file": "tools/validate.py",
+      "contains": "currency_codes not circulating in the ISO 4217 snapshot"
+    },
+    {
+      "file": "tools/gen_iso4217_snapshot.py",
+      "contains": "\"classification\": classification,"
+    },
+    {
+      "file": "tools/check_iso4217_snapshot.py",
+      "contains": "def classification_problems(data: dict) -> list[str]:"
+    },
+    {
+      "file": "tools/iso4217_snapshot.json",
+      "contains": "\"XAU\": \"precious_metal\""
+    },
+    {
+      "file": "tests/test_currency_circulating.py",
+      "contains": "(\"XXX\", \"no_currency\"), (\"BOV\", \"fund\")"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "The pin moves; the guarantees do not."
+    },
+    {
       "file": "CHANGELOG.md",
       "contains": "## [1.15.10]"
     }

@@ -25,7 +25,7 @@ not that none exists.
 | `name` | Exchange Calendar | Its `country` value must equal `name` **byte for byte**: no case folding, no Unicode normalization, no trimming. |
 | `region` | ISO 4217 | Read from the vendored snapshot to group currencies by region. The string is used as it is; this registry owns the value. |
 | `subregion` | ISO 4217 | As `region`. In v1.12.4 the allowed values are the 17 M49 subregions in `tools/m49_subregion_snapshot.json`. |
-| `currency_codes` | ISO 4217 | ISO 4217's `check_country_codes.py --membership` compares each country's list with ISO 4217's own country-to-currency entries, against a reviewed allow-list. A `null` list means "no currency recorded" and is treated as empty. The reverse edge: every code here must be an active code in `tools/iso4217_snapshot.json` (validator layer 4). |
+| `currency_codes` | ISO 4217 | ISO 4217's `check_country_codes.py --membership` compares each country's list with ISO 4217's own country-to-currency entries, against a reviewed allow-list. A `null` list means "no currency recorded" and is treated as empty. The reverse edge: every code here must be an active code of `tools/iso4217_snapshot.json` whose classification there is `circulating` (validator layer 4). |
 | `independent` | none recorded | Part of the surface a consumer may read. Nothing in the consumers' code reads it on 2026-11-24. |
 
 ## Rules for every join
