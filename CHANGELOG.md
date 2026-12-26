@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.9] — 2026-12-26
+
 Per-source licensing and attribution, a keepalive for the scheduled workflows, and the club memberships as a long-format file. `ATTRIBUTION.md` gives each source the registry draws on, the columns and files it feeds, its terms page and what that page says, and the attribution it asks for; `datapackage.json` lists the same sources. `scheduled-keepalive.yml` enables every scheduled workflow each month, because GitHub disables the schedules of a public repository after 60 days without activity. `club_memberships.csv` gives one row per club membership range with the evidence ledger's verdict on each boundary.
 
 Consumer impact: none to existing values. New files: ATTRIBUTION.md, club_memberships.csv; datapackage.json gains sources and one resource.
