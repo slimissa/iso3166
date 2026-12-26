@@ -3128,6 +3128,18 @@
       "contains": "The pin moves; the guarantees do not."
     },
     {
+      "file": "tools/consumers.json",
+      "contains": "as read from their public repositories on 2026-12-26."
+    },
+    {
+      "file": "docs/JOINS.md",
+      "contains": "`36d0588`, ISO 10383 `d3e39f9`, Exchange Calendar `02e6120`"
+    },
+    {
+      "file": "docs/JOINS.md",
+      "contains": "- **QLF Sentinel**: on 2026-12-26 (`2e7e547`)"
+    },
+    {
       "file": "CHANGELOG.md",
       "contains": "## [1.15.10]"
     }
