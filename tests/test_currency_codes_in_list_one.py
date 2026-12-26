@@ -124,7 +124,7 @@ def test_cw_and_sx_use_xcg_and_cite_list_one(alpha_2):
 def test_the_iso4217_snapshot_has_xcg_active_and_ang_withdrawn():
     assert "XCG" in SNAPSHOT["active"] and "ANG" not in SNAPSHOT["active"]
     assert "ANG" in SNAPSHOT["withdrawn"]
-    assert SNAPSHOT["meta"]["iso4217_version"] == "1.9.7"
+    assert SNAPSHOT["meta"]["iso4217_version"] == "2.0.0"
 
 
 # --- the generator -----------------------------------------------------------

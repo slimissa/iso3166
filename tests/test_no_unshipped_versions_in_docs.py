@@ -16,7 +16,11 @@ A line fails when it
 
 Registry versions are written with a leading `v`. Bare numbers such as a
 dependency pin (`pyarrow==26.0.0`, expat 2.4.0) are not registry versions and
-are not read.
+are not read. One sibling registry's tag is not this registry's version
+either: `v<source_version>` of the vendored ISO 4217 snapshot
+(tools/iso4217_snapshot.meta.json), on a line that names ISO 4217 ("4217"),
+names slimissa/iso4217's release, so rule 1 does not read it there. Any
+other number on that line, and that number on any other line, is read.
 
 Scanned: every tracked `.md` except records of their own time, which keep the
 numbers they had: CHANGELOG.md, docs/v*-verification.md, tools/archive/, the
@@ -54,9 +58,20 @@ def current_version() -> tuple[int, int, int]:
     return major, minor, patch
 
 
+def vendored_iso4217_tag() -> str:
+    import json
+    meta = json.loads((ROOT / "tools" / "iso4217_snapshot.meta.json").read_text(encoding="utf-8"))
+    return f"v{meta['source_version']}"
+
+
+VENDORED_ISO4217 = vendored_iso4217_tag()
+
+
 def problems(line: str, version: tuple[int, int, int]) -> list[str]:
     found = []
     for m in VERSION_RE.finditer(line):
+        if m.group(0) == VENDORED_ISO4217 and "4217" in line:
+            continue
         major, minor = int(m.group(1)), int(m.group(2))
         if m.group(3) is None:
             if (major, minor) > version[:2]:
@@ -163,3 +178,15 @@ def test_exclusions():
     for p in ("README.md", "docs/SCOPE.md", "docs/decisions/README.md",
               "docs/v1.15.0-notes.md"):
         assert not EXCLUDED.match(p), p
+
+
+def test_the_vendored_iso4217_tag_is_not_read_as_this_registrys_version():
+    """Exempt only on a line naming ISO 4217, and only the vendored tag itself."""
+    version = current_version()
+    above = tuple(int(x) for x in VENDORED_ISO4217[1:].split("."))
+    tag = VENDORED_ISO4217
+    assert problems(f"# Snapshot: ISO 4217 codes, {tag}", version) == []
+    if above > version:
+        assert problems(f"geography ships in {tag}", version) != [], "the same tag elsewhere is read"
+    major = version[0] + 1
+    assert problems(f"ISO 4217 snapshot {tag}; this registry v{major}.1.0", version) != []

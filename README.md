@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1184 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1185 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.9 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -681,7 +681,7 @@ The file carries no `iso3166.*` footer metadata, and is not a version site.
 
 One more committed table sits outside the registry's grain: the list of ISO 4217 codes that `currency_codes` is checked against. It is a copy of a release of the sibling registry [`slimissa/iso4217`](https://github.com/slimissa/iso4217), not a live dependency.
 
-**What it holds and who reads it.** [`tools/iso4217_snapshot.json`](./tools/iso4217_snapshot.json) has two sorted code lists, `active` (164 codes) and `withdrawn` (138), and an embedded `meta` with the counts, the source (`source`, `source_repo`, `source_version`, `iso4217_version`, `iso4217_updated`) and the review date (`review_by`, `refresh_cadence`). `tools/validate.py` layer 4 fails when a `currency_codes` value is not in `active`; layer 5 and `tools/enrich_field.py --field currency_codes --check` read the same file. `tools/check_iso4217_snapshot.py` checks that it parses, has no duplicate code and agrees with its own counts.
+**What it holds and who reads it.** [`tools/iso4217_snapshot.json`](./tools/iso4217_snapshot.json) has two sorted code lists, `active` (178 codes) and `withdrawn` (129), and an embedded `meta` with the counts, the source (`source`, `source_repo`, `source_version`, `iso4217_version`, `iso4217_updated`) and the review date (`review_by`, `refresh_cadence`). `tools/validate.py` layer 4 fails when a `currency_codes` value is not in `active`; layer 5 and `tools/enrich_field.py --field currency_codes --check` read the same file. `tools/check_iso4217_snapshot.py` checks that it parses, has no duplicate code and agrees with its own counts.
 
 **The meta sibling.** [`tools/iso4217_snapshot.meta.json`](./tools/iso4217_snapshot.meta.json) records where the copy came from, in two places. Its `meta` object is the shared vendoring contract (CC-2): `source`, `source_repo`, `source_version`, `vendored_at`, `review_by` and `refresh_cadence`, equal to the same keys in the snapshot's embedded `meta`. The top level repeats `source`, `source_version` and `vendored_at`, adds `vendored_from` (the blob URL at the tag), and holds the three pins, which exist only there: `source_commit`, the commit the tag `v<source_version>` peels to, `source_sha256`, the SHA-256 of iso4217.json at that commit, and `snapshot_sha256`, the SHA-256 of the committed `tools/iso4217_snapshot.json` (`tools/revendor_iso4217.py` writes it). `tests/test_snapshot_meta.py` checks the keys, the agreement of the two copies and the cadence rule.
 
@@ -716,7 +716,7 @@ python3 tools/check_snapshot_freshness.py
 python3 tools/gen_iso4217_snapshot.py --check --at-tag
 python3 tools/gen_iso4217_snapshot.py --check --at-latest
 python3 tools/check_list_one_upstream.py
-python3 tools/revendor_iso4217.py --tag v1.9.7 --today 2026-11-29
+python3 tools/revendor_iso4217.py --tag v2.0.0 --today 2026-12-26
 ```
 
 ---
@@ -1032,7 +1032,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (848 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (849 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1047,12 +1047,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 848 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 849 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1184** |
+| **Total** | | **1185** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1388,7 +1388,7 @@ iso3166/
     _iso4217_upstream.py                    # Test helper: a local bare upstream holding iso4217.json at a tag, and a scratch root
     test_gen_iso4217_at_tag.py              # gen_iso4217_snapshot.py --check --at-tag: fetch, pins, exit 2 when unreachable; CURRENCY_SOURCE refused
     test_gen_iso4217_at_latest.py           # gen_iso4217_snapshot.py --check --at-latest: latest stable tag, content diff, exit 0/1/2, never writes
-    test_revendor_iso4217.py                # revendor_iso4217.py: v1.9.7 again changes only the pins; a new tag rewrites every vendoring key
+    test_revendor_iso4217.py                # revendor_iso4217.py: the vendored tag again changes only the pins; a new tag rewrites every vendoring key
     iso4217_list_one.meta.json              # Review date of the List One fixture (quarterly; read by check_snapshot_freshness.py)
     test_list_one_meta.py                   # The List One meta file: values, review_by rule, and the freshness check's three states
     test_release_date_rule.py               # Rule 34: the released heading carries the release date; preflight stops or warns
@@ -1460,7 +1460,7 @@ iso3166/
     introduced_snapshot.meta.json           # Vendoring metadata and review_by
     introduced_evidence.json                # Evidence ledger for `introduced`: class, document, verdict per code (ADR introduced-evidence.md)
     iso3166_cli.py                          # The repo CLI (26 subcommands)
-    iso4217_snapshot.json                   # Snapshot: ISO 4217 codes, v1.9.7
+    iso4217_snapshot.json                   # Snapshot: ISO 4217 codes, v2.0.0
     iso4217_snapshot.meta.json              # Vendoring metadata (Sentinel CC-2): source, vendored_at, quarterly review_by
     schemas/                                # Vendored Data Package 2.0 profiles (JSON Schema draft-07, Unlicense), byte for byte from the spec's repository
       datapackage-2.0.json                  # The package profile; datapackage.json validates against it (tests/test_datapackage_profile.py)
@@ -1687,7 +1687,7 @@ ISO 3166 is a root of the join graph: other registries reference `alpha_2`. This
 | [Asset Identifiers](https://github.com/slimissa/asset-identifiers) | Already has `instruments[].country` in its schema (a pattern check, `^[A-Z]{2}$`); not yet vendored | None in this tree |
 | [LAS_Shell](https://github.com/slimissa/Las_shell) | Reads country codes for market status and prompt display | None in this tree |
 | Tempus (repo not publicly reachable at 2026-11-04) | Planned compile-time `Country<ISO3166>` validation | None in this tree |
-| ISO 4217 (reverse edge) | This registry's `currency_codes` must resolve in an ISO 4217 snapshot | `tools/iso4217_snapshot.json` (v1.9.7, `review_by` 2027-02-28, quarterly; vendoring metadata in `tools/iso4217_snapshot.meta.json`), checked by validator layer 4 and `check_iso4217_snapshot.py` |
+| ISO 4217 (reverse edge) | This registry's `currency_codes` must resolve in an ISO 4217 snapshot | `tools/iso4217_snapshot.json` (v2.0.0, `review_by` 2027-03-26, quarterly; vendoring metadata in `tools/iso4217_snapshot.meta.json`), checked by validator layer 4 and `check_iso4217_snapshot.py` |
 
 No external adopter is recorded. *Using this registry in your project? Open a pull request to add a row.*
 

@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+ISO 4217 snapshot re-vendored from v2.0.0. `tools/iso4217_snapshot.json` follows slimissa/iso4217 v2.0.0 (tag `v2.0.0`, commit `3b2135bc51ba6516013f408a0a02bf4746c48430`, `iso4217.json` sha256 `434303a6…b977c`), a breaking release of the source: 178 active codes (was 164) and 129 withdrawn (was 138). No `iso3166.json` value changes: no `currency_codes` value uses an added or a removed code.
+
+Consumer impact: none to `iso3166.json` or its exports. The vendored snapshot and its meta change; `registry_release.json`'s `vendors` entry and `docs/STATE.md` follow.
+
+### Changed
+
+- `tools/iso4217_snapshot.json` and `tools/iso4217_snapshot.meta.json`, written by `tools/revendor_iso4217.py --tag v2.0.0`: `source_version` 2.0.0, `source_commit`, `source_sha256`, `snapshot_sha256`, `vendored_from`, `vendored_at` (the commit's date) and `review_by` (`vendored_at` + 3 months, `tools/cadence.py`); `refresh_cadence` stays `quarterly`. The three code groups, each with the reason iso4217's CHANGELOG 2.0.0 section gives at the tag:
+  - **active + XAD, XAG, XAU, XBA, XBB, XBC, XBD, XDR, XPD, XPT, XSU, XTS, XUA, XXX** (14). iso4217: "The 14 X-codes of List One are active ISO codes"; `currencies.active` is "exactly List One". Its classification values for them come from "ADR 0003 Amendment 1, Accepted 2026-12-25".
+  - **withdrawn + AYM** (1). iso4217: "**AYM is added** to `currencies.withdrawn`", "from List Three".
+  - **withdrawn − ADF, ARL, ARM, MCF, MKN, SML, VAL, YUG, YUO, YUR** (10). iso4217: "Six codes that ISO never listed leave `currencies.withdrawn` for the new top-level `historical_non_iso` list" (ARL, ARM, MCF, MKN, YUR, and the synthetic MXN_OLD, which this snapshot never kept), and "**Five codes are removed**: ADF, SML, VAL, YUG, YUO", for "no source for its existence".
+- The tests that pinned v1.9.7 move to the new pin. The fake upstreams of `tests/test_gen_iso4217_at_tag.py`, `tests/test_gen_iso4217_at_latest.py` and `tests/test_revendor_iso4217.py` now read the vendored tag, its date and the next and older releases from `tools/iso4217_snapshot.meta.json` (`tests/_iso4217_upstream.py`), so the next re-vendor does not break them. The literal pins move (`tests/test_snapshot_meta.py`, `tests/test_gen_registry_release.py`, `tests/test_currency_codes_in_list_one.py`, the anchor of the XCG mutant in `tests/test_xcg_mutants.py`, `tests/test_gen_iso4217_at_tag.py`'s committed pins); the facts they guard do not.
+- README: the snapshot's counts, the re-vendor command, the tree comments and the reverse-edge row name v2.0.0.
+- `tests/test_no_unshipped_versions_in_docs.py` reads `v<source_version>` of the vendored ISO 4217 snapshot, on a line that names ISO 4217, as slimissa/iso4217's release and not this registry's version (the README now names `v2.0.0` of iso4217 on three such lines); a new test shows that the same tag on another line, and any other number on that line, is still refused.
+- Test counts: root suite 848 -> 849, README total 1184 -> 1185.
+
 ## [1.15.9] — 2026-12-26
 
 Per-source licensing and attribution, a keepalive for the scheduled workflows, and the club memberships as a long-format file. `ATTRIBUTION.md` gives each source the registry draws on, the columns and files it feeds, its terms page and what that page says, and the attribution it asks for; `datapackage.json` lists the same sources. `scheduled-keepalive.yml` enables every scheduled workflow each month, because GitHub disables the schedules of a public repository after 60 days without activity. `club_memberships.csv` gives one row per club membership range with the evidence ledger's verdict on each boundary.
