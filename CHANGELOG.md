@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.10] — 2026-12-27
+
 ISO 4217 snapshot re-vendored from v2.0.0. `tools/iso4217_snapshot.json` follows slimissa/iso4217 v2.0.0 (tag `v2.0.0`, commit `3b2135bc51ba6516013f408a0a02bf4746c48430`, `iso4217.json` sha256 `434303a6…b977c`), a breaking release of the source: 178 active codes (was 164) and 129 withdrawn (was 138). No `iso3166.json` value changes: no `currency_codes` value uses an added or a removed code.
 
 Consumer impact: none to `iso3166.json` or its exports. The vendored snapshot and its meta change; `registry_release.json`'s `vendors` entry and `docs/STATE.md` follow.
