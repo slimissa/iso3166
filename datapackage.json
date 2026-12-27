@@ -185,21 +185,21 @@
       "type": "table"
     },
     {
-      "bytes": 418243,
+      "bytes": 418244,
       "description": "Every entry with every field, and the registry's meta block. Its structure is described by the JSON Schema schema.json in the repository; a Data Package resource's `schema` is a Table Schema, so it is named here rather than referenced. Sources and their terms of use: ATTRIBUTION.md.",
       "encoding": "utf-8",
       "format": "json",
-      "hash": "sha256:70a09c883f8ccdf5e3f0fa54c8596ba5411330e9c7c50659801fdad3437b98f4",
+      "hash": "sha256:a80c95eb57cdf98dd604aa4ffb3191b20a059b3f752780d242934ece3878e433",
       "mediatype": "application/json",
       "name": "iso3166-json",
       "path": "iso3166.json",
       "title": "The registry (source of truth)"
     },
     {
-      "bytes": 44754,
+      "bytes": 44755,
       "description": "The registry rows as Apache Parquet; the schema is in the file's footer. Sources and their terms of use: ATTRIBUTION.md.",
       "format": "parquet",
-      "hash": "sha256:ef1f257c85944a118f4a222f41011a402ebeaec3a46e07a880a36d730174b261",
+      "hash": "sha256:9aa601c560283b89a44c48f74bd503f82183b8c5928413484e9df5d405613f0d",
       "name": "iso3166-parquet",
       "path": "iso3166.parquet",
       "title": "Registry rows, Parquet"
@@ -265,5 +265,5 @@
     }
   ],
   "title": "ISO 3166 country registry",
-  "version": "1.15.9"
+  "version": "1.15.10"
 }
