@@ -11,20 +11,20 @@ from pathlib import Path
 
 import pytest
 
-from _iso4217_upstream import (META, ROOT, committed_snapshot, edit_json, make_root,
-                               make_upstream, move_tag, pin, run_tool, sha256_text,
-                               source_from_snapshot, tag_commit)
+from _iso4217_upstream import (META, OLDER_TAG, ROOT, VENDORED_TAG, committed_snapshot,
+                               edit_json, make_root, make_upstream, move_tag, pin, run_tool,
+                               sha256_text, source_from_snapshot, tag_commit)
 
 TOOL = "gen_iso4217_snapshot.py"
 
 
-def _upstream(tmp_path, extra_active=(), tags=("v1.9.7",), files=None, root=None):
+def _upstream(tmp_path, extra_active=(), tags=(VENDORED_TAG,), files=None, root=None):
     """A local upstream; when ROOT is given, pin its meta to the upstream's tag."""
     if files is None:
         files = {"iso4217.json": source_from_snapshot(committed_snapshot(), extra_active)}
     up = make_upstream(tmp_path, files, tags)
     if root is not None:
-        pin(root, tag_commit(up, "v1.9.7"), sha256_text(files.get("iso4217.json", "")))
+        pin(root, tag_commit(up, VENDORED_TAG), sha256_text(files.get("iso4217.json", "")))
     return up
 
 
@@ -33,7 +33,7 @@ def test_the_snapshot_matches_its_source_at_the_tag(tmp_path):
     up = _upstream(tmp_path, root=root)
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=up)
     assert r.returncode == 0, r.stdout + r.stderr
-    assert f"source: {up} at v1.9.7" in r.stdout
+    assert f"source: {up} at {VENDORED_TAG}" in r.stdout
     assert "OK" in r.stdout
 
 
@@ -50,23 +50,23 @@ def test_an_unreachable_upstream_exits_2_naming_url_and_tag(tmp_path):
     missing = tmp_path / "no-such-upstream.git"
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=missing)
     assert r.returncode == 2, r.stdout + r.stderr
-    assert str(missing) in r.stderr and "v1.9.7" in r.stderr
+    assert str(missing) in r.stderr and VENDORED_TAG in r.stderr
 
 
 def test_a_missing_tag_exits_2_naming_url_and_tag(tmp_path):
-    root, up = make_root(tmp_path), _upstream(tmp_path, tags=("v1.9.6",))
+    root, up = make_root(tmp_path), _upstream(tmp_path, tags=(OLDER_TAG,))
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=up)
     assert r.returncode == 2, r.stdout + r.stderr
-    assert str(up) in r.stderr and "v1.9.7" in r.stderr
+    assert str(up) in r.stderr and VENDORED_TAG in r.stderr
 
 
 def test_a_branch_with_the_tag_name_is_not_a_tag(tmp_path):
     root = make_root(tmp_path)
     up = _upstream(tmp_path, tags=())
-    subprocess.run(["git", "branch", "v1.9.7", "main"], cwd=up, check=True)
+    subprocess.run(["git", "branch", VENDORED_TAG, "main"], cwd=up, check=True)
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=up)
     assert r.returncode == 2, r.stdout + r.stderr
-    assert "v1.9.7 is not a tag" in r.stderr
+    assert f"{VENDORED_TAG} is not a tag" in r.stderr
 
 
 def test_a_tag_without_iso4217_json_exits_2(tmp_path):
@@ -74,7 +74,7 @@ def test_a_tag_without_iso4217_json_exits_2(tmp_path):
     up = _upstream(tmp_path, files={"README.md": "no registry here\n"})
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=up)
     assert r.returncode == 2, r.stdout + r.stderr
-    assert str(up) in r.stderr and "v1.9.7" in r.stderr and "iso4217.json" in r.stderr
+    assert str(up) in r.stderr and VENDORED_TAG in r.stderr and "iso4217.json" in r.stderr
 
 
 def test_the_temporary_clone_is_removed(tmp_path):
@@ -134,11 +134,11 @@ def test_release_sh_refuses_currency_source_in_preflight(tmp_path):
 def test_a_moved_tag_fails_before_the_content_is_compared(tmp_path):
     root = make_root(tmp_path)
     up = _upstream(tmp_path, root=root)
-    pinned = tag_commit(up, "v1.9.7")
-    moved = move_tag(up, "v1.9.7", tmp_path)
+    pinned = tag_commit(up, VENDORED_TAG)
+    moved = move_tag(up, VENDORED_TAG, tmp_path)
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=up)
     assert r.returncode == 1, r.stdout + r.stderr
-    assert f"tag v1.9.7 moved: expected {pinned}, got {moved}" in r.stderr
+    assert f"tag {VENDORED_TAG} moved: expected {pinned}, got {moved}" in r.stderr
     assert "STALE" not in r.stderr and "OK" not in r.stdout
 
 
@@ -147,18 +147,18 @@ def test_a_hand_edited_source_fails_even_when_the_codes_match(tmp_path):
     root = make_root(tmp_path)
     good = source_from_snapshot(committed_snapshot())
     up = make_upstream(tmp_path, {"iso4217.json": good + "\n"})
-    pin(root, tag_commit(up, "v1.9.7"), sha256_text(good))
+    pin(root, tag_commit(up, VENDORED_TAG), sha256_text(good))
     r = run_tool(root, TOOL, "--check", "--at-tag", upstream=up)
     assert r.returncode == 1, r.stdout + r.stderr
     assert f"expected {sha256_text(good)} (source_sha256" in r.stderr
     assert sha256_text(good + "\n") in r.stderr
 
 
-def test_the_committed_pins_name_iso4217_v1_9_7():
+def test_the_committed_pins_name_iso4217_v2_0_0():
     doc = __import__("json").loads((ROOT / "tools" / META).read_text(encoding="utf-8"))
     assert (doc["source_version"], doc["source_commit"], doc["source_sha256"]) == (
-        "1.9.7", "4a13606ec055a88a48a11acf39628bb3794017dd",
-        "3834be76a94c361cdee22eaf20283ea47deefa8440dfa96c5642475e9ce27a69")
+        "2.0.0", "3b2135bc51ba6516013f408a0a02bf4746c48430",
+        "434303a6cf6eec1384ff2535f7aa8521735318e201e1097dac5808575d1b977c")
     assert "source_commit" not in doc["meta"] and "source_sha256" not in doc["meta"]
 
 

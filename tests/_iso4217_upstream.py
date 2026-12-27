@@ -22,6 +22,33 @@ SNAPSHOT = "iso4217_snapshot.json"
 META = "iso4217_snapshot.meta.json"
 
 
+def _version_tuple(v: str) -> tuple[int, int, int]:
+    major, minor, patch = (int(x) for x in v.split("."))
+    return major, minor, patch
+
+
+# The vendored release, read from the committed sibling meta, so that the next
+# re-vendor moves these tests with it instead of breaking them on a literal.
+VENDORED_META = json.loads((TOOLS / META).read_text(encoding="utf-8"))
+VENDORED_VERSION = VENDORED_META["source_version"]
+VENDORED_TAG = f"v{VENDORED_VERSION}"
+VENDORED_AT = VENDORED_META["vendored_at"]
+REVIEW_BY = VENDORED_META["meta"]["review_by"]
+_MA, _MI, _PA = _version_tuple(VENDORED_VERSION)
+NEXT_VERSION = f"{_MA}.{_MI}.{_PA + 1}"           # a newer release than the vendored one
+NEXT_TAG = f"v{NEXT_VERSION}"
+NEXT_MINOR_VERSION = f"{_MA}.{_MI + 1}.0"       # a newer minor release
+NEXT_MINOR_TAG = f"v{NEXT_MINOR_VERSION}"
+NEXT_MAJOR_TAG = f"v{_MA + 1}.0.0"                # its pre-releases are never "latest"
+if _PA > 0:                                        # an older release than the vendored one
+    OLDER_VERSION = f"{_MA}.{_MI}.{_PA - 1}"
+elif _MI > 0:
+    OLDER_VERSION = f"{_MA}.{_MI - 1}.99"
+else:
+    OLDER_VERSION = f"{_MA - 1}.99.99"
+OLDER_TAG = f"v{OLDER_VERSION}"
+
+
 def git(cwd: Path, *args: str) -> str:
     p = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t",
                         "-c", "advice.detachedHead=false", *args],
@@ -32,14 +59,19 @@ def git(cwd: Path, *args: str) -> str:
 def source_from_snapshot(snapshot: dict, extra_active: tuple[str, ...] = ()) -> str:
     """An iso4217.json from which gen_iso4217_snapshot.py makes SNAPSHOT again.
 
-    The generator keeps only the alpha codes and meta.version/meta.updated,
-    so the committed snapshot determines a source that reproduces it.
+    The generator keeps only the alpha codes, each active code's
+    classification and meta.version/meta.updated, so the committed snapshot
+    determines a source that reproduces it. EXTRA_ACTIVE codes are
+    `circulating`.
     """
     meta = snapshot["meta"]
+    cls = dict(snapshot.get("classification") or {})
+    cls.update({c: "circulating" for c in extra_active})
     doc = {
         "meta": {"version": meta["iso4217_version"], "updated": meta["iso4217_updated"]},
         "currencies": {
-            "active": [{"code": c} for c in list(snapshot["active"]) + list(extra_active)],
+            "active": [{"code": c, "classification": cls[c]}
+                       for c in list(snapshot["active"]) + list(extra_active)],
             "withdrawn": [{"code": c} for c in snapshot["withdrawn"]],
         },
     }
@@ -50,7 +82,7 @@ def committed_snapshot() -> dict:
     return json.loads((TOOLS / SNAPSHOT).read_text(encoding="utf-8"))
 
 
-def make_upstream(tmp: Path, files: dict[str, str], tags: tuple[str, ...] = ("v1.9.7",),
+def make_upstream(tmp: Path, files: dict[str, str], tags: tuple[str, ...] = (VENDORED_TAG,),
                   name: str = "upstream") -> Path:
     """A bare repository whose single commit holds FILES, tagged with TAGS."""
     work = tmp / f"{name}-work"

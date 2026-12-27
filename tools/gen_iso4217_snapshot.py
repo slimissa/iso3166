@@ -5,9 +5,18 @@ tools/gen_iso4217_snapshot.py
 Generate tools/iso4217_snapshot.json from an ISO 4217 registry file.
 
 The snapshot is a minimal, committed extract of the ISO 4217 registry:
-just the alpha currency codes, so that this repository can validate
-currency_codes references without a runtime dependency on the sibling
-registry.
+the alpha currency codes, and for each active code its classification, so
+that this repository can validate currency_codes references without a
+runtime dependency on the sibling registry.
+
+`classification` maps every active code to the source entry's
+`classification` (CLASSIFICATIONS, the enum of slimissa/iso4217's schema
+2.0.0). tools/validate.py layer 4 accepts a currency_codes value only when
+it is `circulating` there; tools/check_iso4217_snapshot.py checks that the
+map covers exactly the active codes with known values. A source active entry
+without a classification, or with a value outside CLASSIFICATIONS, is an
+error (exit 2): the snapshot is not written, so the guarantee cannot be
+lost silently.
 
 Refresh procedure, on every ISO 4217 release: tools/revendor_iso4217.py
 
@@ -122,6 +131,11 @@ GIT_TIMEOUT = 300
 # currencies. The snapshot answers "could this be a currency
 # code?", so it keeps only real codes.
 CODE_RE = re.compile(r"^[A-Z]{3}$")
+
+
+# slimissa/iso4217 schema 2.0.0, definitions.activeCurrency.properties.classification.
+CLASSIFICATIONS = ("circulating", "fund", "settlement", "indexation", "precious_metal",
+                   "supranational_unit", "bond_market_unit", "testing", "no_currency")
 
 
 class FatalError(SystemExit):
@@ -254,6 +268,27 @@ def _read_existing_meta() -> tuple[str | None, str | None]:
     return meta.get("review_by"), meta.get("refresh_cadence")
 
 
+def _extract_classification(source: dict[str, Any], active: list[str]) -> dict[str, str]:
+    """{code: classification} for every ACTIVE code, from the source's active entries."""
+    currencies = source.get("currencies", {})
+    entries = currencies.get("active", []) if isinstance(currencies, dict) else [
+        e for e in (currencies if isinstance(currencies, list) else [])
+        if e.get("status") != "withdrawn"]
+    found: dict[str, str] = {}
+    for entry in entries:
+        code = entry.get("code") or entry.get("alpha_3")
+        if code in active:
+            found[code] = entry.get("classification")
+    missing = sorted(c for c in active if not found.get(c))
+    if missing:
+        raise FatalError(f"active codes without a classification in the source: "
+                         f"{', '.join(missing)}")
+    bad = sorted(f"{c} ({v!r})" for c, v in found.items() if v not in CLASSIFICATIONS)
+    if bad:
+        raise FatalError(f"classification outside {list(CLASSIFICATIONS)}: {', '.join(bad)}")
+    return {c: found[c] for c in active}
+
+
 def _extract_codes(source: dict[str, Any]) -> tuple[list[str], list[str]]:
     """Return (active_codes, withdrawn_codes) from a parsed source.
 
@@ -306,14 +341,16 @@ def build_snapshot(source_path: Path) -> dict[str, Any]:
             f"Check the file's shape."
         )
 
+    classification = _extract_classification(source, active)
     review_by, refresh_cadence = _read_existing_meta()
 
     return {
         "_comment": (
             "Minimal extract of the ISO 4217 registry: alpha currency "
-            "codes only. Used by tools/validate.py to check that any "
-            "currency_codes reference resolves. Regenerate with "
-            "tools/gen_iso4217_snapshot.py on every ISO 4217 release."
+            "codes, and the classification of each active code. Used by "
+            "tools/validate.py to check that any currency_codes reference "
+            "resolves to a circulating code. Regenerate with "
+            "tools/revendor_iso4217.py on every ISO 4217 release."
         ),
         "meta": {
             # No `generated` field: --check compares the whole file, so a
@@ -334,6 +371,7 @@ def build_snapshot(source_path: Path) -> dict[str, Any]:
             "refresh_cadence": refresh_cadence or "quarterly",
         },
         "active": active,
+        "classification": classification,
         "withdrawn": withdrawn,
     }
 
@@ -367,8 +405,13 @@ def content_diff(committed: dict[str, Any], latest: dict[str, Any]) -> list[str]
             continue
         if old_meta.get(key) != new_meta.get(key):
             lines.append(f"  meta.{key}: {old_meta.get(key)!r} -> {new_meta.get(key)!r}")
+    old_cls, new_cls = committed.get("classification") or {}, latest.get("classification") or {}
+    changed = sorted(c for c in set(old_cls) & set(new_cls) if old_cls[c] != new_cls[c])
+    if changed:
+        lines.append("  classification: " + ", ".join(
+            f"{c} {old_cls[c]} -> {new_cls[c]}" for c in changed))
     for key in sorted(set(committed) | set(latest)):
-        if key in ("active", "withdrawn", "meta"):
+        if key in ("active", "withdrawn", "meta", "classification"):
             continue
         if committed.get(key) != latest.get(key):
             lines.append(f"  {key}: differs")

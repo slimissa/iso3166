@@ -3077,5 +3077,71 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.9]"
     }
+  ],
+  "1.15.10": [
+    {
+      "file": "tools/iso4217_snapshot.meta.json",
+      "contains": "\"source_commit\": \"3b2135bc51ba6516013f408a0a02bf4746c48430\""
+    },
+    {
+      "file": "tools/iso4217_snapshot.meta.json",
+      "contains": "\"source_sha256\": \"434303a6cf6eec1384ff2535f7aa8521735318e201e1097dac5808575d1b977c\""
+    },
+    {
+      "file": "tools/iso4217_snapshot.json",
+      "contains": "\"count_active\": 178"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "ISO 4217 snapshot re-vendored from v2.0.0."
+    },
+    {
+      "file": "tests/_iso4217_upstream.py",
+      "contains": "VENDORED_TAG = f\"v{VENDORED_VERSION}\""
+    },
+    {
+      "file": "README.md",
+      "contains": "# Snapshot: ISO 4217 codes, v2.0.0"
+    },
+    {
+      "file": "tools/validate.py",
+      "contains": "currency_codes not circulating in the ISO 4217 snapshot"
+    },
+    {
+      "file": "tools/gen_iso4217_snapshot.py",
+      "contains": "\"classification\": classification,"
+    },
+    {
+      "file": "tools/check_iso4217_snapshot.py",
+      "contains": "def classification_problems(data: dict) -> list[str]:"
+    },
+    {
+      "file": "tools/iso4217_snapshot.json",
+      "contains": "\"XAU\": \"precious_metal\""
+    },
+    {
+      "file": "tests/test_currency_circulating.py",
+      "contains": "(\"XXX\", \"no_currency\"), (\"BOV\", \"fund\")"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "The pin moves; the guarantees do not."
+    },
+    {
+      "file": "tools/consumers.json",
+      "contains": "as read from their public repositories on 2026-12-26."
+    },
+    {
+      "file": "docs/JOINS.md",
+      "contains": "`36d0588`, ISO 10383 `d3e39f9`, Exchange Calendar `02e6120`"
+    },
+    {
+      "file": "docs/JOINS.md",
+      "contains": "- **QLF Sentinel**: on 2026-12-26 (`2e7e547`)"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.10]"
+    }
   ]
 }
