@@ -174,10 +174,9 @@ Any discrepancy between sources is recorded here, with the resolution.
 ## Snapshot policy
 
 `tools/iso4217_snapshot.json` is a committed extract of the ISO 4217
-registry: the alpha currency codes, and the classification of each
-active code. It exists so that the cross-reference validation layer can
-check `currency_codes` references, present and `circulating`, without a
-runtime dependency on the sibling repository.
+registry: alpha currency codes only. It exists so that the
+cross-reference validation layer can check `currency_codes`
+references without a runtime dependency on the sibling repository.
 
 As of v1.0.1, `tools/validate.py` treats a missing snapshot as a FAIL
 rather than a WARN. The `--allow-missing-snapshot` flag restores the

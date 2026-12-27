@@ -117,7 +117,7 @@ def test_iso4217_sibling_meta_satisfies_cc2_and_the_cadence_rule():
 def test_iso4217_sibling_meta_values():
     meta = json.loads((TOOLS / META).read_text(encoding="utf-8"))["meta"]
     assert (meta["refresh_cadence"], meta["vendored_at"], meta["review_by"]) == \
-        ("quarterly", "2026-12-26", "2027-03-26")
+        ("quarterly", "2026-11-29", "2027-02-28")
 
 
 ALL_META = sorted(p.name for p in TOOLS.glob("*.meta.json"))
@@ -177,12 +177,6 @@ def test_unbroken_copy_passes(tmp_path):
     assert problems(*_copy(tmp_path)) == []
 
 
-# The committed dates the messages below quote, read from the meta file so a
-# re-vendor moves them (the pin is test_iso4217_sibling_meta_values above).
-_VA = json.loads((TOOLS / META).read_text(encoding="utf-8"))["meta"]["vendored_at"]
-_RB = json.loads((TOOLS / META).read_text(encoding="utf-8"))["meta"]["review_by"]
-
-
 @pytest.mark.parametrize("target, change, expect", [
     ("meta", lambda d: d.pop("meta"), "no meta object"),
     ("meta", lambda d: d["meta"].pop("vendored_at"), "meta lacks vendored_at"),
@@ -190,10 +184,10 @@ _RB = json.loads((TOOLS / META).read_text(encoding="utf-8"))["meta"]["review_by"
     ("meta", lambda d: d["meta"].update(source_version="1.9"), "meta.source_version is not SemVer"),
     ("meta", lambda d: d["meta"].update(review_by="2027-02-30"), "meta.review_by is not a YYYY-MM-DD date"),
     ("meta", lambda d: d["meta"].update(refresh_cadence="annual"), "not in ['monthly', 'quarterly', 'yearly']"),
-    ("meta", lambda d: d["meta"].update(review_by="2027-10-25"), f"!= vendored_at + 1 quarterly period ({_RB})"),
-    ("meta", lambda d: d.update(vendored_at="2026-11-20"), f"vendored_at: top level '2026-11-20' != meta '{_VA}'"),
+    ("meta", lambda d: d["meta"].update(review_by="2027-10-25"), "!= vendored_at + 1 quarterly period (2027-02-28)"),
+    ("meta", lambda d: d.update(vendored_at="2026-11-20"), "vendored_at: top level '2026-11-20' != meta '2026-11-29'"),
     ("snapshot", lambda d: d["meta"].update(review_by="2027-10-25"),
-     f"review_by: sibling meta '{_RB}' != embedded meta '2027-10-25'"),
+     "review_by: sibling meta '2027-02-28' != embedded meta '2027-10-25'"),
     ("snapshot", lambda d: d["meta"].update(iso4217_version="1.9.4"),
      "!= embedded iso4217_version '1.9.4'"),
     ("meta", lambda d: d.pop("source_commit"), "source_commit is missing at the top level"),

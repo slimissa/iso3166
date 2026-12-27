@@ -9,8 +9,7 @@ Layers, in order:
   1. schema           JSON Schema draft-07 validation against schema.json
   2. integrity        Format patterns, no empties, calendar-valid dates
   3. business         Uniqueness, status consistency, withdrawal rules
-  4. cross-reference  currency_codes vs. ISO 4217 snapshot (present in
-                      `active` and `circulating` in its classification); borders and
+  4. cross-reference  currency_codes vs. ISO 4217 snapshot; borders and
                       replaced_by vs. active alpha-2 codes
   5. snapshot-value   Every value of the seven snapshot-backed fields
                       (currency_codes, calling_codes, tlds, languages,
@@ -618,24 +617,8 @@ def layer_cross_reference(
             unknown = sorted(currency_codes - known)
             if unknown:
                 r.error(f"currency_codes not in ISO 4217 snapshot: {unknown}")
-            # A currency_codes value must be a circulating currency: since
-            # slimissa/iso4217 v2.0.0 `active` also holds funds, units, metals
-            # and XTS/XXX, told apart by the snapshot's `classification` map.
-            # No map means the snapshot cannot vouch for any code: an error,
-            # never a pass.
-            cls = snapshot.get("classification")
-            if not isinstance(cls, dict):
-                r.error(f"{snapshot_path}: no classification map; cannot tell circulating "
-                        f"currency codes from funds, units and test codes")
             else:
-                not_circulating = sorted(f"{c} ({cls.get(c)})" for c in currency_codes & known
-                                         if cls.get(c) != "circulating")
-                if not_circulating:
-                    r.error(f"currency_codes not circulating in the ISO 4217 snapshot: "
-                            f"{not_circulating}")
-                elif not unknown:
-                    r.note(f"{len(currency_codes)} currency codes all present in snapshot "
-                           f"and circulating")
+                r.note(f"{len(currency_codes)} currency codes all present in snapshot")
 
     # borders vs. active alpha-2 codes.
     for e in active:

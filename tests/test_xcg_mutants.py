@@ -84,7 +84,7 @@ def _drop_xcg_from_snapshot(doc: dict) -> None:
 
 
 def _snapshot_version(doc: dict) -> None:
-    assert doc["meta"]["iso4217_version"] == "2.0.0", "mutant target moved"
+    assert doc["meta"]["iso4217_version"] == "1.9.7", "mutant target moved"
     doc["meta"]["iso4217_version"] = "1.9.5"
 
 

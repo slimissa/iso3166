@@ -8,16 +8,14 @@ bare repository, so none touches the network.
 import json
 from pathlib import Path
 
-from _iso4217_upstream import (META, NEXT_MAJOR_TAG, NEXT_MINOR_TAG, NEXT_MINOR_VERSION,
-                               NEXT_TAG, NEXT_VERSION, OLDER_TAG, SNAPSHOT, ROOT,
-                               VENDORED_TAG, VENDORED_VERSION, committed_snapshot, edit_json,
-                               git, make_root, make_upstream, run_tool, source_from_snapshot)
+from _iso4217_upstream import (META, SNAPSHOT, ROOT, committed_snapshot, edit_json, git,
+                               make_root, make_upstream, run_tool, source_from_snapshot)
 
 TOOL = "gen_iso4217_snapshot.py"
 TOOLS = ("gen_iso4217_snapshot.py", "check_snapshot_freshness.py")
 
 
-def _source(version=VENDORED_VERSION, updated=None, extra_active=(), drop_withdrawn=()):
+def _source(version="1.9.7", updated=None, extra_active=(), drop_withdrawn=()):
     snap = committed_snapshot()
     doc = json.loads(source_from_snapshot(snap, extra_active))
     doc["meta"]["version"] = version
@@ -43,7 +41,7 @@ def _add_release(bare: Path, tmp: Path, tag: str, files: dict) -> None:
     git(work, "push", "-q", "origin", "HEAD:main", f"refs/tags/{tag}")
 
 
-def _upstream(tmp_path, latest=None, tags=(VENDORED_TAG,)):
+def _upstream(tmp_path, latest=None, tags=("v1.9.7",)):
     up = make_upstream(tmp_path, {"iso4217.json": _source()}, tags)
     if latest is not None:
         tag, files = latest
@@ -59,12 +57,12 @@ def test_the_vendored_tag_is_the_latest(tmp_path):
     root = make_root(tmp_path, TOOLS)
     r = _run(root, _upstream(tmp_path), "--check", "--at-latest")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert r.stdout == f"latest {VENDORED_TAG} (vendored {VENDORED_TAG}): vendored is the latest\n"
+    assert r.stdout == "latest v1.9.7 (vendored v1.9.7): vendored is the latest\n"
 
 
 def test_pre_release_tags_are_not_the_latest(tmp_path):
     root = make_root(tmp_path, TOOLS)
-    r = _run(root, _upstream(tmp_path, tags=(VENDORED_TAG, f"{NEXT_MAJOR_TAG}-rc1", f"{NEXT_MAJOR_TAG}rc2")),
+    r = _run(root, _upstream(tmp_path, tags=("v1.9.7", "v2.0.0-rc1", "v2.0.0rc2")),
              "--check", "--at-latest")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "vendored is the latest" in r.stdout
@@ -73,20 +71,20 @@ def test_pre_release_tags_are_not_the_latest(tmp_path):
 def test_a_newer_tag_with_the_same_codes_is_no_content_change(tmp_path):
     """Only iso4217_version, iso4217_updated and source_version move."""
     root = make_root(tmp_path, TOOLS)
-    up = _upstream(tmp_path, (NEXT_TAG, {"iso4217.json": _source(NEXT_VERSION, "2027-01-15")}))
+    up = _upstream(tmp_path, ("v1.9.8", {"iso4217.json": _source("1.9.8", "2027-01-15")}))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 0, r.stdout + r.stderr
-    assert r.stdout == f"latest {NEXT_TAG} (vendored {VENDORED_TAG}): no content change\n"
+    assert r.stdout == "latest v1.9.8 (vendored v1.9.7): no content change\n"
 
 
 def test_a_newer_tag_that_adds_a_currency_prints_the_diff(tmp_path):
     root = make_root(tmp_path, TOOLS)
     n = len(committed_snapshot()["active"])
-    up = _upstream(tmp_path, (NEXT_TAG, {"iso4217.json": _source(NEXT_VERSION, extra_active=("XQQ",))}))
+    up = _upstream(tmp_path, ("v1.9.8", {"iso4217.json": _source("1.9.8", extra_active=("XQQ",))}))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 1, r.stdout + r.stderr
     assert r.stdout.splitlines() == [
-        f"latest {NEXT_TAG} (vendored {VENDORED_TAG}): content changed",
+        "latest v1.9.8 (vendored v1.9.7): content changed",
         f"  active: +XQQ (count {n} -> {n + 1})",
     ]
 
@@ -95,7 +93,7 @@ def test_a_code_removed_from_withdrawn_is_named(tmp_path):
     root = make_root(tmp_path, TOOLS)
     gone = committed_snapshot()["withdrawn"][0]
     n = len(committed_snapshot()["withdrawn"])
-    up = _upstream(tmp_path, (NEXT_MINOR_TAG, {"iso4217.json": _source(NEXT_MINOR_VERSION, drop_withdrawn=(gone,))}))
+    up = _upstream(tmp_path, ("v1.10.0", {"iso4217.json": _source("1.10.0", drop_withdrawn=(gone,))}))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 1, r.stdout + r.stderr
     assert f"  withdrawn: -{gone} (count {n} -> {n - 1})" in r.stdout.splitlines()
@@ -105,7 +103,7 @@ def test_a_code_removed_from_withdrawn_is_named(tmp_path):
 def test_it_never_writes(tmp_path):
     root = make_root(tmp_path, TOOLS)
     before = {f: (root / "tools" / f).read_bytes() for f in (SNAPSHOT, META)}
-    up = _upstream(tmp_path, (NEXT_TAG, {"iso4217.json": _source(NEXT_VERSION, extra_active=("XQQ",))}))
+    up = _upstream(tmp_path, ("v1.9.8", {"iso4217.json": _source("1.9.8", extra_active=("XQQ",))}))
     assert _run(root, up, "--check", "--at-latest").returncode == 1
     assert {f: (root / "tools" / f).read_bytes() for f in (SNAPSHOT, META)} == before
     assert sorted(p.name for p in (root / "tools").iterdir()
@@ -116,7 +114,7 @@ def test_no_pin_is_read(tmp_path):
     """Drift is content only: missing pins do not stop it (--at-tag checks them)."""
     root = make_root(tmp_path, TOOLS)
     edit_json(root / "tools" / META, lambda d: (d.pop("source_commit"), d.pop("source_sha256")))
-    up = _upstream(tmp_path, (NEXT_TAG, {"iso4217.json": _source(NEXT_VERSION)}))
+    up = _upstream(tmp_path, ("v1.9.8", {"iso4217.json": _source("1.9.8")}))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 0, r.stdout + r.stderr
     assert "no content change" in r.stdout
@@ -132,7 +130,7 @@ def test_an_unreachable_upstream_exits_2(tmp_path):
 
 def test_no_stable_tag_exits_2(tmp_path):
     root = make_root(tmp_path, TOOLS)
-    up = _upstream(tmp_path, tags=(f"{NEXT_MAJOR_TAG}-rc1",))
+    up = _upstream(tmp_path, tags=("v2.0.0-rc1",))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 2, r.stdout + r.stderr
     assert "no stable vX.Y.Z tag" in r.stderr
@@ -140,18 +138,18 @@ def test_no_stable_tag_exits_2(tmp_path):
 
 def test_a_latest_tag_older_than_the_vendored_one_exits_2(tmp_path):
     root = make_root(tmp_path, TOOLS)
-    up = _upstream(tmp_path, tags=(OLDER_TAG,))
+    up = _upstream(tmp_path, tags=("v1.9.6",))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 2, r.stdout + r.stderr
-    assert f"latest {OLDER_TAG} (vendored {VENDORED_TAG})" in r.stderr
+    assert "latest v1.9.6 (vendored v1.9.7)" in r.stderr
 
 
 def test_a_latest_tag_without_the_source_file_exits_2(tmp_path):
     root = make_root(tmp_path, TOOLS)
-    up = _upstream(tmp_path, (NEXT_TAG, {"README.md": "moved\n"}))
+    up = _upstream(tmp_path, ("v1.9.8", {"README.md": "moved\n"}))
     r = _run(root, up, "--check", "--at-latest")
     assert r.returncode == 2, r.stdout + r.stderr
-    assert f"tag {NEXT_TAG} has no iso4217.json" in r.stderr
+    assert "tag v1.9.8 has no iso4217.json" in r.stderr
 
 
 def test_at_latest_without_check_exits_2(tmp_path):

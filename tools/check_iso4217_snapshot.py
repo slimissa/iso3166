@@ -4,12 +4,7 @@ tools/check_iso4217_snapshot.py
 
 Well-formedness check for tools/iso4217_snapshot.json. Advisory in
 v1.0.0. Verifies the file parses, has no duplicate codes, all codes
-match ^[A-Z]{3}$, and meta counts agree with the actual arrays. The
-`classification` map must name exactly the active codes, each with a value
-of CLASSIFICATIONS (slimissa/iso4217 schema 2.0.0; the same tuple as
-tools/gen_iso4217_snapshot.py): tools/validate.py accepts a currency_codes
-value only when it is `circulating` there, so a missing or partial map
-fails here rather than weakening that check. Also
+match ^[A-Z]{3}$, and meta counts agree with the actual arrays. Also
 checks, offline, the pins of the sibling tools/iso4217_snapshot.meta.json:
 source_commit (40 lowercase hex), source_sha256 and snapshot_sha256 (64
 lowercase hex each) at its top level; the release gate's --check --at-tag
@@ -48,26 +43,6 @@ META = PROJECT_ROOT / "tools/iso4217_snapshot.meta.json"
 CODE_RE = re.compile(r"^[A-Z]{3}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-CLASSIFICATIONS = ("circulating", "fund", "settlement", "indexation", "precious_metal",
-                   "supranational_unit", "bond_market_unit", "testing", "no_currency")
-
-
-def classification_problems(data: dict) -> list[str]:
-    """The classification map: an object, exactly the active codes, known values."""
-    cls = data.get("classification")
-    if not isinstance(cls, dict):
-        return ["classification is missing or not an object"]
-    active = set(data.get("active") or [])
-    out = []
-    missing, extra = sorted(active - set(cls)), sorted(set(cls) - active)
-    if missing:
-        out.append(f"classification lacks active codes: {', '.join(missing)}")
-    if extra:
-        out.append(f"classification names codes not in active: {', '.join(extra)}")
-    bad = sorted(f"{c} ({v!r})" for c, v in cls.items() if v not in CLASSIFICATIONS)
-    if bad:
-        out.append(f"classification outside {list(CLASSIFICATIONS)}: {', '.join(bad)}")
-    return out
 
 
 def meta_pin_problems(path: Path = META) -> list[str]:
@@ -123,7 +98,6 @@ def main() -> int:
         problems.append("duplicate entries in active")
     if len(set(withdrawn)) != len(withdrawn):
         problems.append("duplicate entries in withdrawn")
-    problems += classification_problems(data)
     problems += meta_pin_problems()
 
     if problems:
@@ -131,9 +105,7 @@ def main() -> int:
             print(f"FAIL: {p}", file=sys.stderr)
         return 1
 
-    circulating = sum(v == "circulating" for v in data["classification"].values())
-    print(f"OK: {len(active)} active ({circulating} circulating), {len(withdrawn)} withdrawn, "
-          f"all well-formed")
+    print(f"OK: {len(active)} active, {len(withdrawn)} withdrawn, all well-formed")
     return 0
 
 
