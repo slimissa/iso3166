@@ -9,9 +9,13 @@ layer 4 accepts a currency_codes value only when it is `circulating`.
 - the snapshot's map names exactly the active codes, with values of the
   schema's enum, the same tuple in the generator and the checker;
 - every currency_codes value in iso3166.json is circulating (no data change);
-- one mutation per non-circulating class the reviewer named (XAU, XTS, XXX,
-  BOV) is rejected by layer 4, naming the code and its class;
-- a snapshot without the map fails layer 4 (never a pass);
+- one mutation per non-circulating class present in iso4217 v2.0.0 (BOV fund,
+  XAU precious_metal, XTS testing, XXX no_currency, XBA bond_market_unit,
+  XDR supranational_unit, VED indexation) is rejected by layer 4, naming the
+  code and its class;
+- fail closed: a snapshot without the map, a code in use missing from it, or
+  a value outside the enum ("foo") fails layer 4 and the checker, never a
+  pass; "circulating" is the only accepted value;
 - check_iso4217_snapshot.py refuses a partial, extended or unknown-valued map;
 - the generator refuses a source active entry without a classification (exit 2);
 - --at-latest's content_diff names a changed classification.
@@ -49,7 +53,7 @@ def test_the_map_names_exactly_the_active_codes():
     cls = SNAPSHOT["classification"]
     assert set(cls) == set(SNAPSHOT["active"]) and len(cls) == SNAPSHOT["meta"]["count_active"]
     assert set(cls.values()) <= set(gen.CLASSIFICATIONS)
-    assert gen.CLASSIFICATIONS == chk.CLASSIFICATIONS
+    assert gen.CLASSIFICATIONS == chk.CLASSIFICATIONS == validate.ISO4217_CLASSIFICATIONS
     assert chk.classification_problems(SNAPSHOT) == []
 
 
@@ -62,14 +66,39 @@ def test_every_code_in_use_is_circulating():
     assert r.errors == [] and any("circulating" in n for n in r.notes)
 
 
-@pytest.mark.parametrize("code, klass", [("XAU", "precious_metal"), ("XTS", "testing"),
-                                         ("XXX", "no_currency"), ("BOV", "fund")])
-def test_a_non_circulating_code_is_rejected(code, klass):
-    assert SNAPSHOT["classification"][code] == klass, "mutant target moved"
+# slimissa/iso4217 v2.0.0 schema.json,
+# definitions.activeCurrency.properties.classification.enum
+ENUM_AT_V2_0_0 = ("circulating", "fund", "settlement", "indexation", "precious_metal",
+                  "supranational_unit", "bond_market_unit", "testing", "no_currency")
+
+# One code per non-circulating class present in iso4217 v2.0.0 (`settlement`
+# is in the enum but no v2.0.0 code carries it).
+MUTANTS = [("BOV", "fund"), ("XAU", "precious_metal"), ("XTS", "testing"),
+           ("XXX", "no_currency"), ("XBA", "bond_market_unit"),
+           ("XDR", "supranational_unit"), ("VED", "indexation")]
+
+
+def test_the_tuple_is_the_v2_0_0_enum():
+    assert validate.ISO4217_CLASSIFICATIONS == ENUM_AT_V2_0_0
+    assert SNAPSHOT["meta"]["iso4217_version"] == "2.0.0", "re-vendored: re-read the enum"
+
+
+def test_the_mutants_cover_every_non_circulating_class_present():
+    present = set(SNAPSHOT["classification"].values()) - {"circulating"}
+    assert {k for _, k in MUTANTS} == present and len(MUTANTS) == 7
+
+
+def _with_code(code):
     reg = copy.deepcopy(REGISTRY)
     entry = next(e for e in reg["countries"]["active"] if e.get("currency_codes"))
     entry["currency_codes"] = list(entry["currency_codes"]) + [code]
-    r = _layer4(reg)
+    return reg
+
+
+@pytest.mark.parametrize("code, klass", MUTANTS)
+def test_a_non_circulating_code_is_rejected(code, klass):
+    assert SNAPSHOT["classification"][code] == klass, "mutant target moved"
+    r = _layer4(_with_code(code))
     assert any(f"not circulating" in e and f"{code} ({klass})" in e for e in r.errors), r.errors
 
 
@@ -92,6 +121,41 @@ def test_a_snapshot_without_the_map_fails(tmp_path):
     path.write_text(json.dumps(snap), encoding="utf-8")
     r = _layer4(REGISTRY, snapshot_path=path)
     assert any("no classification map" in e for e in r.errors), r.errors
+
+
+def _snapshot_file(tmp_path, mutate):
+    snap = copy.deepcopy(SNAPSHOT)
+    mutate(snap)
+    path = tmp_path / "iso4217_snapshot.json"
+    path.write_text(json.dumps(snap), encoding="utf-8")
+    return path
+
+
+def test_a_code_in_use_missing_from_the_map_fails_closed(tmp_path):
+    used = sorted(_codes_used(REGISTRY))[0]
+    path = _snapshot_file(tmp_path, lambda s: s["classification"].pop(used))
+    r = _layer4(REGISTRY, snapshot_path=path)
+    assert any("not circulating" in e and f"{used} (no classification)" in e
+               for e in r.errors), r.errors
+    assert not any("all present in snapshot and circulating" in n for n in r.notes)
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    assert any(f"lacks active codes: {used}" in p for p in chk.classification_problems(snap))
+
+
+def test_an_unknown_value_fails_closed(tmp_path):
+    used = sorted(_codes_used(REGISTRY))[0]
+    path = _snapshot_file(tmp_path, lambda s: s["classification"].update({used: "foo"}))
+    r = _layer4(REGISTRY, snapshot_path=path)
+    assert any("outside the ISO 4217 enum" in e and f"{used} ('foo')" in e for e in r.errors), r.errors
+    assert any(f"{used} (foo)" in e and "not circulating" in e for e in r.errors), r.errors
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    assert any(f"{used} ('foo')" in p for p in chk.classification_problems(snap))
+
+
+def test_an_unknown_value_on_a_code_not_in_use_still_fails(tmp_path):
+    path = _snapshot_file(tmp_path, lambda s: s["classification"].update(XAU="foo"))
+    r = _layer4(REGISTRY, snapshot_path=path)
+    assert any("XAU ('foo')" in e for e in r.errors), r.errors
 
 
 @pytest.mark.parametrize("mutate, expect", [

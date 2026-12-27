@@ -48,6 +48,8 @@ META = PROJECT_ROOT / "tools/iso4217_snapshot.meta.json"
 CODE_RE = re.compile(r"^[A-Z]{3}$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+# slimissa/iso4217 v2.0.0 schema.json,
+# definitions.activeCurrency.properties.classification.enum.
 CLASSIFICATIONS = ("circulating", "fund", "settlement", "indexation", "precious_metal",
                    "supranational_unit", "bond_market_unit", "testing", "no_currency")
 

@@ -174,6 +174,13 @@ class LayerResult:
         }
 
 
+# slimissa/iso4217 v2.0.0 schema.json,
+# definitions.activeCurrency.properties.classification.enum. The same tuple
+# as tools/gen_iso4217_snapshot.py and tools/check_iso4217_snapshot.py.
+ISO4217_CLASSIFICATIONS = ("circulating", "fund", "settlement", "indexation", "precious_metal",
+                           "supranational_unit", "bond_market_unit", "testing", "no_currency")
+
+
 # ============================================================
 # Loaders
 # ============================================================
@@ -623,17 +630,26 @@ def layer_cross_reference(
             # and XTS/XXX, told apart by the snapshot's `classification` map.
             # No map means the snapshot cannot vouch for any code: an error,
             # never a pass.
+            # Fail closed: "circulating" is the only accepted value; a code
+            # in use with no classification, or any value outside
+            # ISO4217_CLASSIFICATIONS, is an error.
             cls = snapshot.get("classification")
             if not isinstance(cls, dict):
                 r.error(f"{snapshot_path}: no classification map; cannot tell circulating "
                         f"currency codes from funds, units and test codes")
             else:
-                not_circulating = sorted(f"{c} ({cls.get(c)})" for c in currency_codes & known
-                                         if cls.get(c) != "circulating")
+                outside = sorted(f"{c} ({v!r})" for c, v in cls.items()
+                                 if v not in ISO4217_CLASSIFICATIONS)
+                if outside:
+                    r.error(f"{snapshot_path}: classification outside the ISO 4217 enum "
+                            f"{list(ISO4217_CLASSIFICATIONS)}: {outside}")
+                not_circulating = sorted(
+                    f"{c} ({cls[c]})" if c in cls else f"{c} (no classification)"
+                    for c in currency_codes & known if cls.get(c) != "circulating")
                 if not_circulating:
                     r.error(f"currency_codes not circulating in the ISO 4217 snapshot: "
                             f"{not_circulating}")
-                elif not unknown:
+                elif not unknown and not outside:
                     r.note(f"{len(currency_codes)} currency codes all present in snapshot "
                            f"and circulating")
 

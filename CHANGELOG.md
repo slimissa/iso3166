@@ -18,7 +18,7 @@ The pin moves; the guarantees do not. Since v2.0.0 iso4217's `active` list is al
 
 - `classification` in `tools/iso4217_snapshot.json`: every active code mapped to the `classification` of its iso4217 entry (the nine values of iso4217's schema 2.0.0; 154 of the 178 are `circulating`). `tools/gen_iso4217_snapshot.py` writes it and refuses (exit 2) a source active entry without one or with an unknown value; `tools/check_iso4217_snapshot.py` checks that it names exactly the active codes with known values; `--check --at-latest` names a changed classification.
 - `tools/validate.py` layer 4: a `currency_codes` value whose classification is not `circulating` is an error naming the code and its class, and a snapshot without the map is an error. All 153 codes `iso3166.json` uses are `circulating`: no data change.
-- `tests/test_currency_circulating.py`: one mutation per class (XAU `precious_metal`, XTS `testing`, XXX `no_currency`, BOV `fund`) is rejected, by the layer and by the CLI; a missing map fails; the checker refuses a partial, extended or unknown-valued map; the generator refuses a source without classification.
+- `tests/test_currency_circulating.py`: one mutation per non-circulating class present in iso4217 v2.0.0 (BOV `fund`, XAU `precious_metal`, XTS `testing`, XXX `no_currency`, XBA `bond_market_unit`, XDR `supranational_unit`, VED `indexation`) is rejected, naming the code and its class, by the layer and by the CLI. It fails closed: a missing map, a code in use missing from the map, or a value outside the enum (`foo`) is an error in `validate.py` and in the checker, never a pass; the generator refuses a source without classification.
 
 ### Changed
 

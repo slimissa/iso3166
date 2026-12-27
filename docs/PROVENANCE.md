@@ -177,7 +177,11 @@ Any discrepancy between sources is recorded here, with the resolution.
 registry: the alpha currency codes, and the classification of each
 active code. It exists so that the cross-reference validation layer can
 check `currency_codes` references, present and `circulating`, without a
-runtime dependency on the sibling repository.
+runtime dependency on the sibling repository. The check fails closed:
+`circulating` is the only accepted value, and a missing map, a code in
+use missing from it, or a value outside the enum of slimissa/iso4217's
+`schema.json` at the vendored tag
+(`definitions.activeCurrency.properties.classification`) is an error.
 
 As of v1.0.1, `tools/validate.py` treats a missing snapshot as a FAIL
 rather than a WARN. The `--allow-missing-snapshot` flag restores the

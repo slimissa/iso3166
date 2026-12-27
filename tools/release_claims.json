@@ -3121,7 +3121,7 @@
     },
     {
       "file": "tests/test_currency_circulating.py",
-      "contains": "(\"XXX\", \"no_currency\"), (\"BOV\", \"fund\")"
+      "contains": "(\"XDR\", \"supranational_unit\"), (\"VED\", \"indexation\")]"
     },
     {
       "file": "CHANGELOG.md",
