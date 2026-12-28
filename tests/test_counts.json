@@ -1,5 +1,5 @@
 {
-  "total": 928,
+  "total": 936,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -44,6 +44,7 @@
     "tests/test_gen_iso4217_at_tag.py": 22,
     "tests/test_gen_registry_release.py": 8,
     "tests/test_index_matches_fixture.py": 2,
+    "tests/test_joins_boundary.py": 8,
     "tests/test_keepalive_workflow.py": 7,
     "tests/test_known_traps.py": 21,
     "tests/test_list_one_meta.py": 12,

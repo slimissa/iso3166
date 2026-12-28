@@ -49,6 +49,54 @@ not that none exists.
    (`AQ`, `EU`, `UK`, `XK`) and `subregion` can be `null` (`AQ`, `EU`, `TW`,
    `UK`, `XK`). A consumer must not treat that as an error.
 
+### Boundary convention: end dates are inclusive
+
+Every end date in this registry is the **last day in force**, and every
+range is closed on both sides:
+
+- a club range `{from, to}` (and `from`, `to` in `club_memberships.csv`)
+  holds on `to`: `from <= D <= to`, a null `to` being open-ended. `GB` is an
+  EU member on 2020-01-31 and not on 2020-02-01;
+- a withdrawn entry's `withdrawal_date` is inside its lifetime: the entry is
+  in force on that day and not after. `DD` is active on 1990-10-30 and not
+  on 1990-10-31.
+
+The code that implements it:
+
+| Rule | Python | JavaScript |
+|------|--------|------------|
+| club `to` inclusive | `wrappers/python/iso3166/clubs.py:95` | `wrappers/javascript/clubs.js:57` |
+| `withdrawal_date` inclusive in `currency_at` | `wrappers/python/iso3166/derived.py:452` | `wrappers/javascript/derived.js:312` |
+| `withdrawal_date` inclusive in `is_active_on` | `wrappers/python/iso3166/derived.py:527` | |
+
+`tests/test_joins_boundary.py` checks that each cited line holds the
+comparison and that the two examples above hold.
+
+**Joining with an exclusive end.** ISO 10383 publishes `expiration_date` as
+an exclusive end: a MIC is valid on D when `creation_date <= D <
+expiration_date` (its ADR 0017, `docs/decisions/0017-dates-and-point-in-time.md`
+line 98, at `d3e39f9`). Convert before comparing; never compare an
+inclusive end with an exclusive one directly:
+
+With `club_memberships.csv` loaded as a table whose `from` and `to` are
+dates (an empty `to` as `NULL`) and ISO 10383's MICs as `mics`:
+
+```sql
+-- this registry's inclusive end as an exclusive one: to + 1 day
+SELECT m.mic, c.alpha_2
+FROM   mics m
+JOIN   club_memberships c
+  ON   c.alpha_2 = m.country_code
+ AND   m.creation_date < COALESCE(c."to" + INTERVAL '1 day', DATE '9999-12-31')
+ AND   c."from" < COALESCE(m.expiration_date, DATE '9999-12-31');
+```
+
+That is the overlap test of two half-open ranges `[from, to + 1 day)` and
+`[creation_date, expiration_date)`. For a single date D, test
+`from <= D AND (to IS NULL OR D <= to)` here and
+`creation_date <= D AND (expiration_date IS NULL OR D < expiration_date)`
+there.
+
 ## Consumer impact
 
 From v1.12.4 on, each release's CHANGELOG section carries one line,
