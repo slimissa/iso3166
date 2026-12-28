@@ -3231,5 +3231,70 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.11]"
     }
+  ],
+  "1.15.12": [
+    {
+      "file": "wrappers/python/iso3166/derived.py",
+      "contains": "if euro and date < min(frm for frm, _to in euro):"
+    },
+    {
+      "file": "wrappers/go/registry.go",
+      "contains": "func beforeEuro("
+    },
+    {
+      "file": "wrappers/rust/src/lib.rs",
+      "contains": "e.eurozone_membership.iter().map(|m| m.from.as_str()).min()"
+    },
+    {
+      "file": "wrappers/javascript/derived.js",
+      "contains": "const euro = this._clubs.get(c)?.eurozone_membership ?? [];"
+    },
+    {
+      "file": "tools/iso3166_cli.py",
+      "contains": "# v1.15.12: a euro-area member does not answer EUR before it joined."
+    },
+    {
+      "file": "tests/cross_language_consistency.json",
+      "contains": "\"2022-12-31\""
+    },
+    {
+      "file": "tests/test_currency_at_euro.py"
+    },
+    {
+      "file": "tests/test_readme_no_byte_sizes.py"
+    },
+    {
+      "file": "README.md",
+      "contains": "**`currency_at` is not historical, except for EUR.**"
+    },
+    {
+      "file": "README.md",
+      "contains": "(252 active entries and 30 withdrawn) in 26 columns. This README gives no byte size",
+      "absent": "44,233 bytes"
+    },
+    {
+      "file": "docs/QUERIES.md",
+      "contains": "One exception, after v1.15.11, and for EUR only"
+    },
+    {
+      "file": "docs/QUERIES-DECISIONS.md",
+      "contains": "**Amendment, 2026-12-28 (after v1.15.11): no EUR before the euro.**"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "Consumer impact: behaviour change. `currency_at` returns `None` (not `[\"EUR\"]`) for a euro-area member before its adoption date"
+    },
+    {
+      "file": "docs/QUERIES.md",
+      "contains": "from euro adoption as currency (currency of account), not from euro cash"
+    },
+    {
+      "file": "README.md",
+      "contains": "counted from euro adoption as currency (currency of account), not from euro cash"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.12]"
+    }
   ]
 }

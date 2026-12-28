@@ -8,6 +8,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+`currency_at` no longer answers EUR before a euro-area member joined. It returned an entry's current currency for any date inside the entry's lifetime, so `currency_at("DE", "1990-01-01")` answered `["EUR"]` nine years before the euro existed. The tree knows when each euro-area member joined (the first `from` of its `eurozone_membership`, each an `adopted` record in `tools/club_evidence.json`), and all four wrappers and the repository CLI now use it, for EUR only. The README also drops the byte sizes no check verified.
+
+Consumer impact: behaviour change. `currency_at` returns `None` (not `["EUR"]`) for a euro-area member before its adoption date: JavaScript `null`, Go `nil, false`, Rust `None`, CLI exit 4. For example `DE` before 1999-01-01 and `HR` before 2023-01-01. Unchanged: dates on or after adoption, entries that use EUR without being euro-area members (`ME`, `AD`, `MC`, `SM`, `VA`, territories), every other currency (still the current one, not historical) and withdrawn codes (`DD` on 1990-01-01 is still `["EUR"]`). No data value changes.
+
+### Changed
+
+- `currency_at` / `currencyAt` / `CurrencyAt` / `currency_at` (Python, JavaScript, Go, Rust) and `iso3166 currency-at`: an active entry whose `currency_codes` contain `EUR` and that has a `eurozone_membership` range answers "cannot answer" before the earliest range's `from`. That `from` counts from euro adoption as currency (currency of account), not from euro cash: 1999-01-01 for the founding eleven, while notes and coins came on 2002-01-01, so `DE` on 2000-06-01 is `["EUR"]`.
+- Docstrings, both CLIs' `currency-at` help, README (Known traps, the `currency_at` section, Known limitations, FAQ), `docs/QUERIES.md` Query 7 and its worked-examples index (`E88` now `null`; `E89` to `E96` new; later rows renumbered), and a dated amendment in `docs/QUERIES-DECISIONS.md` state the rule: EUR only.
+- `tests/cross_language_consistency.json` gains the new cases (DE, HR, BG either side of adoption; ME and AD unchanged), run by all four wrappers.
+- `tools/check_docs_match_tree.py` check (s) evaluates every `currency_at` example in Known traps with the EUR rule; a test holds its evaluation equal to the Python wrapper's.
+- `docs/JOINS.md` boundary citations follow the lines they cite.
+
+### Removed
+
+- README: the on-disk and in-memory byte sizes of `iso3166.parquet` (44,233 and 388,327, measured at v1.14.0, no longer true) and the byte size of `countries_by_region.parquet` (now a pointer to `datapackage.json`, which `gen_datapackage.py --check` verifies).
+
+### Added
+
+- `tests/test_currency_at_euro.py`: the case table on the Python wrapper and the repository CLI, every member on the day before and on its adoption day, non-members unchanged, every `from` the rule reads backed by an adopted ledger record.
+- `tests/test_readme_no_byte_sizes.py`: README may not state a size in bytes, KB or MB that no check verifies.
+
 ## [1.15.11] — 2026-12-28
 
 README truth pass. The README said 25 withdrawn entries where `iso3166.json` holds 30 (25 withdrawn-only codes plus the 5 dual-status codes `AI`, `BQ`, `BY`, `GE`, `SK`), and 11 version sites where `tools/version_axes.json` lists 12. Both are corrected, and `tools/check_docs_match_tree.py` now computes those numbers from the tree, so they cannot drift again. A new "Known traps" table names the mistakes the data invites, and `docs/JOINS.md` states the boundary convention (#104).
