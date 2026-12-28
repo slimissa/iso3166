@@ -3143,5 +3143,93 @@
       "file": "CHANGELOG.md",
       "contains": "## [1.15.10]"
     }
+  ],
+  "1.15.11": [
+    {
+      "file": "README.md",
+      "contains": "| **Withdrawn entries** | 30 (`AN`, `BU`, `CS`, `DD`, `SU`, `YU` and 24 more;"
+    },
+    {
+      "file": "README.md",
+      "contains": "`active` (252) and `withdrawn` (30)",
+      "absent": "`withdrawn` (25)"
+    },
+    {
+      "file": "README.md",
+      "contains": "\"count_withdrawn\": 30,"
+    },
+    {
+      "file": "README.md",
+      "contains": "Rows are active and withdrawn entries together (252 + 30)."
+    },
+    {
+      "file": "README.md",
+      "contains": "29 of the 30 withdrawn entries are null too (`CS` has one)"
+    },
+    {
+      "file": "README.md",
+      "contains": "| **Version sites** | 12 files carry the version"
+    },
+    {
+      "file": "README.md",
+      "contains": "\n### Known traps\n"
+    },
+    {
+      "file": "docs/RELEASE_PATTERN.md",
+      "contains": "one axis, twelve version sites",
+      "absent": "one axis, eight version sites"
+    },
+    {
+      "file": "docs/JOINS.md",
+      "contains": "### Boundary convention: end dates are inclusive"
+    },
+    {
+      "file": "tools/check_docs_match_tree.py",
+      "contains": "def check_entry_counts("
+    },
+    {
+      "file": "tools/check_docs_match_tree.py",
+      "contains": "def check_withdrawn_only("
+    },
+    {
+      "file": "tools/check_docs_match_tree.py",
+      "contains": "def check_version_sites("
+    },
+    {
+      "file": "tools/check_docs_match_tree.py",
+      "contains": "def check_known_traps("
+    },
+    {
+      "file": "tests/test_docs_entry_counts.py"
+    },
+    {
+      "file": "tests/test_docs_version_site_counts.py"
+    },
+    {
+      "file": "tests/test_known_traps.py"
+    },
+    {
+      "file": "tests/test_joins_boundary.py"
+    },
+    {
+      "file": "wrappers/python/iso3166/derived.py",
+      "contains": "\"\"\"Not historical:"
+    },
+    {
+      "file": "tools/iso3166_cli.py",
+      "contains": "help=\"Not historical:"
+    },
+    {
+      "file": "wrappers/python/iso3166/cli.py",
+      "contains": "help=\"Not historical:"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "Consumer impact: none. No data value or API behaviour changes; documentation corrections and new checks."
+    },
+    {
+      "file": "CHANGELOG.md",
+      "contains": "## [1.15.11]"
+    }
   ]
 }

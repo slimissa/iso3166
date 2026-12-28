@@ -8,6 +8,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+README truth pass. The README said 25 withdrawn entries where `iso3166.json` holds 30 (25 withdrawn-only codes plus the 5 dual-status codes `AI`, `BQ`, `BY`, `GE`, `SK`), and 11 version sites where `tools/version_axes.json` lists 12. Both are corrected, and `tools/check_docs_match_tree.py` now computes those numbers from the tree, so they cannot drift again. A new "Known traps" table names the mistakes the data invites, and `docs/JOINS.md` states the boundary convention (#104).
+
+Consumer impact: none. No data value or API behaviour changes; documentation corrections and new checks.
+
+### Fixed
+
+- README: withdrawn entries are 30, not 25, in the at-a-glance row, the structure sentence, the JSON example (`count_withdrawn`), the export rows sentence (252 + 30) and the null-`introduced` sentence (29 of the 30 are null; `CS` has one).
+- README: withdrawn entries carry 22 fields (the summary said 21, the at-a-glance row twenty, the field reference twenty-one), and the SQL `countries` table has 25 columns, not 24.
+- README: the at-a-glance version-site row says 12 sites, 7 bumped by `scripts/release.sh`, 3 regenerated. `docs/RELEASE_PATTERN.md` gave ISO 3166 eight sites in one place and eleven in another; both say twelve.
+- `docs/QUERIES.md` "Known Nulls": 29 of the 30 withdrawn entries have a null `introduced`, not 24.
+- `docs/ENRICHMENT.md` `tlds`: one value for 244 of the 249 entries that carry the list, not 248; `BL`, `BQ`, `EH`, `MF` and `UM` have an empty list.
+- The `currency_at` docstrings of the four wrappers say what "24 of 25" counts: 24 of the 25 withdrawn-only codes (a dual-status code answers from its active entry).
+
+### Added
+
+- README "Known traps", after the at-a-glance table: `currency_at` is not historical (`DE` on 1990-01-01 returns `EUR`); `CS` is Serbia and Montenegro, not Czechoslovakia; dual-status codes need `(alpha_2, status)`; a null `region` needs `IS NOT DISTINCT FROM`; club and `introduced` values are only as good as their ledger verdicts.
+- `docs/JOINS.md` "Boundary convention: end dates are inclusive": a club `to` and a `withdrawal_date` are the last day in force; the lines that implement it; how to join with ISO 10383's exclusive `expiration_date`.
+- `tools/check_docs_match_tree.py` checks (p) README entry counts, (q) withdrawn-only counts in README, `QUERIES.md`, `PROVENANCE.md` and the four wrapper docstrings, (r) version-site counts from `tools/version_axes.json`, (s) every fact of the Known traps table. All compute from the tree.
+- Tests: `test_docs_entry_counts.py`, `test_docs_version_site_counts.py`, `test_known_traps.py` (one wrong number or contradicted fact per site, and a data change under the unchanged docs), `test_joins_boundary.py` (each cited file:line holds its comparison).
+
+### Changed
+
+- The `currency_at` docstring and the `currency-at` help of both CLIs open with "Not historical:". Behaviour is unchanged.
+
 ## [1.15.10] — 2026-12-27
 
 ISO 4217 snapshot re-vendored from v2.0.0. `tools/iso4217_snapshot.json` follows slimissa/iso4217 v2.0.0 (tag `v2.0.0`, commit `3b2135bc51ba6516013f408a0a02bf4746c48430`, `iso4217.json` sha256 `434303a6…b977c`), a breaking release of the source: 178 active codes (was 164) and 129 withdrawn (was 138). No `iso3166.json` value changes: no `currency_codes` value uses an added or a removed code.
