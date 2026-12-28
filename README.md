@@ -54,13 +54,25 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1243 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1264 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.10 (schema 1.1.0) |
 | **Version sites** | 12 files carry the version ([`tools/version_axes.json`](./tools/version_axes.json)); `scripts/release.sh` bumps 7 of them and 3 more follow from regeneration ([Section 16](#16-versioning)) |
 | **Dependencies** | The JSON needs none. The Python, JavaScript and Go wrappers need none; the Rust crate needs `serde` and `serde_json`. Tool time: `jsonschema`, `pyarrow==26.0.0`, `pandas`, `pytest`. |
 
 If a number on this page disagrees with the tree, the tree wins; `tools/check_docs_match_tree.py` checks the counts, versions and lists it can.
+
+### Known traps
+
+Each row is a mistake the data invites, and the pattern that avoids it. `tools/check_docs_match_tree.py` checks every code, value and file this table names against the tree.
+
+| Trap | Safe pattern |
+|------|--------------|
+| **`currency_at` is not historical.** `currency_at("DE", "1990-01-01")` returns `["EUR"]`: the entry's current currency, bounded by its lifetime, not the Deutsche Mark. | Use it to bound a date to an entry's lifetime. Take a historical currency from a dated currency source; this registry stores none. |
+| **`CS` is Serbia and Montenegro, not Czechoslovakia.** The withdrawn `CS` is Serbia and Montenegro (`CSXX`); Czechoslovakia (`CSHH`) appears only in that entry's `note`. | Do not map Czechoslovak `CS` data to this entry; resolve it to `CZ` and `SK` yourself. The next major version keys withdrawn entries by `(alpha_2, alpha_4)`. |
+| **Dual-status codes.** `AI`, `BQ`, `BY`, `GE` and `SK` are both an active and a withdrawn entry, for different entities. | Key on `(alpha_2, status)`, as the SQL `countries` table does. A join on `alpha_2` alone matches both entries. |
+| **Null `region`.** Some entries, among them `XK` and `TW`, have no `region`, and `NULL = NULL` is not true in SQL. | Group or join on `region` with `IS NOT DISTINCT FROM` (or another null-safe equality), or handle the null rows explicitly. |
+| **Not every club or `introduced` value is first-party backed.** | Read the ledgers' verdicts before relying on a date: `from_verdict` and `to_verdict` in `club_memberships.csv`, `verdict` in `tools/introduced_evidence.json`. Treat anything not `adopted` as unconfirmed. |
 
 ---
 
@@ -1032,7 +1044,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (907 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (928 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1047,12 +1059,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 907 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 928 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1243** |
+| **Total** | | **1264** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1362,6 +1374,7 @@ iso3166/
     test_docs_version_sites.py              # The README version sites are checked, and each check fails when its site is broken
     test_docs_entry_counts.py               # The README entry counts and the withdrawn-only counts follow iso3166.json; each check fails on a wrong number
     test_docs_version_site_counts.py        # The version-site counts in README and RELEASE_PATTERN.md follow version_axes.json
+    test_known_traps.py                     # README Known traps: each row checked against the tree; currency_at docstring and CLI help say "Not historical:"
     test_export_check_order.py              # The artifact freshness block fails at --check, before regeneration
     test_keepalive_workflow.py              # scheduled-keepalive.yml: monthly and manual, actions: write only, the derived list covers every scheduled workflow
     test_index_matches_fixture.py           # docs/QUERIES.md worked-examples index equals the fixture's derived_queries

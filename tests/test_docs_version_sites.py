@@ -33,8 +33,9 @@ NEW_CHECKS = (
 
 NEEDED = ["README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "scripts", ".github",
           "tools", "docs", "iso3166.json", "datapackage.json",
-          # v1.15.11: check (q) reads the wrapper docstrings.
-          "wrappers"]
+          # v1.15.11: check (q) reads the wrapper docstrings, check (s)
+          # the SQL export and the club ledger CSV.
+          "wrappers", "iso3166.sql", "club_memberships.csv"]
 
 
 def run_check(root: Path):

@@ -39,6 +39,11 @@ Checks:
       release.sh, regenerated), Section 16 ("held by N files", "writes the N
       sites with `bumped: true` (1, 2, 4 to 8)", "The other N"), and the
       ISO 3166 figures of docs/RELEASE_PATTERN.md.
+  (s) v1.15.11: README "Known traps". Each row's codes, values and files
+      against the tree (the currency_at example, the CS entry, the
+      dual-status codes, the null-region codes, the ledger verdict
+      columns), and no number in the section that these checks do not
+      verify.
 
 "Matches VERSION" means: major.minor equal to VERSION's, or to the newest
 CHANGELOG heading's when that is newer (staged release, as in
@@ -313,6 +318,109 @@ def check_version_sites(root: Path, readme: str, rec) -> None:
         m or "no ISO 3166 version-site count", n)
 
 
+def known_traps(readme: str) -> str:
+    """The README "Known traps" section, or "" when there is none."""
+    if "\n### Known traps\n" not in readme:
+        return ""
+    return readme.split("\n### Known traps\n", 1)[1].split("\n---", 1)[0]
+
+
+def check_known_traps(root: Path, readme: str, rec) -> None:
+    """(s): every fact the Known traps table states, from the tree."""
+    sect = known_traps(readme)
+    data = json.loads(read(root, "iso3166.json"))["countries"]
+    act = {e["alpha_2"]: e for e in data["active"]}
+    wd = data["withdrawn"]
+    rows = {}
+    for ln in sect.splitlines():
+        m = re.match(r"^\| \*\*(.+?)\*\*", ln)
+        if m:
+            rows[m.group(1)] = ln
+    pick = lambda key: next((ln for t, ln in rows.items() if key in t), "")  # noqa: E731
+
+    # currency_at: the example, evaluated as derived.py does for an active entry
+    ln = pick("`currency_at` is not historical")
+    m = re.search(r'`currency_at\("([A-Z]{2})", "(\d{4}-\d{2}-\d{2})"\)` returns `\[([^\]]*)\]`',
+                  ln)
+    got = want = None
+    if m:
+        code, date = m.group(1), m.group(2)
+        got = re.findall(r'"([A-Z]{3})"', m.group(3))
+        e = act.get(code)
+        if e and e.get("introduced") and date >= e["introduced"]:
+            want = list(e.get("currency_codes") or [])
+    rec(bool(m) and got == want and want is not None,
+        "README Known traps: the currency_at example holds",
+        m.group(0) if m else "no currency_at example", want)
+
+    # CS
+    ln = pick("`CS` is Serbia and Montenegro")
+    cs = [e for e in wd if e["alpha_2"] == "CS"]
+    note = (cs[0].get("note") or "") if len(cs) == 1 else ""
+    facts = {
+        "one withdrawn CS": len(cs) == 1,
+        "CS not active": "CS" not in act,
+        "name": bool(cs) and cs[0].get("name") == "Serbia and Montenegro",
+        "alpha_4 in the row": bool(cs) and f"(`{cs[0].get('alpha_4')}`)" in ln,
+        "Czechoslovakia in the note": "Czechoslovakia" in note,
+        "CZ and SK in the note": "CZ and SK" in note and "`CZ` and `SK`" in ln,
+        "row states it": "Serbia and Montenegro" in ln and "`CSHH`" in ln,
+    }
+    rec(all(facts.values()), "README Known traps: the CS row matches the CS entry",
+        [k for k, v in facts.items() if not v], "all facts hold")
+
+    # dual-status codes
+    ln = pick("Dual-status codes")
+    named = re.findall(r"`([A-Z]{2})`", ln.split("|")[1] if ln.count("|") > 2 else ln)
+    dual = sorted({e["alpha_2"] for e in wd} & set(act))
+    pk = re.search(r"PRIMARY KEY \(alpha_2, status\)", read(root, "iso3166.sql"))
+    rec(bool(named) and sorted(named) == dual and "`(alpha_2, status)`" in ln and bool(pk),
+        "README Known traps: the dual-status codes match iso3166.json", named, dual)
+
+    # null region
+    ln = pick("Null `region`")
+    named = re.findall(r"`([A-Z]{2})`", ln)
+    allents = list(act.values()) + wd
+    bad = [c for c in named if not any(e["alpha_2"] == c for e in allents)
+           or any(e["alpha_2"] == c and e.get("region") is not None for e in allents)]
+    rec(bool(named) and not bad and "IS NOT DISTINCT FROM" in ln,
+        "README Known traps: the null-region codes have a null region",
+        bad or named or "no codes named", "region null")
+
+    # ledgers
+    ln = pick("first-party backed")
+    hdr = read(root, "club_memberships.csv").splitlines()[:1]
+    cols = hdr[0].split(",") if hdr else []
+    clubs = [ln2.split(",") for ln2 in read(root, "club_memberships.csv").splitlines()[1:]]
+    try:
+        ev = json.loads(read(root, "tools/introduced_evidence.json"))["rows"]
+    except (ValueError, KeyError):
+        ev = []
+    vi = cols.index("from_verdict") if "from_verdict" in cols else None
+    facts = {
+        "csv columns": {"from_verdict", "to_verdict"} <= set(cols)
+        and "`from_verdict`" in ln and "`to_verdict`" in ln,
+        "csv has adopted": vi is not None and any(r[vi] == "adopted" for r in clubs if len(r) > vi),
+        "evidence verdict": bool(ev) and all("verdict" in r for r in ev) and "`verdict`" in ln,
+        "evidence has adopted": any(r.get("verdict") == "adopted" for r in ev),
+        "files named": "`club_memberships.csv`" in ln and "`tools/introduced_evidence.json`" in ln,
+        "adopted named": "`adopted`" in ln,
+    }
+    rec(all(facts.values()), "README Known traps: the ledger row names real columns and verdicts",
+        [k for k, v in facts.items() if not v], "all facts hold")
+
+    # no unverified number: digits only in the currency_at example and in
+    # field names of iso3166.json entries
+    fields = {k for e in allents for k in e}
+    rest = re.sub(r'`currency_at\("[A-Z]{2}", "\d{4}-\d{2}-\d{2}"\)`', "", sect)
+    rest = re.sub(r"`([a-z_0-9]+)`", lambda m: "" if m.group(1) in fields else m.group(0), rest)
+    rest = re.sub(r"\(alpha_2, (?:status|alpha_4)\)", "", rest)
+    nums = re.findall(r"\S*\d\S*", rest)
+    rec(bool(sect) and len(rows) == 5 and not nums,
+        "README Known traps: five rows, no number a check does not verify",
+        nums or f"{len(rows)} rows", "5 rows, no unverified number")
+
+
 def run(root: Path) -> list[tuple[bool, str]]:
     out: list[tuple[bool, str]] = []
 
@@ -468,6 +576,8 @@ def run(root: Path) -> list[tuple[bool, str]]:
     check_withdrawn_only(root, counts, rec)
     # (r) v1.15.11: the version-site counts.
     check_version_sites(root, readme, rec)
+    # (s) v1.15.11: the Known traps section.
+    check_known_traps(root, readme, rec)
     return out
 
 

@@ -26,7 +26,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "tools" / "check_docs_match_tree.py"
 NEEDED = ["README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "scripts", ".github",
-          "tools", "docs", "iso3166.json", "datapackage.json", "wrappers"]
+          "tools", "docs", "iso3166.json", "datapackage.json", "wrappers",
+          "iso3166.sql", "club_memberships.csv"]
 
 ACTIVE = "README at-a-glance active row matches iso3166.json"
 WITHDRAWN = "README at-a-glance withdrawn row matches iso3166.json"

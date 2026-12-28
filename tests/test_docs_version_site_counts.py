@@ -26,7 +26,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "tools" / "check_docs_match_tree.py"
 NEEDED = ["README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "scripts", ".github",
-          "tools", "docs", "iso3166.json", "datapackage.json", "wrappers"]
+          "tools", "docs", "iso3166.json", "datapackage.json", "wrappers",
+          "iso3166.sql", "club_memberships.csv"]
 
 ROW = "README at-a-glance version-site row matches tools/version_axes.json"
 SECTION = "README Section 16 version-site counts match tools/version_axes.json"

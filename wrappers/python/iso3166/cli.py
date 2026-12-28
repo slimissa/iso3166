@@ -1120,10 +1120,11 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=cmd_calling_code_for)
 
     sp = sub.add_parser("currency-at", parents=[common],
-                        help="Currency at DATE (YYYY-MM-DD), bounded by the entry's lifetime "
-                             "(v1.11.1). Returns the entry's current currency (no "
-                             "history is stored); withdrawn codes return the "
-                             "successor's. Exit 0 list, 4 unknown (None), 1 code "
+                        help="Not historical: the entry's current currency, bounded "
+                             "by its lifetime; DATE (YYYY-MM-DD) only decides whether "
+                             "the entry existed (v1.11.1). No history is stored; "
+                             "withdrawn codes return the successor's current "
+                             "currency. Exit 0 list, 4 unknown (None), 1 code "
                              "not found, 2 malformed DATE. See docs/QUERIES.md, Query 7.")
     sp.add_argument("code", help="alpha-2 code.")
     sp.add_argument("date", help="YYYY-MM-DD.")

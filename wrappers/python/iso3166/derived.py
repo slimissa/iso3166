@@ -401,7 +401,9 @@ class DerivedQueries:
     # ------------------------------------------------------------
 
     def currency_at(self, code: str, date: str) -> Optional[list]:
-        """currency_at(code: str, date: str) -> list[str] | None
+        """Not historical: the entry's current currency, inside its lifetime.
+
+        currency_at(code: str, date: str) -> list[str] | None
 
         Currency in force on ``date``, bounded by the entry's lifetime
         (v1.11.1). The tree stores no currency history, so the list is
