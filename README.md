@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1309 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1311 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.11 (schema 1.1.0) |
 | **Version sites** | 12 files carry the version ([`tools/version_axes.json`](./tools/version_axes.json)); `scripts/release.sh` bumps 7 of them and 3 more follow from regeneration ([Section 16](#16-versioning)) |
@@ -660,7 +660,7 @@ from frictionless import Package
 rows = Package("datapackage.json").get_resource("iso3166-csv").read_rows()   # 282 rows, typed
 ```
 
-Validate resource by resource, as above: each of those five is VALID. `frictionless validate datapackage.json` on the whole package exits 1 with frictionless 5.21, because of two defects in its Parquet support, not in the files: its type detection fails on the list columns of `iso3166.parquet`, and it cannot measure a Parquet file's size, so it reports `countries_by_region.parquet` (3450 bytes, matching its `hash`) with a `byte-count` error. `pyarrow` reads both Parquet files as shown above.
+Validate resource by resource, as above: each of those five is VALID. `frictionless validate datapackage.json` on the whole package exits 1 with frictionless 5.21, because of two defects in its Parquet support, not in the files: its type detection fails on the list columns of `iso3166.parquet`, and it cannot measure a Parquet file's size, so it reports `countries_by_region.parquet` with a `byte-count` error although the file matches the `bytes` and `hash` that `datapackage.json` records for it (`gen_datapackage.py --check` verifies both). `pyarrow` reads both Parquet files as shown above.
 
 ### Comparison semantics and the build pin
 
@@ -822,7 +822,7 @@ What the numbers say:
 - **A current alias would have answered all four dates the same.** `is_eu` over the 252 entries gives 27 today. A fact table dated 1990 joined on `is_eu` mislabels 16 countries that were not yet members and the UK, which was.
 - **"Uses the euro" is not "is in the eurozone".** 36 entries list `EUR`; 21 are members. The other 15 are microstates and overseas territories (`AD`, `MC`, `SM`, `VA`, `ME`, the French departments and collectivities) that use the euro without membership. The registry keeps both facts.
 
-**What the example costs to store.** The example reads one file, `iso3166.parquet`: 44,233 bytes on disk for 282 rows (252 active entries and 30 withdrawn) in 26 columns, about 157 bytes per row, measured at v1.14.0 with PyArrow 26.0.0 (`wc -c iso3166.parquet`; Parquet bytes depend on the PyArrow version). Loaded into pandas 3.1.1 and measured with `memory_usage(deep=True)`, the same table takes 388,327 bytes in memory, about 1,377 bytes per row, because the club cells and the list columns are strings and lists. The ISO 4217 registry's `orders-5k` example reports 93 bytes per order in memory. The two numbers answer different questions. An orders table grows with the business, so its per-row cost is the number to budget. The country table does not grow with it: it is a fixed lookup of 282 rows that every order joins to, held once per process however many orders reference it. The countries are the smaller join table, and the cost to plan for is the join, not the table.
+**What the example costs to store.** The example reads one file, `iso3166.parquet`: 282 rows (252 active entries and 30 withdrawn) in 26 columns. This README gives no byte size for it: the file's bytes depend on the PyArrow version and change at every regeneration, and its size in memory depends on the pandas version, so any figure here would drift unchecked. Measure it where it matters (`wc -c iso3166.parquet`; `memory_usage(deep=True)` after loading). In memory the table costs more per row than on disk, because the club cells and the list columns are strings and lists. An orders table, like the ISO 4217 registry's `orders-5k` example, grows with the business, so its per-row cost is the number to budget. The country table does not grow with it: it is a fixed lookup of 282 rows that every order joins to, held once per process however many orders reference it. The countries are the smaller join table, and the cost to plan for is the join, not the table.
 
 ### Which countries were active in 1990?
 
@@ -1047,7 +1047,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (973 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (975 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1062,12 +1062,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 973 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 975 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1309** |
+| **Total** | | **1311** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1394,6 +1394,7 @@ iso3166/
     test_validate_snapshot_value.py         # validate.py's snapshot-value layer fails on one wrong value in each of seven fields
     test_verification_report_evidence.py    # The report records every gate command, exit code and the log hash
     test_readme_introduced_counts.py        # Every README sentence counting `introduced` values carries the numbers of iso3166.json and the evidence ledger
+    test_readme_no_byte_sizes.py            # README states no byte size that no check verifies
     test_readme_withdrawal_counts.py        # README and PROVENANCE withdrawal_date counts follow the ledger; the DD sample and examples are the registry's DD
     test_readme_vendored_iso4217.py         # README section 9, the vendored ISO 4217 snapshot: paths exist, commands name real tools and flags, counts are the snapshot's
     test_release_pattern.py                 # Release-pattern properties
