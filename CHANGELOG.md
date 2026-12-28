@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.11] — 2026-12-28
+
 README truth pass. The README said 25 withdrawn entries where `iso3166.json` holds 30 (25 withdrawn-only codes plus the 5 dual-status codes `AI`, `BQ`, `BY`, `GE`, `SK`), and 11 version sites where `tools/version_axes.json` lists 12. Both are corrected, and `tools/check_docs_match_tree.py` now computes those numbers from the tree, so they cannot drift again. A new "Known traps" table names the mistakes the data invites, and `docs/JOINS.md` states the boundary convention (#104).
 
 Consumer impact: none. No data value or API behaviour changes; documentation corrections and new checks.
