@@ -7,7 +7,7 @@ independently. They share eight invariants and diverge on one step.
 This document captures both.
 
 - ISO 4217 (`scripts/release.sh`, two axes, eleven version sites)
-- ISO 3166 (`scripts/release.sh`, one axis, eight version sites)
+- ISO 3166 (`scripts/release.sh`, one axis, twelve version sites)
 - Exchange Calendar (`scripts/release.sh`, three sites, two workflows)
 - ISO 10383 (`scripts/release.sh`, eight version sites, one polled workflow)
 
@@ -1118,7 +1118,7 @@ based check, not just mojibake.
 ## What this document does not cover
 
 - Specific `release.sh` implementations. See the three repos.
-- The eight version sites that ISO 4217 tracks, or the eleven that
+- The eight version sites that ISO 4217 tracks, or the twelve that
   ISO 3166 tracks. See `axes.json` in each repo.
 - The versioning policy (semver, what counts as major / minor /
   patch). See `CONTRIBUTING.md` in each repo.

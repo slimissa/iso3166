@@ -34,6 +34,11 @@ Checks:
       are not also active" in README, QUERIES.md, PROVENANCE.md and the four
       wrapper docstrings, and "K of the N withdrawn-only codes" (null
       `introduced`), against iso3166.json.
+  (r) v1.15.11: the version-site counts, computed from
+      tools/version_axes.json: the README at-a-glance row (sites, bumped by
+      release.sh, regenerated), Section 16 ("held by N files", "writes the N
+      sites with `bumped: true` (1, 2, 4 to 8)", "The other N"), and the
+      ISO 3166 figures of docs/RELEASE_PATTERN.md.
 
 "Matches VERSION" means: major.minor equal to VERSION's, or to the newest
 CHANGELOG heading's when that is newer (staged release, as in
@@ -254,6 +259,60 @@ def check_withdrawn_only(root: Path, c: dict, rec) -> None:
         bad or "no withdrawn-only count found", f"{wo} withdrawn-only, {won} with null introduced")
 
 
+def version_sites(root: Path) -> dict:
+    """Counts of tools/version_axes.json (check r)."""
+    try:
+        sites = json.loads(read(root, "tools/version_axes.json"))["sites"]
+    except (ValueError, KeyError) as exc:
+        raise Fatal(f"tools/version_axes.json: {exc}")
+    return {
+        "sites": len(sites),
+        "bumped": [i for i, s in enumerate(sites, 1) if s.get("bumped")],
+        "generated": len([s for s in sites if s.get("generated_by")]),
+    }
+
+
+def expand(spec: str) -> list[int]:
+    """'1, 2, 4 to 8' -> [1, 2, 4, 5, 6, 7, 8]; [] if it is not such a list."""
+    out = []
+    for part in (x.strip() for x in spec.split(",")):
+        m = re.fullmatch(r"(\d+)(?: to (\d+))?", part)
+        if not m:
+            return []
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        out.extend(range(a, b + 1))
+    return out
+
+
+def check_version_sites(root: Path, readme: str, rec) -> None:
+    """(r): every version-site count against tools/version_axes.json."""
+    v = version_sites(root)
+    n, bumped, gen = v["sites"], v["bumped"], v["generated"]
+    m = re.findall(r"^\| \*\*Version sites\*\* \| (\d+) files carry the version\b[^|]*?"
+                   r"bumps (\d+) of them and (\d+) more follow from regeneration", readme, re.M)
+    want = (n, len(bumped), gen)
+    rec(bool(m) and all(tuple(int(x) for x in t) == want for t in m),
+        "README at-a-glance version-site row matches tools/version_axes.json",
+        m or "no '| **Version sites** |' row", want)
+    sect = readme.split("## 16. Versioning", 1)[-1].split("\n## 17.", 1)[0]
+    held = [words_to_int(w) for w in re.findall(r"held by (\w+) files", sect)]
+    writes = re.findall(r"writes the (\w+) sites with `bumped: true` \(([^)]*)\)", sect)
+    other = [words_to_int(w) for w in re.findall(r"The other (\w+) are not bumped by hand", sect)]
+    got = (held, [(words_to_int(w), expand(lst)) for w, lst in writes], other)
+    ok = (bool(held) and all(x == n for x in held)
+          and bool(writes) and all(c == len(bumped) and lst == bumped for c, lst in got[1])
+          and bool(other) and all(x == n - len(bumped) for x in other))
+    rec(ok, "README Section 16 version-site counts match tools/version_axes.json",
+        got, (n, (len(bumped), bumped), n - len(bumped)))
+    rp = read(root, "docs/RELEASE_PATTERN.md")
+    m = [words_to_int(w) for w in re.findall(
+        r"ISO 3166 \(`scripts/release\.sh`, one axis, (\w+) version sites\)", rp)]
+    m += [words_to_int(w) for w in re.findall(r"the (\w+) that\s+ISO 3166 tracks", rp)]
+    rec(len(m) == 2 and all(x == n for x in m),
+        "RELEASE_PATTERN.md ISO 3166 version-site counts match tools/version_axes.json",
+        m or "no ISO 3166 version-site count", n)
+
+
 def run(root: Path) -> list[tuple[bool, str]]:
     out: list[tuple[bool, str]] = []
 
@@ -407,6 +466,8 @@ def run(root: Path) -> list[tuple[bool, str]]:
     check_entry_counts(readme, counts, rec)
     # (q) v1.15.11: the withdrawn-only count across docs and docstrings.
     check_withdrawn_only(root, counts, rec)
+    # (r) v1.15.11: the version-site counts.
+    check_version_sites(root, readme, rec)
     return out
 
 
