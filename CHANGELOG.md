@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.12] — 2026-12-28
+
 `currency_at` no longer answers EUR before a euro-area member joined. It returned an entry's current currency for any date inside the entry's lifetime, so `currency_at("DE", "1990-01-01")` answered `["EUR"]` nine years before the euro existed. The tree knows when each euro-area member joined (the first `from` of its `eurozone_membership`, each an `adopted` record in `tools/club_evidence.json`), and all four wrappers and the repository CLI now use it, for EUR only. The README also drops the byte sizes no check verified.
 
 Consumer impact: behaviour change. `currency_at` returns `None` (not `["EUR"]`) for a euro-area member before its adoption date: JavaScript `null`, Go `nil, false`, Rust `None`, CLI exit 4. For example `DE` before 1999-01-01 and `HR` before 2023-01-01. Unchanged: dates on or after adoption, entries that use EUR without being euro-area members (`ME`, `AD`, `MC`, `SM`, `VA`, territories), every other currency (still the current one, not historical) and withdrawn codes (`DD` on 1990-01-01 is still `["EUR"]`). No data value changes.
