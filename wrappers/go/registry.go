@@ -877,11 +877,21 @@ func (r *CountryRegistry) ActiveOn(date string) (map[string]*bool, error) {
 }
 
 // CurrencyAt returns the currency in force on date (YYYY-MM-DD),
-// bounded by the entry's lifetime. The tree stores no currency history,
-// so the list is the entry's current currency_codes.
+// bounded by the entry's lifetime. Not historical, EUR excepted: the
+// tree stores no currency history, so the list is the entry's current
+// currency_codes.
 //
-// Active with Introduced: ok == false before it, else CurrencyCodes (DE
-// in 1990 returns ["EUR"], not DEM). Active without Introduced (source
+// Active with Introduced: ok == false before it, else CurrencyCodes.
+// EUR (v1.15.12): if CurrencyCodes contains EUR and the entry has a
+// eurozone_membership range, ok == false before the first range's from
+// (DE in 1990 cannot answer; it is not ["EUR"]). The rule counts from
+// euro adoption as currency (currency of account), not from euro cash:
+// DE answers ["EUR"] from 1999-01-01, before the 2002-01-01 notes and
+// coins. Each from is an
+// adopted record in tools/club_evidence.json (club eurozone, boundary
+// from). An entry that uses EUR without being a member (ME, AD, MC, SM,
+// VA, territories) is unchanged. Every other currency is still not
+// historical. Active without Introduced (source
 // silent): ok == false. Withdrawn: ok == false after withdrawal_date (or
 // before a known Introduced), else the union of the terminal
 // successors' current currencies. For withdrawn entries, returns the
@@ -897,6 +907,9 @@ func (r *CountryRegistry) CurrencyAt(code, date string) ([]string, bool) {
 	c := dqNorm(code)
 	if e, ok := r.byAlpha2[c]; ok {
 		if e.Introduced == nil || date < *e.Introduced || e.CurrencyCodes == nil {
+			return nil, false
+		}
+		if before, ok := beforeEuro(e.CurrencyCodes, r.clubs[c].eurozone, date); ok && before {
 			return nil, false
 		}
 		return append([]string{}, e.CurrencyCodes...), true
@@ -959,4 +972,27 @@ func (r *CountryRegistry) RegionCountries(region, subregion string) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// beforeEuro reports whether date falls before a euro-area member joined:
+// codes contain EUR, the entry has eurozone ranges, and date is before
+// the earliest from. ok is false when the rule does not apply.
+func beforeEuro(codes []string, euro []clubRange, date string) (before, ok bool) {
+	hasEUR := false
+	for _, cc := range codes {
+		if cc == "EUR" {
+			hasEUR = true
+			break
+		}
+	}
+	if !hasEUR || len(euro) == 0 {
+		return false, false
+	}
+	first := euro[0].from
+	for _, rg := range euro[1:] {
+		if rg.from < first {
+			first = rg.from
+		}
+	}
+	return date < first, true
 }

@@ -215,3 +215,34 @@ func fmtStr(s *string) string {
 	}
 	return *s
 }
+
+// v1.15.12: a euro-area member does not answer EUR before its first
+// eurozone_membership from; everything else is unchanged.
+func TestCurrencyAtEuroAdoption(t *testing.T) {
+	r := mustLoad(t)
+	for _, c := range []struct {
+		code, date string
+		want       []string // nil: ok == false
+	}{
+		{"DE", "1990-01-01", nil},
+		{"DE", "1998-12-31", nil},
+		{"DE", "1999-01-01", []string{"EUR"}},
+		{"DE", "2000-06-01", []string{"EUR"}}, // currency of account; euro cash came 2002-01-01
+		{"HR", "2022-12-31", nil},
+		{"HR", "2023-01-01", []string{"EUR"}},
+		{"ME", "2007-01-01", []string{"EUR"}}, // uses EUR, not a member
+		{"DD", "1990-01-01", []string{"EUR"}}, // withdrawn path unchanged
+		{"VE", "2000-01-01", []string{"VES"}}, // other currencies not historical
+	} {
+		got, ok := r.CurrencyAt(c.code, c.date)
+		if c.want == nil {
+			if ok {
+				t.Errorf("CurrencyAt(%s, %s) = %v, true; want ok == false", c.code, c.date, got)
+			}
+			continue
+		}
+		if !ok || len(got) != len(c.want) || got[0] != c.want[0] {
+			t.Errorf("CurrencyAt(%s, %s) = %v, %v; want %v", c.code, c.date, got, ok, c.want)
+		}
+	}
+}

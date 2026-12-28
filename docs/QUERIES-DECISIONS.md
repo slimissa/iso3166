@@ -261,6 +261,17 @@ If a later release wants the historical currency of a withdrawn entry, that is
 a separate release and needs a source for currency history, which the tree
 does not have.
 
+**Amendment, 2026-12-28 (after v1.15.11): no EUR before the euro.** The club data
+gives one piece of currency history the tree can defend: the day each
+euro-area member joined, an `adopted` record in `tools/club_evidence.json`
+for every `eurozone_membership` `from`. `currency_at` now uses it, for EUR
+only. An active entry whose `currency_codes` contain `EUR` and that has a
+`eurozone_membership` range answers `None` before the first range's `from`:
+`currency_at("DE", "1990-01-01")` is `None`, not `["EUR"]`. It still does not
+answer `DEM`, because the tree does not store it. Entries that use EUR without
+being members (`ME`, `AD`, `MC`, `SM`, `VA`, territories), other currencies and
+the withdrawn path (`DD` on 1990-01-01 is still `["EUR"]`) are unchanged.
+
 ## Why club memberships are arrays on the entry
 
 The four clubs (EU, EEA, eurozone, EU customs union) are stored on every active

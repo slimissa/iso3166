@@ -401,17 +401,30 @@ class DerivedQueries:
     # ------------------------------------------------------------
 
     def currency_at(self, code: str, date: str) -> Optional[list]:
-        """Not historical: the entry's current currency, inside its lifetime.
+        """Not historical: the current currency inside the lifetime (EUR excepted).
 
         currency_at(code: str, date: str) -> list[str] | None
 
         Currency in force on ``date``, bounded by the entry's lifetime
         (v1.11.1). The tree stores no currency history, so the list is
-        the entry's *current* ``currency_codes``.
+        the entry's *current* ``currency_codes``. One exception (v1.15.12):
+        a euro-area member does not answer EUR before it joined.
 
         * Active entry with ``introduced``: None before ``introduced``,
-          else its ``currency_codes`` (DE in 1990 returns ['EUR'], not
-          DEM: the lifetime is exact, the currency is not historical).
+          else its ``currency_codes``.
+        * EUR (v1.15.12): if those codes contain EUR and the entry has a
+          ``eurozone_membership`` range, None before the first range's
+          ``from`` (DE in 1990 is None, not ['EUR']; this registry does
+          not know it was DEM). The rule counts
+          from euro adoption as currency (currency of account), not from euro cash:
+          DE answers ['EUR'] from 1999-01-01, although euro notes and coins
+          came on 2002-01-01. Each ``from`` is an adopted record in
+          ``tools/club_evidence.json`` (club ``eurozone``, boundary
+          ``from``). An entry that uses EUR without being a member
+          (ME, AD, MC, SM, VA, territories) is unchanged: it still
+          answers ['EUR'] from ``introduced`` on.
+        * Every other currency is still not historical: the current
+          codes, whatever the date.
         * Active entry without ``introduced`` (source silent): None.
         * Withdrawn entry: None after ``withdrawal_date`` (or before a
           known ``introduced``); otherwise the sorted union of the
@@ -431,6 +444,18 @@ class DerivedQueries:
         ['EUR']
         >>> reg.currency_at("DE", "1970-01-01") is None  # before introduced
         True
+        >>> reg.currency_at("DE", "1990-01-01") is None  # before the euro
+        True
+        >>> reg.currency_at("DE", "1999-01-01")
+        ['EUR']
+        >>> reg.currency_at("DE", "2000-06-01")  # currency of account; cash 2002
+        ['EUR']
+        >>> reg.currency_at("HR", "2022-12-31") is None
+        True
+        >>> reg.currency_at("HR", "2023-01-01")
+        ['EUR']
+        >>> reg.currency_at("ME", "2007-01-01")  # uses EUR, not a member
+        ['EUR']
         >>> reg.currency_at("DD", "1990-01-01")  # successor's currency
         ['EUR']
         >>> reg.currency_at("DD", "1990-10-31") is None  # after withdrawal
@@ -447,7 +472,13 @@ class DerivedQueries:
         if act is not None:
             if act.introduced is None or date < act.introduced:
                 return None
-            return None if act.currency_codes is None else list(act.currency_codes)
+            if act.currency_codes is None:
+                return None
+            if "EUR" in act.currency_codes:
+                euro = self._clubs.get(c, {}).get("eurozone_membership", ())
+                if euro and date < min(frm for frm, _to in euro):
+                    return None
+            return list(act.currency_codes)
         wd = next((w for w in self._withdrawn if w.alpha_2 == c), None)
         if wd is None or not wd.withdrawal_date or date > wd.withdrawal_date:
             return None

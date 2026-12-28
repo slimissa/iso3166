@@ -99,3 +99,19 @@ test("alpha_4 and reservation are carried by withdrawn entries only", () => {
   assert.deepEqual(got, want);
   assert.ok(reg.allActive().every((c) => c.alpha_4 === null && c.reservation === null));
 });
+
+test("currencyAt: no EUR before a euro-area member joined (v1.15.12)", () => {
+  assert.equal(reg.currencyAt("DE", "1990-01-01"), null);
+  assert.equal(reg.currencyAt("DE", "1998-12-31"), null);
+  assert.deepEqual([...reg.currencyAt("DE", "1999-01-01")], ["EUR"]);
+  // currency of account from 1999-01-01; euro cash came 2002-01-01
+  assert.deepEqual([...reg.currencyAt("DE", "2000-06-01")], ["EUR"]);
+  assert.equal(reg.currencyAt("HR", "2022-12-31"), null);
+  assert.deepEqual([...reg.currencyAt("HR", "2023-01-01")], ["EUR"]);
+  // uses EUR without being a member: unchanged
+  assert.deepEqual([...reg.currencyAt("ME", "2007-01-01")], ["EUR"]);
+  // the withdrawn path is unchanged: DD answers its successor's currency
+  assert.deepEqual([...reg.currencyAt("DD", "1990-01-01")], ["EUR"]);
+  // other currencies are still not historical
+  assert.deepEqual([...reg.currencyAt("VE", "2000-01-01")], ["VES"]);
+});

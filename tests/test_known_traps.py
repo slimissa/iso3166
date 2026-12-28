@@ -31,7 +31,7 @@ NEEDED = ["README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "scripts", 
           "tools", "docs", "iso3166.json", "datapackage.json", "wrappers",
           "iso3166.sql", "club_memberships.csv"]
 
-CURRENCY = "README Known traps: the currency_at example holds"
+CURRENCY = "README Known traps: the currency_at examples hold"
 CS = "README Known traps: the CS row matches the CS entry"
 DUAL = "README Known traps: the dual-status codes match iso3166.json"
 REGION = "README Known traps: the null-region codes have a null region"
@@ -91,8 +91,11 @@ def test_the_checks_exist_and_pass_on_this_tree():
 
 
 @pytest.mark.parametrize("name,pattern,repl", [
-    (CURRENCY, r'(returns `\[)"EUR"(\]`: the entry)', r'\1"DEM"\2'),
-    (CURRENCY, r'(`currency_at\("DE", ")1990-01-01', r"\g<1>1970-01-01"),
+    # v1.15.12: the pre-1.15.12 answer for a euro-area member is now wrong
+    (CURRENCY, r'(`currency_at\("DE", "1990-01-01"\)` returns )`None`', r'\1`["EUR"]`'),
+    (CURRENCY, r'(`currency_at\("DE", ")1990-01-01(".{0,3}` returns `None`)', r"\g<1>1999-01-01\2"),
+    (CURRENCY, r'(`currency_at\("VE", "2000-01-01"\)` returns `\[)"VES"', r'\1"VEB"'),
+    (CURRENCY, r'(`currency_at\("AD", "1990-01-01"\)` returns )`\["EUR"\]`', r"\1`None`"),
     (CS, r"(Serbia and Montenegro \(`)CSXX(`\))", r"\1CSHH\2"),
     (CS, r"(resolve it to )`CZ` and `SK`", r"\1`CZ`"),
     (DUAL, r"`AI`, `BQ`, `BY`, `GE` and `SK` are both", "`AI`, `BQ`, `BY` and `GE` are both"),
@@ -121,6 +124,11 @@ def test_a_dropped_row_fails(tree):
 
 @pytest.mark.parametrize("name,mutate", [
     (CURRENCY, lambda c: entry(c, "active", "DE").update(currency_codes=["DEM"])),
+    # DE without its euro-area range: the README's None for 1990 is now wrong
+    (CURRENCY, lambda c: entry(c, "active", "DE").update(eurozone_membership=[])),
+    # AD given one: the README's ["EUR"] for 1990 is now wrong
+    (CURRENCY, lambda c: entry(c, "active", "AD").update(
+        eurozone_membership=[{"from": "2002-01-01", "to": None}])),
     (CS, lambda c: entry(c, "withdrawn", "CS").update(note="Serbia and Montenegro.")),
     (DUAL, lambda c: c["withdrawn"].remove(entry(c, "withdrawn", "AI"))),
     (REGION, lambda c: entry(c, "active", "XK").update(region="Europe")),
@@ -151,3 +159,24 @@ def test_the_cli_currency_at_help_opens_with_not_historical(path):
     m = re.search(r'add_parser\("currency-at",[^)]*?help="([^"]*)"', text, re.S)
     assert m, "no currency-at help"
     assert m.group(1).startswith("Not historical:")
+
+
+def test_the_checker_evaluates_currency_at_as_the_wrapper_does():
+    """check (s) reimplements currency_at for active entries; it must
+    agree with wrappers/python on every active entry and a spread of dates
+    around each euro-area start."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    sys.path.insert(0, str(ROOT / "wrappers" / "python"))
+    import check_docs_match_tree as chk
+    from iso3166 import CountryRegistry
+    reg = CountryRegistry()
+    data = json.loads((ROOT / "iso3166.json").read_text(encoding="utf-8"))
+    dates = {"1970-01-01", "1990-01-01", "2000-01-01", "2026-01-01"}
+    for e in data["countries"]["active"]:
+        for r in e.get("eurozone_membership") or []:
+            y = int(r["from"][:4])
+            dates |= {r["from"], f"{y - 1}-12-31"}
+    for e in data["countries"]["active"]:
+        for d in sorted(dates):
+            assert chk.active_currency_at(e, d) == reg.currency_at(e["alpha_2"], d), \
+                (e["alpha_2"], d)

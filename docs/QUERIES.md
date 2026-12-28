@@ -116,68 +116,76 @@ field and array the answer is read from.
 | E85 | `calling_code_for` | `["nonsense"]` | `[]` | exact | `calling_codes` (active) |
 | E86 | `calling_code_for` | `[""]` | `[]` | exact | `calling_codes` (active) |
 | E87 | `currency_at` | `["DE", "2000-01-01"]` | `["EUR"]` | lifetime-bounded (current currency) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E88 | `currency_at` | `["DE", "1990-01-01"]` | `["EUR"]` | lifetime-bounded (current currency) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E89 | `currency_at` | `["PA", "2000-01-01"]` | `["PAB", "USD"]` | lifetime-bounded (current currency) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E90 | `currency_at` | `["DE", "1970-01-01"]` | `null` | exact (before `introduced`) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E91 | `currency_at` | `["BJ", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E92 | `currency_at` | `["AQ", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E93 | `currency_at` | `["EU", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E94 | `currency_at` | `["DD", "1990-01-01"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E95 | `currency_at` | `["DD", "1990-10-30"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E96 | `currency_at` | `["DD", "1990-10-31"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E97 | `currency_at` | `["DD", "1991-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E98 | `currency_at` | `["YU", "2003-07-23"]` | `["EUR", "RSD"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E99 | `currency_at` | `["YU", "2004-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E100 | `currency_at` | `["AN", "2010-11-30"]` | `["USD", "XCG"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E101 | `currency_at` | `["AN", "2010-12-01"]` | `["USD", "XCG"]` | successor's currency | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E102 | `currency_at` | `["SU", "2000-01-01"]` | `null` | unknown (no successor) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E103 | `currency_at` | `["DE", "2000-13-01"]` | `null` | exact (malformed date) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E104 | `currency_at` | `["ZZ", "2000-01-01"]` | `null` | exact (unknown code) | `introduced`, `currency_codes` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
-| E105 | `region_countries` | `["Europe", "Western Europe"]` | `["AT", "BE", "CH", "DE", "FR", "LI", "LU", "MC", "NL"]` | exact | `region`, `subregion` (active) |
-| E106 | `region_countries` | `["europe", "western europe"]` | `["AT", "BE", "CH", "DE", "FR", "LI", "LU", "MC", "NL"]` | exact | `region`, `subregion` (active) |
-| E107 | `region_countries` | `["Americas", "Northern America"]` | `["BM", "CA", "GL", "PM", "US"]` | exact | `region`, `subregion` (active) |
-| E108 | `region_countries` | `["Antarctica"]` | `[]` | exact | `region`, `subregion` (active) |
-| E109 | `region_countries` | `["Nonexistent"]` | `[]` | exact | `region`, `subregion` (active) |
-| E110 | `is_active_on` | `["DE", "1990-01-01"]` | `true` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E111 | `is_active_on` | `["DE", "1970-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E112 | `is_active_on` | `["BJ", "2000-01-01"]` | `null` | unknown (source silent) | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E113 | `is_active_on` | `["DD", "1990-01-01"]` | `true` | exact (withdrawn: end date only) | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E114 | `is_active_on` | `["DD", "1990-10-31"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E115 | `is_active_on` | `["YU", "2010-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E116 | `is_active_on` | `["ZZ", "2000-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E117 | `is_active_on` | `["EU", "2000-01-01"]` | `null` | unknown (not officially assigned) | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E118 | `is_active_on` | `["DD", "1800-01-01"]` | `null` | unknown (before 1974) | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E119 | `is_active_on` | `["AN", "2010-12-10"]` | `true` | exact (withdrawn: end date only) | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E120 | `is_active_on` | `["AN", "2010-12-16"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
-| E121 | `is_eu_member_at` | `["GB", "2010-01-01"]` | `true` | exact | `eu_membership` (active) |
-| E122 | `is_eu_member_at` | `["GB", "2023-01-01"]` | `false` | exact | `eu_membership` (active) |
-| E123 | `is_eu_member_at` | `["GB", "2020-01-31"]` | `true` | exact (range boundary, inclusive) | `eu_membership` (active) |
-| E124 | `is_eu_member_at` | `["GB", "2020-02-01"]` | `false` | exact | `eu_membership` (active) |
-| E125 | `is_eu_member_at` | `["GR", "1980-01-01"]` | `false` | exact | `eu_membership` (active) |
-| E126 | `is_eu_member_at` | `["GR", "2000-01-01"]` | `true` | exact | `eu_membership` (active) |
-| E127 | `is_eu_member_at` | `["DE", "1950-01-01"]` | `false` | exact | `eu_membership` (active) |
-| E128 | `is_eu_member_at` | `["DE", "2000-02-29"]` | `true` | exact (leap day is a real date) | `eu_membership` (active) |
-| E129 | `is_eu_member_at` | `["ZZ", "2000-01-01"]` | `false` | exact (unknown code) | `eu_membership` (active) |
-| E130 | `is_eea_member_at` | `["GB", "2020-12-31"]` | `true` | exact (range boundary, inclusive) | `eea_membership` (active) |
-| E131 | `is_eea_member_at` | `["GB", "2021-01-01"]` | `false` | exact | `eea_membership` (active) |
-| E132 | `is_eea_member_at` | `["BG", "2010-01-01"]` | `true` | exact (provisional application) | `eea_membership` (active) |
-| E133 | `is_eea_member_at` | `["NO", "1994-01-01"]` | `true` | exact (range boundary, inclusive) | `eea_membership` (active) |
-| E134 | `is_eurozone_member_at` | `["GR", "2000-01-01"]` | `false` | exact | `eurozone_membership` (active) |
-| E135 | `is_eurozone_member_at` | `["GR", "2000-12-31"]` | `false` | exact (range boundary, inclusive) | `eurozone_membership` (active) |
-| E136 | `is_eurozone_member_at` | `["GR", "2001-01-01"]` | `true` | exact (range boundary, inclusive) | `eurozone_membership` (active) |
-| E137 | `is_eurozone_member_at` | `["GR", "2002-01-01"]` | `true` | exact | `eurozone_membership` (active) |
-| E138 | `is_eurozone_member_at` | `["BG", "2025-12-31"]` | `false` | exact | `eurozone_membership` (active) |
-| E139 | `is_eurozone_member_at` | `["BG", "2026-01-01"]` | `true` | exact (range boundary, inclusive) | `eurozone_membership` (active) |
-| E140 | `is_in_customs_union_at` | `["GB", "2010-01-01"]` | `true` | exact | `customs_union` (active) |
-| E141 | `is_in_customs_union_at` | `["GB", "2023-01-01"]` | `false` | exact | `customs_union` (active) |
-| E142 | `is_in_customs_union_at` | `["TR", "1995-12-30"]` | `false` | exact | `customs_union` (active) |
-| E143 | `is_in_customs_union_at` | `["TR", "1995-12-31"]` | `true` | exact (range boundary, inclusive) | `customs_union` (active) |
-| E144 | `is_eea_member_at` | `["BG", "2012-01-01"]` | `true` | exact (formal range) | `eea_membership` (active) |
-| E145 | `is_eea_member_at` | `["BG", "2005-01-01"]` | `false` | exact (before provisional application) | `eea_membership` (active) |
-| E146 | `is_eea_member_at` | `["BG", "2007-07-31"]` | `false` | exact (day before provisional application) | `eea_membership` (active) |
-| E147 | `is_eea_member_at` | `["BG", "2007-08-01"]` | `true` | exact (first day of provisional application) | `eea_membership` (active) |
-| E148 | `is_eea_member_at` | `["CY", "2005-01-01"]` | `true` | exact (provisional application) | `eea_membership` (active) |
-| E149 | `is_eea_member_at` | `["CY", "2003-01-01"]` | `false` | exact (before provisional application) | `eea_membership` (active) |
+| E88 | `currency_at` | `["DE", "1990-01-01"]` | `null` | unknown (before euro adoption) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E89 | `currency_at` | `["DE", "1998-12-31"]` | `null` | unknown (before euro adoption) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E90 | `currency_at` | `["DE", "1999-01-01"]` | `["EUR"]` | exact (euro adoption day) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E91 | `currency_at` | `["HR", "2022-12-31"]` | `null` | unknown (before euro adoption) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E92 | `currency_at` | `["HR", "2023-01-01"]` | `["EUR"]` | exact (euro adoption day) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E93 | `currency_at` | `["BG", "2025-12-31"]` | `null` | unknown (before euro adoption) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E94 | `currency_at` | `["BG", "2026-01-01"]` | `["EUR"]` | exact (euro adoption day) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E95 | `currency_at` | `["ME", "2007-01-01"]` | `["EUR"]` | lifetime-bounded (uses EUR, not a member) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E96 | `currency_at` | `["AD", "1990-01-01"]` | `["EUR"]` | lifetime-bounded (uses EUR, not a member) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E97 | `currency_at` | `["PA", "2000-01-01"]` | `["PAB", "USD"]` | lifetime-bounded (current currency) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E98 | `currency_at` | `["DE", "1970-01-01"]` | `null` | exact (before `introduced`) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E99 | `currency_at` | `["BJ", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E100 | `currency_at` | `["AQ", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E101 | `currency_at` | `["EU", "2000-01-01"]` | `null` | unknown (`introduced` is null) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E102 | `currency_at` | `["DD", "1990-01-01"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E103 | `currency_at` | `["DD", "1990-10-30"]` | `["EUR"]` | successor's currency | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E104 | `currency_at` | `["DD", "1990-10-31"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E105 | `currency_at` | `["DD", "1991-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E106 | `currency_at` | `["YU", "2003-07-23"]` | `["EUR", "RSD"]` | successor's currency | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E107 | `currency_at` | `["YU", "2004-01-01"]` | `null` | exact (after withdrawal) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E108 | `currency_at` | `["AN", "2010-11-30"]` | `["USD", "XCG"]` | successor's currency | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E109 | `currency_at` | `["AN", "2010-12-01"]` | `["USD", "XCG"]` | successor's currency | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E110 | `currency_at` | `["SU", "2000-01-01"]` | `null` | unknown (no successor) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E111 | `currency_at` | `["DE", "2000-13-01"]` | `null` | exact (malformed date) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E112 | `currency_at` | `["ZZ", "2000-01-01"]` | `null` | exact (unknown code) | `introduced`, `currency_codes`, `eurozone_membership` (active); `withdrawal_date`, `replaced_by` (withdrawn) |
+| E113 | `region_countries` | `["Europe", "Western Europe"]` | `["AT", "BE", "CH", "DE", "FR", "LI", "LU", "MC", "NL"]` | exact | `region`, `subregion` (active) |
+| E114 | `region_countries` | `["europe", "western europe"]` | `["AT", "BE", "CH", "DE", "FR", "LI", "LU", "MC", "NL"]` | exact | `region`, `subregion` (active) |
+| E115 | `region_countries` | `["Americas", "Northern America"]` | `["BM", "CA", "GL", "PM", "US"]` | exact | `region`, `subregion` (active) |
+| E116 | `region_countries` | `["Antarctica"]` | `[]` | exact | `region`, `subregion` (active) |
+| E117 | `region_countries` | `["Nonexistent"]` | `[]` | exact | `region`, `subregion` (active) |
+| E118 | `is_active_on` | `["DE", "1990-01-01"]` | `true` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E119 | `is_active_on` | `["DE", "1970-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E120 | `is_active_on` | `["BJ", "2000-01-01"]` | `null` | unknown (source silent) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E121 | `is_active_on` | `["DD", "1990-01-01"]` | `true` | exact (withdrawn: end date only) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E122 | `is_active_on` | `["DD", "1990-10-31"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E123 | `is_active_on` | `["YU", "2010-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E124 | `is_active_on` | `["ZZ", "2000-01-01"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E125 | `is_active_on` | `["EU", "2000-01-01"]` | `null` | unknown (not officially assigned) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E126 | `is_active_on` | `["DD", "1800-01-01"]` | `null` | unknown (before 1974) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E127 | `is_active_on` | `["AN", "2010-12-10"]` | `true` | exact (withdrawn: end date only) | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E128 | `is_active_on` | `["AN", "2010-12-16"]` | `false` | exact | `introduced` (active); `withdrawal_date` (withdrawn) |
+| E129 | `is_eu_member_at` | `["GB", "2010-01-01"]` | `true` | exact | `eu_membership` (active) |
+| E130 | `is_eu_member_at` | `["GB", "2023-01-01"]` | `false` | exact | `eu_membership` (active) |
+| E131 | `is_eu_member_at` | `["GB", "2020-01-31"]` | `true` | exact (range boundary, inclusive) | `eu_membership` (active) |
+| E132 | `is_eu_member_at` | `["GB", "2020-02-01"]` | `false` | exact | `eu_membership` (active) |
+| E133 | `is_eu_member_at` | `["GR", "1980-01-01"]` | `false` | exact | `eu_membership` (active) |
+| E134 | `is_eu_member_at` | `["GR", "2000-01-01"]` | `true` | exact | `eu_membership` (active) |
+| E135 | `is_eu_member_at` | `["DE", "1950-01-01"]` | `false` | exact | `eu_membership` (active) |
+| E136 | `is_eu_member_at` | `["DE", "2000-02-29"]` | `true` | exact (leap day is a real date) | `eu_membership` (active) |
+| E137 | `is_eu_member_at` | `["ZZ", "2000-01-01"]` | `false` | exact (unknown code) | `eu_membership` (active) |
+| E138 | `is_eea_member_at` | `["GB", "2020-12-31"]` | `true` | exact (range boundary, inclusive) | `eea_membership` (active) |
+| E139 | `is_eea_member_at` | `["GB", "2021-01-01"]` | `false` | exact | `eea_membership` (active) |
+| E140 | `is_eea_member_at` | `["BG", "2010-01-01"]` | `true` | exact (provisional application) | `eea_membership` (active) |
+| E141 | `is_eea_member_at` | `["NO", "1994-01-01"]` | `true` | exact (range boundary, inclusive) | `eea_membership` (active) |
+| E142 | `is_eurozone_member_at` | `["GR", "2000-01-01"]` | `false` | exact | `eurozone_membership` (active) |
+| E143 | `is_eurozone_member_at` | `["GR", "2000-12-31"]` | `false` | exact (range boundary, inclusive) | `eurozone_membership` (active) |
+| E144 | `is_eurozone_member_at` | `["GR", "2001-01-01"]` | `true` | exact (range boundary, inclusive) | `eurozone_membership` (active) |
+| E145 | `is_eurozone_member_at` | `["GR", "2002-01-01"]` | `true` | exact | `eurozone_membership` (active) |
+| E146 | `is_eurozone_member_at` | `["BG", "2025-12-31"]` | `false` | exact | `eurozone_membership` (active) |
+| E147 | `is_eurozone_member_at` | `["BG", "2026-01-01"]` | `true` | exact (range boundary, inclusive) | `eurozone_membership` (active) |
+| E148 | `is_in_customs_union_at` | `["GB", "2010-01-01"]` | `true` | exact | `customs_union` (active) |
+| E149 | `is_in_customs_union_at` | `["GB", "2023-01-01"]` | `false` | exact | `customs_union` (active) |
+| E150 | `is_in_customs_union_at` | `["TR", "1995-12-30"]` | `false` | exact | `customs_union` (active) |
+| E151 | `is_in_customs_union_at` | `["TR", "1995-12-31"]` | `true` | exact (range boundary, inclusive) | `customs_union` (active) |
+| E152 | `is_eea_member_at` | `["BG", "2012-01-01"]` | `true` | exact (formal range) | `eea_membership` (active) |
+| E153 | `is_eea_member_at` | `["BG", "2005-01-01"]` | `false` | exact (before provisional application) | `eea_membership` (active) |
+| E154 | `is_eea_member_at` | `["BG", "2007-07-31"]` | `false` | exact (day before provisional application) | `eea_membership` (active) |
+| E155 | `is_eea_member_at` | `["BG", "2007-08-01"]` | `true` | exact (first day of provisional application) | `eea_membership` (active) |
+| E156 | `is_eea_member_at` | `["CY", "2005-01-01"]` | `true` | exact (provisional application) | `eea_membership` (active) |
+| E157 | `is_eea_member_at` | `["CY", "2003-01-01"]` | `false` | exact (before provisional application) | `eea_membership` (active) |
 
 ## Conventions that apply to every query
 
@@ -681,11 +689,22 @@ Check the date's form before the call where that matters.
 and exact for withdrawn entries with `withdrawal_date` set, in one respect:
 *when the code exists*. Before `introduced` or after `withdrawal_date` the
 answer is `None`. It is unknown (`None`) where `introduced` is null. The
-currency itself is the **current** one: the tree stores no currency history,
-so `currency_at("DE", "1990-01-01")` returns `["EUR"]` although Germany used
-the Deutsche Mark then. Callers who need the currency actually in force on a
-past date must not rely on this query; a source for historical currencies is
-a separate release.
+currency itself is the **current** one: the tree stores no currency history.
+One exception, after v1.15.11, and for EUR only: a euro-area member (an entry
+with a `eurozone_membership` range) answers `None`, not `["EUR"]`, before the
+first range's `from`, so `currency_at("DE", "1990-01-01")` is `None`: the
+tree does not know the Deutsche Mark, and it no longer claims the euro. The
+`from` counts
+from euro adoption as currency (currency of account), not from euro cash:
+1999-01-01 for the founding eleven, by Council decision, while euro
+notes and coins became legal tender on 2002-01-01 for the first twelve. So
+`currency_at("DE", "2000-06-01")` is `["EUR"]`. Every
+other currency is still not historical: `currency_at` returns an entry's
+current non-EUR codes for any date inside its lifetime. An entry that uses EUR
+without being a euro-area member (`ME`, `AD`, `MC`, `SM`, `VA` and the
+territories) is not covered by the rule. Callers who need the currency
+actually in force on a past date must not rely on this query; a source for
+historical currencies is a separate release.
 
 **Semantics.** In order:
 
@@ -694,7 +713,12 @@ a separate release.
    SK):
    a. `introduced` null → `None` (source silent; 47 of 252 entries).
    b. `date < introduced` → `None`.
-   c. Otherwise a copy of its current `currency_codes` (`None` if null).
+   c. `currency_codes` null → `None`.
+   d. `currency_codes` contains `EUR`, the entry has a `eurozone_membership`
+      range, and `date` is before the earliest range's `from` → `None`
+      (after v1.15.11). Each `from` is an `adopted` record in
+      `tools/club_evidence.json` (club `eurozone`, boundary `from`).
+   e. Otherwise a copy of its current `currency_codes`.
 3. **Withdrawn** entry:
    a. `date > withdrawal_date` → `None` (the code no longer exists; the
       withdrawal date itself counts as inside the lifetime).
@@ -707,21 +731,30 @@ a separate release.
       the tree. For null `introduced`, it may differ from the withdrawn entry's
       historical currency.
 
-**Data read.** `introduced`, `currency_codes` of active entries;
+**Data read.** `introduced`, `currency_codes`, `eurozone_membership` of active entries;
 `withdrawal_date`, `introduced` and `replaced_by` of withdrawn entries.
 
 **Edge cases, with the tree's values.**
 
 - `currency_at("DE", "2000-01-01")` → `["EUR"]` (exact lifetime; current currency).
-  Germany adopted the euro in 2002, so on that date the true answer was `DEM`.
+  The euro became Germany's currency on 1999-01-01, its `eurozone_membership`
+  `from`; euro notes and coins followed on 2002-01-01.
 - `currency_at("DE", "1970-01-01")` → `null` (exact): before `DE`'s `introduced`
   date, 1974-09-15.
-- `currency_at("DE", "1990-01-01")` → `["EUR"]`: current currency, not `DEM`.
+- `currency_at("DE", "1990-01-01")` → `null` (it was `["EUR"]` up to v1.15.11):
+  before `DE` joined the euro area on 1999-01-01. `1998-12-31` is `null`,
+  `1999-01-01` is `["EUR"]`.
+- `currency_at("HR", "2022-12-31")` → `null`; `currency_at("HR", "2023-01-01")`
+  → `["EUR"]`: Croatia's `from` is 2023-01-01.
+- `currency_at("ME", "2007-01-01")` → `["EUR"]`: Montenegro uses the euro but
+  has no `eurozone_membership` range, so the rule does not apply.
 - `currency_at("DD", "1990-01-01")` → `["EUR"]` (successor's currency; approximation
   documented). East Germany (`DD`) was withdrawn on 1990-10-30 (Newsletter III-13;
   the date of reunification, 1990-10-03, is its `event` in the ledger) and its own
   currency, the East German mark, is not in the tree. `DE` is its successor and
-  the euro did not exist in 1990.
+  the euro did not exist in 1990. The EUR rule applies to active
+  entries only, so this withdrawn path is unchanged and still answers
+  `["EUR"]`.
 - `currency_at("DD", "1990-10-30")` → `["EUR"]`: the withdrawal date itself counts.
 - `currency_at("DD", "1990-10-31")` → `null` (exact): after `withdrawal_date`.
   (Before v1.15.0 these two examples were 1990-10-03 and 1990-10-04: the date

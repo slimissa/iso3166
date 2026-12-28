@@ -1051,14 +1051,20 @@ def _dq_valid_date(s) -> bool:
 
 
 def _dq_currency_at(reg, code, date):
-    """List or None. Mirrors CountryRegistry.currency_at (v1.11.1)."""
+    """List or None. Mirrors CountryRegistry.currency_at (v1.11.1, v1.15.12)."""
     act = _dq_active(reg).get(code)
     if act is not None:
         intro = act.get("introduced")
         if intro is None or date < intro:
             return None
         cc = act.get("currency_codes")
-        return None if cc is None else list(cc)
+        if cc is None:
+            return None
+        # v1.15.12: a euro-area member does not answer EUR before it joined.
+        euro = act.get("eurozone_membership") or []
+        if "EUR" in cc and euro and date < min(r["from"] for r in euro):
+            return None
+        return list(cc)
     wd = next((w for w in reg["countries"]["withdrawn"]
                if w["alpha_2"] == code), None)
     if wd is None or not wd.get("withdrawal_date") or date > wd["withdrawal_date"]:
@@ -1347,9 +1353,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("currency-at", parents=[common],
                         help="Not historical: the entry's current currency, bounded "
                              "by its lifetime; DATE (YYYY-MM-DD) only decides whether "
-                             "the entry existed (v1.11.1). No history is stored; "
-                             "withdrawn codes return the successor's current "
-                             "currency. Exit 0 list, 4 unknown (None), 1 code "
+                             "the entry existed (v1.11.1). EUR is the one exception "
+                             "(v1.15.12): a euro-area member is unknown (exit 4) "
+                             "before its eurozone_membership start, counted from "
+                             "euro adoption as currency (currency of account), "
+                             "not from euro cash. No other "
+                             "history is stored; withdrawn codes return the "
+                             "successor's current currency. Exit 0 list, 4 unknown (None), 1 code "
                              "not found, 2 malformed DATE. See docs/QUERIES.md, Query 7.")
     sp.add_argument("code", help="alpha-2 code.")
     sp.add_argument("date", help="YYYY-MM-DD.")

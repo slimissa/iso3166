@@ -325,6 +325,20 @@ def known_traps(readme: str) -> str:
     return readme.split("\n### Known traps\n", 1)[1].split("\n---", 1)[0]
 
 
+def active_currency_at(e, date):
+    """currency_at for an active entry, as wrappers/python/iso3166/derived.py
+    answers it (v1.15.12). tests/test_known_traps.py asserts the two agree."""
+    if not e or not e.get("introduced") or date < e["introduced"]:
+        return None
+    cc = e.get("currency_codes")
+    if cc is None:
+        return None
+    euro = e.get("eurozone_membership") or []
+    if "EUR" in cc and euro and date < min(r["from"] for r in euro):
+        return None
+    return list(cc)
+
+
 def check_known_traps(root: Path, readme: str, rec) -> None:
     """(s): every fact the Known traps table states, from the tree."""
     sect = known_traps(readme)
@@ -338,20 +352,25 @@ def check_known_traps(root: Path, readme: str, rec) -> None:
             rows[m.group(1)] = ln
     pick = lambda key: next((ln for t, ln in rows.items() if key in t), "")  # noqa: E731
 
-    # currency_at: the example, evaluated as derived.py does for an active entry
+    # currency_at: every example, evaluated as derived.py does for an active
+    # entry (v1.15.12: EUR is None before the first eurozone_membership from)
     ln = pick("`currency_at` is not historical")
-    m = re.search(r'`currency_at\("([A-Z]{2})", "(\d{4}-\d{2}-\d{2})"\)` returns `\[([^\]]*)\]`',
-                  ln)
-    got = want = None
-    if m:
-        code, date = m.group(1), m.group(2)
-        got = re.findall(r'"([A-Z]{3})"', m.group(3))
-        e = act.get(code)
-        if e and e.get("introduced") and date >= e["introduced"]:
-            want = list(e.get("currency_codes") or [])
-    rec(bool(m) and got == want and want is not None,
-        "README Known traps: the currency_at example holds",
-        m.group(0) if m else "no currency_at example", want)
+    examples = re.findall(r'`currency_at\("([A-Z]{2})", "(\d{4}-\d{2}-\d{2})"\)` returns '
+                          r'`(None|\[[^\]]*\])`', ln)
+    bad = []
+    for code, date, shown in examples:
+        got = None if shown == "None" else re.findall(r'"([A-Z]{3})"', shown)
+        want = active_currency_at(act.get(code), date)
+        if got != want:
+            bad.append(f"{code} {date}: README {got}, tree {want}")
+    kinds = {("none" if g == "None" else "list") for _c, _d, g in examples}
+    eur = {c for c, _d, _g in examples
+           if "EUR" in ((act.get(c) or {}).get("currency_codes") or [])}
+    members = {c for c in eur if (act.get(c) or {}).get("eurozone_membership")}
+    rec(bool(examples) and not bad and kinds == {"none", "list"} and members and eur - members,
+        "README Known traps: the currency_at examples hold",
+        bad or [e[:2] for e in examples] or "no currency_at example",
+        "a None example, a list example, a euro-area member and a non-member EUR user")
 
     # CS
     ln = pick("`CS` is Serbia and Montenegro")

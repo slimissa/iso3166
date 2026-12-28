@@ -66,8 +66,8 @@ The code that implements it:
 | Rule | Python | JavaScript |
 |------|--------|------------|
 | club `to` inclusive | `wrappers/python/iso3166/clubs.py:95` | `wrappers/javascript/clubs.js:57` |
-| `withdrawal_date` inclusive in `currency_at` | `wrappers/python/iso3166/derived.py:452` | `wrappers/javascript/derived.js:312` |
-| `withdrawal_date` inclusive in `is_active_on` | `wrappers/python/iso3166/derived.py:527` | |
+| `withdrawal_date` inclusive in `currency_at` | `wrappers/python/iso3166/derived.py:483` | `wrappers/javascript/derived.js:329` |
+| `withdrawal_date` inclusive in `is_active_on` | `wrappers/python/iso3166/derived.py:558` | |
 
 `tests/test_joins_boundary.py` checks that each cited line holds the
 comparison and that the two examples above hold.

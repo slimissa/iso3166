@@ -1122,9 +1122,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("currency-at", parents=[common],
                         help="Not historical: the entry's current currency, bounded "
                              "by its lifetime; DATE (YYYY-MM-DD) only decides whether "
-                             "the entry existed (v1.11.1). No history is stored; "
-                             "withdrawn codes return the successor's current "
-                             "currency. Exit 0 list, 4 unknown (None), 1 code "
+                             "the entry existed (v1.11.1). EUR is the one exception "
+                             "(v1.15.12): a euro-area member is unknown (exit 4) "
+                             "before its eurozone_membership start, counted from "
+                             "euro adoption as currency (currency of account), "
+                             "not from euro cash. No other "
+                             "history is stored; withdrawn codes return the "
+                             "successor's current currency. Exit 0 list, 4 unknown (None), 1 code "
                              "not found, 2 malformed DATE. See docs/QUERIES.md, Query 7.")
     sp.add_argument("code", help="alpha-2 code.")
     sp.add_argument("date", help="YYYY-MM-DD.")

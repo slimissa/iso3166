@@ -278,11 +278,20 @@ const DerivedQueries = {
 
   /**
    * Currency in force on `date` (YYYY-MM-DD), bounded by the entry's
-   * lifetime. The tree stores no currency history, so the list is the
-   * entry's current currency_codes.
+   * lifetime. Not historical, EUR excepted: the tree stores no currency
+   * history, so the list is the entry's current currency_codes.
    *
-   * Active with `introduced`: null before it, else currency_codes (DE in
-   * 1990 returns ["EUR"], not DEM). Active without `introduced` (source
+   * Active with `introduced`: null before it, else currency_codes.
+   * EUR (v1.15.12): if those codes contain EUR and the entry has a
+   * `eurozone_membership` range, null before the first range's `from`
+   * (DE in 1990 is null, not ["EUR"]). The rule counts from euro
+   * adoption as currency (currency of account), not from euro cash: DE
+   * answers ["EUR"] from 1999-01-01, before the 2002-01-01 notes and
+   * coins. Each `from` is an adopted record
+   * in tools/club_evidence.json (club `eurozone`, boundary `from`). An
+   * entry that uses EUR without being a member (ME, AD, MC, SM, VA,
+   * territories) is unchanged. Every other currency is still not
+   * historical. Active without `introduced` (source
    * silent): null. Withdrawn: null after `withdrawal_date` (or before a
    * known `introduced`), else the union of the terminal successors'
    * current currencies. For withdrawn entries, returns the successor's
@@ -293,6 +302,9 @@ const DerivedQueries = {
    *
    *   currencyAt("DE", "2000-01-01") // ["EUR"]
    *   currencyAt("DE", "1970-01-01") // null (before introduced)
+   *   currencyAt("DE", "1990-01-01") // null (before the euro)
+   *   currencyAt("HR", "2023-01-01") // ["EUR"]
+   *   currencyAt("ME", "2007-01-01") // ["EUR"] (uses EUR, not a member)
    *   currencyAt("DD", "1990-01-01") // ["EUR"] (successor's currency)
    *   currencyAt("DD", "1990-10-31") // null (after withdrawal)
    *   currencyAt("BJ", "2000-01-01") // null (introduced is null)
@@ -306,7 +318,12 @@ const DerivedQueries = {
     const act = this._byAlpha2.get(c);
     if (act) {
       if (act.introduced == null || date < act.introduced) return null;
-      return act.currency_codes == null ? null : frozen(act.currency_codes);
+      if (act.currency_codes == null) return null;
+      if (act.currency_codes.includes("EUR")) {
+        const euro = this._clubs.get(c)?.eurozone_membership ?? [];
+        if (euro.length && date < euro.map(([from]) => from).sort()[0]) return null;
+      }
+      return frozen(act.currency_codes);
     }
     const wd = this._withdrawn.find((w) => w.alpha_2 === c);
     if (!wd || !wd.withdrawal_date || date > wd.withdrawal_date) return null;

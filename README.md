@@ -54,7 +54,7 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1272 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1309 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.11 (schema 1.1.0) |
 | **Version sites** | 12 files carry the version ([`tools/version_axes.json`](./tools/version_axes.json)); `scripts/release.sh` bumps 7 of them and 3 more follow from regeneration ([Section 16](#16-versioning)) |
@@ -68,7 +68,7 @@ Each row is a mistake the data invites, and the pattern that avoids it. `tools/c
 
 | Trap | Safe pattern |
 |------|--------------|
-| **`currency_at` is not historical.** `currency_at("DE", "1990-01-01")` returns `["EUR"]`: the entry's current currency, bounded by its lifetime, not the Deutsche Mark. | Use it to bound a date to an entry's lifetime. Take a historical currency from a dated currency source; this registry stores none. |
+| **`currency_at` is not historical, except for EUR.** `currency_at("VE", "2000-01-01")` returns `["VES"]`: the entry's current currency, bounded by its lifetime. For EUR only, a euro-area member answers `None` before it joined, counted from euro adoption as currency (currency of account), not from euro cash: `currency_at("DE", "1990-01-01")` returns `None`, not the Deutsche Mark. An entry that uses EUR without being a member still answers it: `currency_at("AD", "1990-01-01")` returns `["EUR"]`. | Use it to bound a date to an entry's lifetime. Take a historical currency from a dated currency source; this registry stores none. |
 | **`CS` is Serbia and Montenegro, not Czechoslovakia.** The withdrawn `CS` is Serbia and Montenegro (`CSXX`); Czechoslovakia (`CSHH`) appears only in that entry's `note`. | Do not map Czechoslovak `CS` data to this entry; resolve it to `CZ` and `SK` yourself. The next major version keys withdrawn entries by `(alpha_2, alpha_4)`. |
 | **Dual-status codes.** `AI`, `BQ`, `BY`, `GE` and `SK` are both an active and a withdrawn entry, for different entities. | Key on `(alpha_2, status)`, as the SQL `countries` table does. A join on `alpha_2` alone matches both entries. |
 | **Null `region`.** Some entries, among them `XK` and `TW`, have no `region`, and `NULL = NULL` is not true in SQL. | Group or join on `region` with `IS NOT DISTINCT FROM` (or another null-safe equality), or handle the null rows explicitly. |
@@ -512,12 +512,15 @@ is_active_on("DD", "1990-10-31")  -> false    after withdrawal_date
 
 On the CLI the three answers are exit 0 (`true`), 1 (`false`) and 4 (`unknown`).
 
-### `currency_at(code, date)`: lifetime-bounded, not historical
+### `currency_at(code, date)`: lifetime-bounded, not historical (EUR excepted)
 
-`currency_at` is exact about *when the code exists* and approximate about *what the currency was*. Before `introduced`, after `withdrawal_date`, and wherever `introduced` is null, the answer is `None`. Otherwise it returns a copy of the entry's **current** `currency_codes`. The registry stores no currency history, so:
+`currency_at` is exact about *when the code exists* and approximate about *what the currency was*. Before `introduced`, after `withdrawal_date`, and wherever `introduced` is null, the answer is `None`. Otherwise it returns a copy of the entry's **current** `currency_codes`. The registry stores no currency history. The one exception is EUR (after v1.15.11): a euro-area member answers `None` before the first `from` of its `eurozone_membership`, because the registry knows it did not use the euro yet but not what it used instead.
 
 ```text
-currency_at("DE", "1990-01-01") -> ["EUR"]   Germany then used the Deutsche Mark
+currency_at("DE", "1990-01-01") -> None      before DE joined the euro area (1999-01-01)
+currency_at("DE", "1999-01-01") -> ["EUR"]
+currency_at("ME", "2007-01-01") -> ["EUR"]   uses EUR without being a member: unchanged
+currency_at("VE", "2000-01-01") -> ["VES"]   other currencies: current, not historical
 currency_at("DD", "1990-01-01") -> ["EUR"]   a withdrawn entry returns its successor's current currency
 currency_at("DE", "1960-01-01") -> None      before introduced
 ```
@@ -1044,7 +1047,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (936 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (973 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1059,12 +1062,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 936 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 973 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1272** |
+| **Total** | | **1309** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1399,6 +1402,7 @@ iso3166/
     test_release_paths.py                   # The release commit's path list equals what a bump and step 2 write; no git add -A
     test_currency_codes_in_list_one.py      # Every currency_codes entry is in ISO 4217 List One, or a dated, reasoned exception
     test_currency_circulating.py            # currency_codes must be circulating: one mutant per non-circulating class is rejected; fails closed
+    test_currency_at_euro.py                # currency_at: no EUR before a euro-area member joined; ledger-backed; CLI agrees
     test_xcg_mutants.py                     # 17 mutants of the XCG data and its List One guard, each run in a copy; all must be killed
     test_snapshot_meta.py                   # iso4217_snapshot.meta.json: CC-2 keys, the source_commit/source_sha256/snapshot_sha256 pins and no drift from the embedded meta; every *.meta.json: the cadence rule
     test_snapshot_sha256.py                 # snapshot_sha256 pins the vendored snapshot's bytes; a mismatch fails, naming both hashes
@@ -1632,7 +1636,7 @@ Stated plainly, because a canonical registry is a claim and a claim needs its ed
 
 - **`introduced` is null for 47 of 252 active entries and 29 of the 30 withdrawn ones:** 10 quarantined (6 confirmed, 4 likely), 34 source-silent, 3 not officially assigned. `is_active_on` answers `null` for them.
 - **The quarantine reasons for 4 of the 10 are `[likely]`** (`BY`, `UA`, `KG`, `SH`), inferred, not read in a primary record. Six are `[confirmed]`: `BJ`, `DJ`, `KI`, `VU` and `ZW` against the tree's own withdrawn entries, `NU` against Newsletter V-4.
-- **No historical currencies.** `currency_at` returns the entry's current currency inside its lifetime and `None` outside it. `currency_at("DE", "1990-01-01")` is `["EUR"]`, not the Deutsche Mark. For a withdrawn entry it returns the successor's current currency up to and including `withdrawal_date`.
+- **No historical currencies.** `currency_at` returns the entry's current currency inside its lifetime and `None` outside it. The one exception is EUR: a euro-area member is `None` before it joined, so `currency_at("DE", "1990-01-01")` is `None` (it was `["EUR"]` up to v1.15.11), not the Deutsche Mark. `currency_at("VE", "2000-01-01")` is still `["VES"]`. For a withdrawn entry it returns the successor's current currency up to and including `withdrawal_date`.
 - **`introduced` and `is_active_on` have no data before 1974.** ISO 3166-1 starts in 1974; for a withdrawn entry before 1974-01-01 `is_active_on` is `null`.
 - **Club arrays reach back to the EU's 1958 founding.** `eu_membership` starts on 1958-01-01 (for `DE`); the EEA, eurozone and customs-union arrays start when those clubs did (1994, 1999, 1968-07-01). `is_eu_member_at`, `is_eea_member_at`, `is_eurozone_member_at` and `is_in_customs_union_at` answer for any date from 1958-01-01; they are not bounded by the 1974 limit, and before a club existed the answer is `false`. So `is_active_on("DE", "1960-01-01")` is `false` while `is_eu_member_at("DE", "1960-01-01")` is `true`.
 - **The club data and 161 of the 205 `introduced` dates are not first-party.** The club data rests on Wikipedia and those dates on a maintainer-supplied 1974 list, under a documented exception; 44 `introduced` dates come from ISO's own documents (newsletters). Each snapshot is reviewed yearly (`refresh_cadence` `yearly`, `review_by` 2027-10-28 and 2027-10-29), and the four club snapshots cite a page title URL, not an `oldid` permalink.
@@ -1656,8 +1660,8 @@ Stated plainly, because a canonical registry is a claim and a claim needs its ed
 **Why does `is_eu("GB")` return false?**
 `is_eu` is the *current-status* alias: the UK left the EU on 2020-01-31, so it is not a member today. For a date, use `is_eu_member_at("GB", "2010-01-01")`, which is `true`.
 
-**Why is `currency_at("DE", "1990-01-01")` `["EUR"]` and not the Deutsche Mark?**
-The registry stores no currency history. `currency_at` bounds the answer to the entry's lifetime (`introduced` to `withdrawal_date`) and returns the *current* currencies inside it. It returns `None` before `introduced`, so `currency_at("DE", "1960-01-01")` is `None`.
+**Why is `currency_at("DE", "1990-01-01")` `None` and not the Deutsche Mark?**
+The registry stores no currency history. `currency_at` bounds the answer to the entry's lifetime (`introduced` to `withdrawal_date`) and returns the *current* currencies inside it. It returns `None` before `introduced`, so `currency_at("DE", "1960-01-01")` is `None`. For EUR it also knows when each euro-area member joined (`eurozone_membership`), so before that day it answers `None` rather than a euro that did not exist; it still cannot say `DEM`. Until v1.15.11 it answered `["EUR"]`.
 
 **What does a null in `introduced` mean?**
 No source gave a date the registry can defend. 10 are quarantined with a recorded reason, 34 are source-silent, 3 (`EU`, `UK`, `XK`) are not in ISO 3166-1. `is_active_on` returns `null` for them, never `false`. See [`docs/decisions/introduced-field.md`](./docs/decisions/introduced-field.md) and, per code, [`tools/introduced_evidence.json`](./tools/introduced_evidence.json).

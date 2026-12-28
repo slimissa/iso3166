@@ -897,11 +897,20 @@ impl CountryRegistry {
     }
 
     /// Currency in force on `date` (YYYY-MM-DD), bounded by the entry's
-    /// lifetime. The tree stores no currency history, so the list is the
-    /// entry's current `currency_codes`.
+    /// lifetime. Not historical, EUR excepted: the tree stores no currency
+    /// history, so the list is the entry's current `currency_codes`.
     ///
-    /// Active with `introduced`: `None` before it, else `currency_codes`
-    /// (DE in 1990 returns `["EUR"]`, not DEM). Active without
+    /// Active with `introduced`: `None` before it, else `currency_codes`.
+    /// EUR (v1.15.12): if those codes contain EUR and the entry has a
+    /// `eurozone_membership` range, `None` before the first range's
+    /// `from` (DE in 1990 is `None`, not `["EUR"]`). The rule counts from
+    /// euro adoption as currency (currency of account), not from euro
+    /// cash: DE answers `["EUR"]` from 1999-01-01, before the 2002-01-01
+    /// notes and coins. Each `from` is an
+    /// adopted record in `tools/club_evidence.json` (club `eurozone`,
+    /// boundary `from`). An entry that uses EUR without being a member
+    /// (ME, AD, MC, SM, VA, territories) is unchanged. Every other
+    /// currency is still not historical. Active without
     /// `introduced` (source silent): `None`. Withdrawn: `None` after
     /// `withdrawal_date` (or before a known `introduced`), else the
     /// union of the terminal successors' current currencies. For
@@ -919,7 +928,21 @@ impl CountryRegistry {
         if let Some(&i) = self.by_alpha2.get(&c) {
             let e = &self.active[i];
             return match e.introduced.as_deref() {
-                Some(intro) if date >= intro => e.currency_codes.clone(),
+                Some(intro) if date >= intro => {
+                    let codes = e.currency_codes.as_ref()?;
+                    // EUR (v1.15.12): a euro-area member does not answer
+                    // EUR before the first eurozone_membership `from`.
+                    if codes.iter().any(|cc| cc == "EUR") {
+                        if let Some(first) =
+                            e.eurozone_membership.iter().map(|m| m.from.as_str()).min()
+                        {
+                            if date < first {
+                                return None;
+                            }
+                        }
+                    }
+                    Some(codes.clone())
+                }
                 _ => None,
             };
         }
@@ -1198,6 +1221,27 @@ mod tests {
         assert!(!r.is_eu_member_at("ZZ", "2000-01-01").unwrap());
         assert!(!r.is_eu_member_at("", "2000-01-01").unwrap());
         assert!(r.is_eu_member_at(" gb ", "2010-01-01").unwrap());
+    }
+
+    #[test]
+    fn currency_at_no_eur_before_euro_area_entry() {
+        // v1.15.12: a euro-area member does not answer EUR before its
+        // first eurozone_membership `from`; everything else is unchanged.
+        let r = reg();
+        let eur = Some(vec!["EUR".to_string()]);
+        assert_eq!(r.currency_at("DE", "1990-01-01"), None);
+        assert_eq!(r.currency_at("DE", "1998-12-31"), None);
+        assert_eq!(r.currency_at("DE", "1999-01-01"), eur);
+        // currency of account from 1999-01-01; euro cash came 2002-01-01
+        assert_eq!(r.currency_at("DE", "2000-06-01"), eur);
+        assert_eq!(r.currency_at("HR", "2022-12-31"), None);
+        assert_eq!(r.currency_at("HR", "2023-01-01"), eur);
+        // uses EUR without being a member: unchanged
+        assert_eq!(r.currency_at("ME", "2007-01-01"), eur);
+        // the withdrawn path is unchanged
+        assert_eq!(r.currency_at("DD", "1990-01-01"), eur);
+        // other currencies are still not historical
+        assert_eq!(r.currency_at("VE", "2000-01-01"), Some(vec!["VES".to_string()]));
     }
 
     #[test]

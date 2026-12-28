@@ -437,7 +437,18 @@ def derived_queries_case(reg: dict[str, Any]) -> dict[str, Any]:
         ('calling_code_for', ['nonsense'], []),
         ('calling_code_for', [''], []),
         ('currency_at', ['DE', '2000-01-01'], ['EUR']),
-        ('currency_at', ['DE', '1990-01-01'], ['EUR']),
+        # v1.15.12: a euro-area member does not answer EUR before the first
+        # eurozone_membership `from` (was ['EUR'] before v1.15.12).
+        ('currency_at', ['DE', '1990-01-01'], None),
+        ('currency_at', ['DE', '1998-12-31'], None),
+        ('currency_at', ['DE', '1999-01-01'], ['EUR']),
+        ('currency_at', ['HR', '2022-12-31'], None),
+        ('currency_at', ['HR', '2023-01-01'], ['EUR']),
+        ('currency_at', ['BG', '2025-12-31'], None),
+        ('currency_at', ['BG', '2026-01-01'], ['EUR']),
+        # uses EUR without being a member: unchanged
+        ('currency_at', ['ME', '2007-01-01'], ['EUR']),
+        ('currency_at', ['AD', '1990-01-01'], ['EUR']),
         ('currency_at', ['PA', '2000-01-01'], ['PAB', 'USD']),
         # v1.11.1: bounded by the entry's lifetime (introduced / withdrawal_date).
         ('currency_at', ['DE', '1970-01-01'], None),

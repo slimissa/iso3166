@@ -1647,6 +1647,78 @@
           "DE",
           "1990-01-01"
         ],
+        "expected": null
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "DE",
+          "1998-12-31"
+        ],
+        "expected": null
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "DE",
+          "1999-01-01"
+        ],
+        "expected": [
+          "EUR"
+        ]
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "HR",
+          "2022-12-31"
+        ],
+        "expected": null
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "HR",
+          "2023-01-01"
+        ],
+        "expected": [
+          "EUR"
+        ]
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "BG",
+          "2025-12-31"
+        ],
+        "expected": null
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "BG",
+          "2026-01-01"
+        ],
+        "expected": [
+          "EUR"
+        ]
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "ME",
+          "2007-01-01"
+        ],
+        "expected": [
+          "EUR"
+        ]
+      },
+      {
+        "query": "currency_at",
+        "args": [
+          "AD",
+          "1990-01-01"
+        ],
         "expected": [
           "EUR"
         ]
