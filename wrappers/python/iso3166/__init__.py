@@ -22,4 +22,4 @@ __all__ = [
     "DerivedQueries",
     "RegistryError",
 ]
-__version__ = "1.15.11"
+__version__ = "1.15.12"
