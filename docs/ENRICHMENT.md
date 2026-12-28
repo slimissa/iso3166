@@ -143,7 +143,9 @@ https://data.iana.org/TLD/tlds-alpha-by-domain.txt
 
 
 **Shape.** The country-code top-level domain in dot-prefixed lowercase
-form: `.us`, `.jp`, `.de`. One value for 248 of 249 entries.
+form: `.us`, `.jp`, `.de`. One value for 244 of the 249 entries that carry
+the list; `BL`, `BQ`, `EH`, `MF` and `UM` have an empty list, and `EU`, `UK`
+and `XK` have none (`null`).
 
 **Edge cases.**
 

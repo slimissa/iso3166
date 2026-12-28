@@ -32,7 +32,9 @@ NEW_CHECKS = (
 )
 
 NEEDED = ["README.md", "CONTRIBUTING.md", "VERSION", "CHANGELOG.md", "scripts", ".github",
-          "tools", "docs", "iso3166.json", "datapackage.json"]
+          "tools", "docs", "iso3166.json", "datapackage.json",
+          # v1.15.11: check (q) reads the wrapper docstrings.
+          "wrappers"]
 
 
 def run_check(root: Path):

@@ -886,9 +886,10 @@ func (r *CountryRegistry) ActiveOn(date string) (map[string]*bool, error) {
 // before a known Introduced), else the union of the terminal
 // successors' current currencies. For withdrawn entries, returns the
 // successor's current currency; the withdrawn entry's historical
-// currency is not in the tree. For nil Introduced (24 of 25) it may
-// differ from the withdrawn entry's historical currency. ok == false
-// means "cannot answer". See docs/QUERIES.md, "Query 7".
+// currency is not in the tree. For nil Introduced (24 of the 25
+// withdrawn-only codes; a dual-status code answers from its active
+// entry) it may differ from the withdrawn entry's historical currency.
+// ok == false means "cannot answer". See docs/QUERIES.md, "Query 7".
 func (r *CountryRegistry) CurrencyAt(code, date string) ([]string, bool) {
 	if !ValidDate(date) {
 		return nil, false

@@ -907,8 +907,9 @@ impl CountryRegistry {
     /// union of the terminal successors' current currencies. For
     /// withdrawn entries, returns the successor's current currency; the
     /// withdrawn entry's historical currency is not in the tree. For
-    /// null `introduced` (24 of 25) it may differ from the withdrawn
-    /// entry's historical currency. `None` means "cannot answer".
+    /// null `introduced` (24 of the 25 withdrawn-only codes; a
+    /// dual-status code answers from its active entry) it may differ
+    /// from the withdrawn entry's historical currency. `None` means "cannot answer".
     /// See docs/QUERIES.md, "Query 7".
     pub fn currency_at(&self, code: &str, date: &str) -> Option<Vec<String>> {
         if !is_valid_date(date) {

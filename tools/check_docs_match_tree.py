@@ -24,6 +24,16 @@ Checks:
   (o) v1.12.6: the validator's layer count. validate.py's LAYER_NAMES, its
       `def layer_*` functions, the README layer table and the README's
       "Summary: N OK" line all give the same N.
+  (p) v1.15.11: the entry counts, computed from iso3166.json. The README's
+      at-a-glance active and withdrawn rows, the structure sentence, the JSON
+      example's count_active/count_withdrawn, the export "Rows are ... (A + W)"
+      sentence, the null-`introduced` sentences and the fields per entry.
+      "Withdrawn entries" (30) and "withdrawn-only codes" (25, the withdrawn
+      codes that are not also active) are different numbers.
+  (q) v1.15.11: every "N withdrawn-only codes" and "N withdrawn codes that
+      are not also active" in README, QUERIES.md, PROVENANCE.md and the four
+      wrapper docstrings, and "K of the N withdrawn-only codes" (null
+      `introduced`), against iso3166.json.
 
 "Matches VERSION" means: major.minor equal to VERSION's, or to the newest
 CHANGELOG heading's when that is newer (staged release, as in
@@ -126,6 +136,122 @@ def words_to_int(w: str):
     if head in tens and (not tail or tail in WORDS and 0 < WORDS[tail] < 10):
         return tens[head] + (WORDS[tail] if tail else 0)
     return None
+
+
+def entry_counts(root: Path) -> dict:
+    """The numbers the README's count sentences must carry (check p)."""
+    data = json.loads(read(root, "iso3166.json"))
+    act, wd = data["countries"]["active"], data["countries"]["withdrawn"]
+    a2 = {e["alpha_2"] for e in act}
+    dual = sorted({e["alpha_2"] for e in wd} & a2)
+    return {
+        "meta_active": data["meta"].get("count_active"),
+        "meta_withdrawn": data["meta"].get("count_withdrawn"),
+        "active": len(act),
+        "withdrawn": len(wd),
+        "withdrawn_only": len({e["alpha_2"] for e in wd} - a2),
+        "dual": dual,
+        "active_null_introduced": sum(1 for e in act if e.get("introduced") is None),
+        "withdrawn_null_introduced": sum(1 for e in wd if e.get("introduced") is None),
+        "withdrawn_only_null_introduced": sum(
+            1 for e in wd if e["alpha_2"] not in a2 and e.get("introduced") is None),
+        "withdrawn_dated": sorted(e["alpha_2"] for e in wd if e.get("introduced") is not None),
+        "fields_active": sorted({len(e) for e in act}),
+        "fields_withdrawn": sorted({len(e) for e in wd}),
+    }
+
+
+def check_entry_counts(readme: str, c: dict, rec) -> None:
+    """(p): each README count site against entry_counts()."""
+    A, W = c["active"], c["withdrawn"]
+    # the at-a-glance rows
+    m = re.findall(r"^\| \*\*Active entries\*\* \| (\d+)\b", readme, re.M)
+    rec(bool(m) and all(int(x) == A for x in m),
+        "README at-a-glance active row matches iso3166.json", m or "no active row", A)
+    m = re.search(r"^\| \*\*Withdrawn entries\*\* \| (\d+) \(((?:`[A-Z]{2}`, )*`[A-Z]{2}`) "
+                  r"and (\d+) more; [^\n]*?\): (\d+) withdrawn-only codes and the (\d+) "
+                  r"dual-status codes", readme, re.M)
+    got = None if not m else (int(m.group(1)), len(re.findall(r"`[A-Z]{2}`", m.group(2)))
+                              + int(m.group(3)), int(m.group(4)), int(m.group(5)))
+    want = (W, W, c["withdrawn_only"], len(c["dual"]))
+    rec(got == want, "README at-a-glance withdrawn row matches iso3166.json",
+        got or "no withdrawn row", want)
+    # the structure sentence
+    m = re.findall(r"`active` \((\d+)\) and `withdrawn` \((\d+)\)", readme)
+    rec(bool(m) and all((int(x), int(y)) == (A, W) for x, y in m),
+        "README structure sentence matches iso3166.json", m or "no structure sentence", (A, W))
+    # the JSON example of meta
+    ma = re.findall(r'"count_active": (\d+)', readme)
+    mw = re.findall(r'"count_withdrawn": (\d+)', readme)
+    want = (c["meta_active"], c["meta_withdrawn"])
+    ok = (bool(ma) and bool(mw) and want == (A, W)
+          and all(int(x) == A for x in ma) and all(int(x) == W for x in mw))
+    rec(ok, "README JSON example counts match iso3166.json meta",
+        (ma, mw) if ma or mw else "no count_active/count_withdrawn", want)
+    # the export rows sentence
+    m = re.findall(r"Rows are active and withdrawn entries together \((\d+) \+ (\d+)\)", readme)
+    rec(bool(m) and all((int(x), int(y)) == (A, W) for x, y in m),
+        "README export rows sentence matches iso3166.json", m or "no 'Rows are ... (A + W)'",
+        (A, W))
+    # the null-introduced sentences
+    an, wn = c["active_null_introduced"], c["withdrawn_null_introduced"]
+    found = []
+    for x in re.findall(r"The (\d+) nulls of `introduced`", readme):
+        found.append(("active nulls", int(x), an))
+    for x, y in re.findall(r"(\d+) of the (\d+) withdrawn entries are null too", readme):
+        found.append(("withdrawn nulls", (int(x), int(y)), (wn, W)))
+    for x, y, z in re.findall(r"`introduced` is null for (\d+) (?:of \d+ )?active entries "
+                              r"and (\d+) of the (\d+) withdrawn ones", readme):
+        found.append(("both", (int(x), int(y), int(z)), (an, wn, W)))
+    m = re.findall(r"withdrawn entries are null too \(`([A-Z]{2})` has one\)", readme)
+    found += [("dated withdrawn", [x], c["withdrawn_dated"]) for x in m]
+    kinds = {k for k, _, _ in found}
+    bad = [(k, d, t) for k, d, t in found if d != t]
+    rec(not bad and {"active nulls", "withdrawn nulls", "both", "dated withdrawn"} <= kinds,
+        "README null-introduced sentences match iso3166.json",
+        bad or f"sentences found: {sorted(kinds)}", (an, wn, W, c["withdrawn_dated"]))
+    # fields per entry
+    fa, fw = c["fields_active"], c["fields_withdrawn"]
+    found = re.findall(r"each with (\d+) fields \((\d+) on withdrawn entries\)", readme)
+    found += re.findall(r"^\| \*\*Fields per active entry\*\* \| (\d+) \((\d+) on withdrawn "
+                        r"entries", readme, re.M)
+    found += re.findall(r"Every active entry carries (\d+) fields; every withdrawn entry "
+                        r"carries (\d+)\b", readme)
+    want = (fa[0], fw[0]) if len(fa) == 1 and len(fw) == 1 else (fa, fw)
+    rec(len(found) == 3 and all((int(x), int(y)) == want for x, y in found),
+        "README fields-per-entry counts match iso3166.json", found or "no field counts", want)
+
+
+WITHDRAWN_ONLY_SITES = (
+    "README.md", "docs/QUERIES.md", "docs/PROVENANCE.md",
+    "wrappers/python/iso3166/derived.py", "wrappers/javascript/derived.js",
+    "wrappers/go/registry.go", "wrappers/rust/src/lib.rs",
+)
+
+
+def flat(text: str) -> str:
+    """Text with comment markers stripped and lines joined, so a sentence
+    that wraps inside a doc comment reads as one line."""
+    lines = [re.sub(r"^\s*(?:///|//|#|\*|/\*\*)\s?", "", ln) for ln in text.splitlines()]
+    return re.sub(r"\s+", " ", " ".join(lines))
+
+
+def check_withdrawn_only(root: Path, c: dict, rec) -> None:
+    """(q): the withdrawn-only count, wherever a doc or docstring states it."""
+    wo, won = c["withdrawn_only"], c["withdrawn_only_null_introduced"]
+    bad, seen = [], 0
+    for rel in WITHDRAWN_ONLY_SITES:
+        text = flat(read(root, rel))
+        for x in re.findall(r"\b(\d+) withdrawn(?:-only codes| codes that are not also active)",
+                            text):
+            seen += 1
+            if int(x) != wo:
+                bad.append(f"{rel}: {x}")
+        for k, n in re.findall(r"\b(\d+) of the (\d+) withdrawn-only codes", text):
+            if (int(k), int(n)) != (won, wo):
+                bad.append(f"{rel}: {k} of {n}")
+    rec(seen > 0 and not bad, "withdrawn-only code counts match iso3166.json",
+        bad or "no withdrawn-only count found", f"{wo} withdrawn-only, {won} with null introduced")
 
 
 def run(root: Path) -> list[tuple[bool, str]]:
@@ -276,6 +402,11 @@ def run(root: Path) -> list[tuple[bool, str]]:
     rec(len(set(counts.values())) == 1 and len(counts) == 4,
         "validator layer count agrees across validate.py and README",
         counts, len(names))
+    # (p) v1.15.11: entry counts, computed from iso3166.json.
+    counts = entry_counts(root)
+    check_entry_counts(readme, counts, rec)
+    # (q) v1.15.11: the withdrawn-only count across docs and docstrings.
+    check_withdrawn_only(root, counts, rec)
     return out
 
 

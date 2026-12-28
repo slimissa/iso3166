@@ -1,6 +1,6 @@
 # ISO 3166 Country Registry
 
-**A canonical, versioned, machine-readable registry of ISO 3166 country codes: 252 active entries and 30 withdrawn ones, each with 24 fields (21 on withdrawn entries), and four date-scoped club-membership arrays (EU, EEA, eurozone, customs union).**
+**A canonical, versioned, machine-readable registry of ISO 3166 country codes: 252 active entries and 30 withdrawn ones, each with 24 fields (22 on withdrawn entries), and four date-scoped club-membership arrays (EU, EEA, eurozone, customs union).**
 
 One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, one aggregated table, four language wrappers, a command-line tool, five temporal snapshots) is regenerated from it or checked against it, and re-verified on every push.
 
@@ -46,15 +46,15 @@ One JSON file is the source of truth. Everything else (SQL, CSV, TSV, Parquet, o
 | | |
 |---|---|
 | **Active entries** | 252: 249 `officially-assigned`, 2 `exceptionally-reserved` (`EU`, `UK`), 1 `user-assigned` (`XK`) |
-| **Withdrawn entries** | 25 (`AN`, `BU`, `CS`, `DD`, `SU`, `YU` and 19 more; see [`docs/WITHDRAWN.md`](./docs/WITHDRAWN.md)) |
+| **Withdrawn entries** | 30 (`AN`, `BU`, `CS`, `DD`, `SU`, `YU` and 24 more; see [`docs/WITHDRAWN.md`](./docs/WITHDRAWN.md)): 25 withdrawn-only codes and the 5 dual-status codes below |
 | **Total** | 282. `AI`, `BQ`, `BY`, `GE` and `SK` are in both arrays: an active code reused for a different entity than the withdrawn one (Anguilla, Bonaire, Belarus, Georgia and Slovakia, against the withdrawn French Afars and Issas, British Antarctic Territory, Byelorussian SSR, Gilbert and Ellice Islands and Sikkim; see [Section 6](#a-dual-status-code)). |
-| **Fields per active entry** | 24 (twenty on withdrawn entries: the four club arrays are active-only). 8 are enrichable, 1 is temporal, 4 are club arrays. |
+| **Fields per active entry** | 24 (22 on withdrawn entries: the four club arrays are active-only, `alpha_4` and `reservation` are withdrawn-only). 8 are enrichable, 1 is temporal, 4 are club arrays. |
 | **Derived queries** | 17: 13 in the Python `derived.py` mixin and 4 dated club queries in `clubs.py`, specified in [`docs/QUERIES.md`](./docs/QUERIES.md) |
 | **Surfaces** | 5: four language wrappers (Python, JavaScript, Rust, Go) and one command line with 26 subcommands |
 | **Club memberships** | 4: `eu_membership`, `eea_membership`, `eurozone_membership`, `customs_union`, as inclusive `{from, to}` ranges |
 | **Snapshots** | 5 temporal snapshots (`introduced`, EU, EEA, eurozone, customs union); 12 `*_snapshot.json` files in `tools/` in all |
 | **Flat exports** | 9: 4 SQL, 4 CSV/TSV, 1 Parquet. One more Parquet file is the aggregated layer. |
-| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1207 tests ([Section 13](#13-validation)) |
+| **Gate checks** | 37 checks run in sequence in the release gate; CI runs 23 jobs; the test suites hold 1232 tests ([Section 13](#13-validation)) |
 | **Cross-language cases** | 129 derived-query cases in one shared fixture, plus the lookup and field cases around them |
 | **Version** | 1.15.10 (schema 1.1.0) |
 | **Version sites** | 11 files carry the version; `scripts/release.sh` bumps 7 of them ([Section 16](#16-versioning)) |
@@ -273,13 +273,13 @@ The release script regenerates in layer order: SQL, CSV, Parquet, aggregated, wr
 
 ## 6. The registry file
 
-[`iso3166.json`](./iso3166.json) has two top-level keys, `meta` and `countries`. `countries` holds two arrays, `active` (252) and `withdrawn` (25).
+[`iso3166.json`](./iso3166.json) has two top-level keys, `meta` and `countries`. `countries` holds two arrays, `active` (252) and `withdrawn` (30).
 
 ```json
 {
   "meta": {
     "count_active": 252,
-    "count_withdrawn": 25,
+    "count_withdrawn": 30,
     "schema_version": "1.1.0",
     "source": "ISO 3166-1:2020 (cross-checked against UN M49)",
     "updated": "2026-11-23",
@@ -374,7 +374,7 @@ Five codes are in both arrays. **`SK`** is active Slovakia (`officially-assigned
 
 ### Field reference
 
-Every active entry carries twenty-four fields; every withdrawn entry carries twenty-one (no club arrays; `alpha_4` instead). The counts below are over the 252 active entries. A list field counts as populated when it is non-empty.
+Every active entry carries 24 fields; every withdrawn entry carries 22 (no club arrays; `alpha_4` and `reservation` instead). The counts below are over the 252 active entries. A list field counts as populated when it is non-empty.
 
 | Field | Type | Null | Empty `[]` | Meaning |
 |-------|------|-----:|-----------:|---------|
@@ -403,7 +403,7 @@ Every active entry carries twenty-four fields; every withdrawn entry carries twe
 | `last_verified` | date | 0 | | Last date a human or tool verified the entry |
 | `note` | string | 0 | | One `<field> source:` line per populated field |
 
-The 47 nulls of `introduced` (10 quarantined, 34 source-silent, 3 not officially assigned) are the counts in `tools/introduced_snapshot.json` (`meta.counts`); [Section 7](#7-the-temporal-identity-layer) says what each class means. All 25 withdrawn entries are null too, which this table does not count.
+The 47 nulls of `introduced` (10 quarantined, 34 source-silent, 3 not officially assigned) are the counts in `tools/introduced_snapshot.json` (`meta.counts`); [Section 7](#7-the-temporal-identity-layer) says what each class means. 29 of the 30 withdrawn entries are null too (`CS` has one), which this table does not count.
 
 ### Coverage
 
@@ -570,11 +570,11 @@ All nine flat exports are CURATED. They are regenerated from `iso3166.json`, com
 
 | Artifact | Columns | Rows | Generator |
 |----------|--------:|-----:|-----------|
-| `iso3166.sql`, `.postgresql.sql`, `.mysql.sql`, `.sqlite.sql` | 24 (`countries`) + 2 (`country_currencies`) | 282 + 249 | `tools/export_sql.py` |
+| `iso3166.sql`, `.postgresql.sql`, `.mysql.sql`, `.sqlite.sql` | 25 (`countries`) + 2 (`country_currencies`) | 282 + 249 | `tools/export_sql.py` |
 | `iso3166.csv`, `.excel.csv`, `.european.csv`, `.tsv` | 26 | 282 | `tools/export_csv.py` |
 | `iso3166.parquet` | 26 | 282 | `tools/export_parquet.py` |
 
-Rows are active and withdrawn entries together (252 + 25). Filter on `status` (`<> 'withdrawn'`) for active only.
+Rows are active and withdrawn entries together (252 + 30). Filter on `status` (`<> 'withdrawn'`) for active only.
 
 **Serialization of lists and clubs.** A list field is one string with items joined by `|` (`ES|FR`, `AT|BE|CH|CZ|DK|FR|LU|NL|PL`). A club array is one string of `from:to` ranges joined by `|`: `1973-01-01:2020-01-31` is one range, and an empty end (`2004-05-01:`) means still a member. A country that was never a member, and every withdrawn entry, has an empty cell (CSV, TSV) or `NULL` (SQL, Parquet). The logic is in `tools/club_format.py`.
 
@@ -1032,7 +1032,7 @@ Everything below runs in the release gate, in this order, inside one `set -e` su
 | 27 | `enrich_field.py --only-value` | Any value of the seven snapshot-backed fields that is not in its snapshot; skips the presence check, so a value problem is reported on its own |
 | 28 | `enrich_club_memberships.py --check` | The four club arrays differing from their snapshots |
 | 29 | `check_release_diff.py` | A regenerated artifact that differs from `HEAD` in anything but the version string and the `updated` date (Parquet: in table content) |
-| 30 | `python3 -m pytest tests/ -v` | The root suite (871 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
+| 30 | `python3 -m pytest tests/ -v` | The root suite (896 tests, pinned in `tests/test_counts.json`, including the architecture test and the index-vs-fixture test) |
 | 31 | `python3 -m pytest wrappers/python/tests/ -q` | The Python wrapper suite (126 tests) |
 | 32 | `build_introduced_snapshot.py --check` | `introduced_snapshot.json` differing from what its generator produces (the hand-written sibling `.meta.json` is checked by `check_introduced_meta.py`) |
 | 33 | `build_club_snapshots.py --check` | A club snapshot or its `.meta.json` differing from what the generator produces |
@@ -1047,12 +1047,12 @@ The gate is not the whole test surface. The JavaScript suite (`npm test`), the G
 
 | Suite | Command | Tests |
 |-------|---------|------:|
-| Root (Python) | `python3 -m pytest tests/ -q` | 871 |
+| Root (Python) | `python3 -m pytest tests/ -q` | 896 |
 | Python wrapper | `(cd wrappers/python && python3 -m pytest tests -q)` | 126 |
 | JavaScript | `(cd wrappers/javascript && node --test)` | 113 |
 | Rust | `(cd wrappers/rust && cargo test)` | 43 (20 unit, 20 integration, 3 doc) |
 | Go | `(cd wrappers/go && go test ./...)` | 54 |
-| **Total** | | **1207** |
+| **Total** | | **1232** |
 
 Every number is a test run: `pytest` (the root count is pinned in `tests/test_counts.json`), `npm test`, `cargo test` and `go test -v`. This table is also the source of `counts.tests` in `registry_release.json`: `tools/gen_registry_release.py` reads its leading integers, so a change here needs the manifest regenerated.
 
@@ -1360,6 +1360,7 @@ iso3166/
     test_enrich_independent.py              # enrich_independent.py logic that needs no live ISO markup
     test_export_aggregated.py               # Aggregated export tests
     test_docs_version_sites.py              # The README version sites are checked, and each check fails when its site is broken
+    test_docs_entry_counts.py               # The README entry counts and the withdrawn-only counts follow iso3166.json; each check fails on a wrong number
     test_export_check_order.py              # The artifact freshness block fails at --check, before regeneration
     test_keepalive_workflow.py              # scheduled-keepalive.yml: monthly and manual, actions: write only, the derived list covers every scheduled workflow
     test_index_matches_fixture.py           # docs/QUERIES.md worked-examples index equals the fixture's derived_queries

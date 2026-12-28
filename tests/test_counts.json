@@ -1,5 +1,5 @@
 {
-  "total": 871,
+  "total": 896,
   "files": {
     "tests/test_api_misuse.py": 33,
     "tests/test_architecture.py": 2,
@@ -31,6 +31,7 @@
     "tests/test_datapackage_profile.py": 7,
     "tests/test_decision_index.py": 7,
     "tests/test_dependabot.py": 4,
+    "tests/test_docs_entry_counts.py": 25,
     "tests/test_docs_version_sites.py": 13,
     "tests/test_enrich_field_citations.py": 5,
     "tests/test_enrich_field_values.py": 3,

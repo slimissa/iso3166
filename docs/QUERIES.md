@@ -1062,7 +1062,8 @@ of answers, because no single code is "the" answer; 2 for a malformed `DATE`.
 ## Known Nulls
 
 The `introduced` field is null for 47 active entries (10 quarantined, 34 source
-silent, 3 not officially assigned) and 24 withdrawn entries (`CS` is dated).
+silent, 3 not officially assigned) and 29 of the 30 withdrawn entries (`CS` is
+dated).
 Reasons are in `tools/introduced_snapshot.json`'s `meta.null_reasons`. 205 active
 entries have a date. `is_active_on` returns `null` for the 47 active nulls.
 
